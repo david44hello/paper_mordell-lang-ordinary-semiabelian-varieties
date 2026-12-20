@@ -32,3 +32,15 @@ To the extent permitted by Mathlib, these results are verified in Lean 4 (zero c
 
 - `paper/mordell_lang_ordinary_semiabelian_varieties_v1.pdf` and `paper/mordell_lang_ordinary_semiabelian_varieties_v1.tex`: All rights reserved.
 - `lean/` and `comparator/`: Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](LICENSE).
+
+<!-- TIMESTAMP_PROOFS_START -->
+## Cryptographic Timestamp Proofs
+
+Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
+
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | RFC 3161 (DigiCert): `2026-12-20 12:01:04 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 12:01 UTC`)
+
+The tag-time `SHA256SUMS` manifest certified by each proof is preserved verbatim at its release tag.
+
+*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
+<!-- TIMESTAMP_PROOFS_END -->
