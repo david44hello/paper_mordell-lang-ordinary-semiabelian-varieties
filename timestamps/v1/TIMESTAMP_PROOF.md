@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-20 12:01:11 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `b9c9fe1a1c518a787bdaef473dbd2ebd5193de7e3c7b5e52eee99285e62b77d0`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-20 12:01:04 UTC** (signed by DigiCert, serial `0xB5165484C0435609828D6159FBEF6768`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-20 12:01 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #980924 at 2026-12-20 12:34:03 UTC** (block hash `0000000000000000000189de93092b9cb87bff604946be479b5739d04aabe63c`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -48,8 +48,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `b9c9fe1a1c518a787bdaef473dbd2ebd5193de7e3c7b5e52eee99285e62b77d0`) at **`2026-12-20 12:01:04 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `mordell_lang_ordinary_semiabelian_varieties_v1.pdf.tsr` certifies `mordell_lang_ordinary_semiabelian_varieties_v1.pdf` (SHA-256 `50b1c0196ef859894217220bf04f17bf463f2837e09892ba45b139797d0682a2`) at **`2026-12-20 12:01:03 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `b9c9fe1a1c518a787bdaef473dbd2ebd5193de7e3c7b5e52eee99285e62b77d0`) — **Pending Bitcoin confirmation — submitted 2026-12-20 12:01 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `mordell_lang_ordinary_semiabelian_varieties_v1.pdf.ots` certifies `mordell_lang_ordinary_semiabelian_varieties_v1.pdf` (SHA-256 `50b1c0196ef859894217220bf04f17bf463f2837e09892ba45b139797d0682a2`) — **Pending Bitcoin confirmation — submitted 2026-12-20 12:01 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `b9c9fe1a1c518a787bdaef473dbd2ebd5193de7e3c7b5e52eee99285e62b77d0`) — **Confirmed in Bitcoin block #980924 at `2026-12-20 12:34:03 UTC`** (block `0000000000000000000189de93092b9cb87bff604946be479b5739d04aabe63c`).
+- **OpenTimestamps (`.ots`):** `mordell_lang_ordinary_semiabelian_varieties_v1.pdf.ots` certifies `mordell_lang_ordinary_semiabelian_varieties_v1.pdf` (SHA-256 `50b1c0196ef859894217220bf04f17bf463f2837e09892ba45b139797d0682a2`) — **Confirmed in Bitcoin block #980924 at `2026-12-20 12:34:03 UTC`** (block `0000000000000000000189de93092b9cb87bff604946be479b5739d04aabe63c`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25449621
