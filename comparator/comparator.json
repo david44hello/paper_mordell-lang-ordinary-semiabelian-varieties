@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "OrdinaryML",
+  "definition_names": [],
+  "theorem_names": [
+    "OrdinaryML.lemma_2_1",
+    "OrdinaryML.sec2_frobenius_persistence",
+    "OrdinaryML.sec3_1_division_hull",
+    "OrdinaryML.sec3_1_frobenius_polynomial",
+    "OrdinaryML.sec4_minimal_depth",
+    "OrdinaryML.sec4_1_bounded_chart",
+    "OrdinaryML.sec4_2_unbounded_chart",
+    "OrdinaryML.theorem_B_reduction",
+    "OrdinaryML.theorem_B_from_charts",
+    "OrdinaryML.sec5_1_torsion_count",
+    "OrdinaryML.lemma_5_2_companion",
+    "OrdinaryML.lemma_5_2_bezout",
+    "OrdinaryML.lemma_7_1_rank_split",
+    "OrdinaryML.sec7_1_perfect_degree",
+    "OrdinaryML.sec7_1_tuple_degree",
+    "OrdinaryML.sec7_1_compositum_degree"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

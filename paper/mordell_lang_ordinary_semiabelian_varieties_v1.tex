@@ -1,0 +1,359 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\urldef{\ghvoneurl}\url{https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/v1}
+\urldef{\ghleanurl}\url{https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/v1/lean}
+
+\hypersetup{
+  pdftitle={Full Mordell--Lang Conjecture Proven in Positive Characteristic for Ordinary Semiabelian Varieties},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\perf}{\mathrm{perf}}
+
+\title[Full Mordell--Lang for Ordinary Semiabelian Varieties]{Full Mordell--Lang Conjecture Proven in Positive Characteristic for Ordinary Semiabelian Varieties}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G10; Secondary 14K12, 14L10, 14G17}
+\keywords{Mordell--Lang conjecture, ordinary semiabelian varieties, positive characteristic, finite-rank subgroups, formal groups, Frobenius}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25449621}{First version: December 20, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove the full Mordell--Lang conjecture in positive characteristic for ordinary semiabelian varieties, in every dimension and for arbitrary finite-rank subgroups. In particular, there is no restriction on the powers of the characteristic occurring in division points. The result also holds for any semiabelian variety isogenous to a product of an ordinary semiabelian variety and a semiabelian variety defined over a finite field.
+
+Let $L$ be algebraically closed of characteristic $p>0$, let $G$ be such a semiabelian variety over $L$, and let $\Gamma\subseteq G(L)$ satisfy $\dim_{\Q}(\Gamma\otimes_{\Z}\Q)<\infty$. If $\Gamma$ meets an irreducible closed subvariety $X$ densely, then a translate of $X$ is the full inverse image of a subvariety defined over $\overline{\F}_p$ under a surjective homomorphism from a semiabelian subvariety of $G$ to a semiabelian variety defined over $\overline{\F}_p$.
+
+Our local result describes the intersection of an algebraic subvariety with a subgroup of the formal neighborhood of the identity at a place of good reduction. When the formal group has a model over the finite residue field, take a compact finitely generated Frobenius-stable $\Z_p$-module and the union of all its inverse Frobenius images. The intersection with this union is a finite union of translates of sets invariant under Frobenius in both directions. Separating a leading term at unbounded Frobenius depth reduces the problem to proper closed subsets, avoiding any finite generation assumption on the group of perfect points. To the extent permitted by Mathlib, these results are verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper\_mordell-lang-ordinary-semiabelian-varieties/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-20, 12:00 UTC} --- v1 (GitHub): Full PDF, \LaTeX{} source, and Lean~4 formalization posted publicly (\ghvoneurl).
+\item \textbf{2026-12-20, 12:00 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25449621}{doi:10.5281/zenodo.25449621} (latest version at \href{https://doi.org/10.5281/zenodo.25449620}{doi:10.5281/zenodo.25449620}).
+\end{itemize}}
+\footnotetext[2]{To the extent permitted by Mathlib, these results are verified in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \ghleanurl). Details: We verify Lemma~2.1 at each finite level and derive decomposition~(4) under the formal coordinate, Frobenius, compactness, and neighborhood hypotheses of \S\S3--4 for a Noetherian family of closed traces stable under the orbit intersections in \S4.2, together with the torsion count in Lemma~5.1, the companion-matrix and B\'ezout steps in Lemma~5.2, the rank arithmetic in Lemma~7.1, and the field-degree bounds in \S7.1. Theorems~A and~B and Proposition~6.1 are not formalized as stated.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+
+\section{The finite-rank problem}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item We prove full Mordell--Lang for ordinary semiabelian varieties in all positive characteristics. The conclusion allows a constant subvariety, and the subgroup can contain all division points of each of its elements.
+\item We allow a further factor defined over a finite field, of any Newton polygon, and pass to isogenous groups.
+\item We obtain an exact local decomposition. Its main step separates a formal point of large denominator into one of finitely many possible leading terms acted on by inverse Frobenius, and a remainder on a proper closed subset.
+\end{itemize}
+
+Let $L$ be algebraically closed of characteristic $p>0$. A semiabelian variety is an extension of an abelian variety by a torus. It is \emph{ordinary} if the $p$-rank of its abelian quotient equals the dimension of that quotient. A \emph{constant} variety here is one defined over $\overline{\F}_p$, or equivalently over a finite field, with base change understood. We write the group law additively. Subvarieties are closed and reduced. Equalities of inverse images of subvarieties are taken with reduced structure.
+
+\begin{maintheorem}\label{thm:A}
+Suppose $G/L$ is isogenous to a product of an ordinary semiabelian variety and a constant semiabelian variety. Either factor may be trivial. Let $\Gamma\le G(L)$ have finite rank and let $X\subseteq G$ be irreducible with $X(L)\cap\Gamma$ Zariski dense in $X$. Then there exist $a\in G(L)$, a semiabelian subvariety $H\subseteq G$, a surjective homomorphism $\pi\colon H\to H_0$ onto a constant semiabelian variety, and a constant subvariety $X_0\subseteq H_0$ such that
+\begin{equation}\label{eq:special}
+X = a + \pi^{-1}(X_0).
+\end{equation}
+\end{maintheorem}
+
+In particular, \eqref{eq:special} uses the whole inverse image. We call such an $X$ \emph{special}. Finite rank means finite dimension after tensoring with $\Q$. Choosing elements representing a basis shows that this is equivalent to containment in the division hull of a finitely generated group.
+
+The term \emph{full} refers to allowing all denominators. The conjecture for general semiabelian varieties is stated in \cite[Conjecture~1.2]{GM} and \cite[Conjecture~1.1]{Z} (building on earlier work of Abramovich--Voloch, Hrushovski, Moosa--Scanlon, Scanlon, R\"ossler, and D'Addezio; note that passing to the reduced identity component of an algebraic subgroup and absorbing a coset shift into $a$ reconciles the algebraic-subgroup formulation of \cite{GM} with the connected semiabelian subvariety $H$ in~\eqref{eq:special}). The prime-to-$p$ division theorem of Hrushovski is recalled in \cite[Theorem~1.1]{GM}. Ghioca and Moosa reduced the full problem to perfect closures \cite[Theorem~2.2]{GM} and proved the constant case and the case of smooth projective curves in their Jacobians \cite[Theorem~3.11 and Corollary~2.7]{GM}. Ziegler \cite[\S6]{Z} isolated a descent problem for ordinary and supersingular abelian varieties. His formal method for finitely generated groups uses compactness after passage to a local field. The division hull need not be compact in the formal neighborhood.
+
+Finite generation of the points over the perfect closure would help in the abelian case. Ambrosi \cite[\S1]{A} gives criteria involving the endomorphisms and the \'etale part of the $p$-divisible group. Helm \cite[Theorem~1.1 and Corollary~1.2]{H} gives ordinary examples without isotrivial factors for which finite generation fails after taking the dual and a finite extension of the ground field. Theorem~\ref{thm:A} applies to these examples (the dual $A^\vee$ of an ordinary abelian variety is again ordinary).
+
+The difference between bounded and unbounded denominators is already visible in the perfection of $k[[t]]$ for $k=\F_q$. The sequence $t^{1/q^n}$ leaves every fixed finite level of the perfection. Taking $q^n$-th powers brings it back to $t$ and simultaneously moves the coefficients of an equation into $k[[t^{q^n}]]$. We will free the parameter in the first term while keeping those coefficients fixed. The possibility of varying that term independently is what gives a drop in dimension.
+
+The local argument uses ordinarity solely to obtain a constant model of the formal group over the discrete valuation ring $R$ itself (see~\eqref{eq:const-formal}, bypassing the finite-generation descent problem isolated in \cite[\S6]{Z}). We prove this for the groups in Theorem~\ref{thm:A} after choosing the model and isogeny appropriately. We do not claim the full conjecture for arbitrary nonordinary semiabelian varieties by the method of this paper; the general case for all semiabelian varieties is established by different methods in the companion preprint~\cite{G}, whereas the present paper provides a direct, self-contained local proof in the ordinary-times-constant case via the formal power-series separation lemma and bilateral Frobenius decomposition below.
+
+\section{Separating the coefficient variable}
+
+Let $k=\F_q$, $R=k[[t]]$, and $K=k((t))$. We work in a fixed algebraic closure of $K$ and put
+\[
+R_\infty = \bigcup_{a\ge 0} k[[t^{1/q^a}]], \qquad
+K_\infty = \bigcup_{a\ge 0} k((t^{1/q^a})).
+\]
+Every evaluation below takes place at some finite level of this union. We use no completion of the union.
+
+\begin{lemma}\label{lem:sep}
+Let $Z$ denote a finite tuple of variables. For any finite list of series
+\[
+H(t,Z) = \sum_{i\ge 0} t^i H_i(Z) \in k[[t,Z]]
+\]
+there is an integer $b\ge 1$ with the following property. Whenever $Q>b$ is an integer and $z$ has all coordinates in $t^Q k[[t^Q]]$, the vanishing of $H(t,z)$ implies that of every $H_i(z)$, for each series on the list. In particular, one can replace the first argument by any element of positive valuation in $R_\infty$, or by zero, keeping $z$ fixed.
+\end{lemma}
+
+\begin{proof}
+For each series take $b$ large enough that $H_i$ for $0\le i<b$ generate the ideal of all its coefficients in $k[[Z]]$. This is possible by noetherianity and one may take a common bound. Fix the series and let $I\subseteq R$ be generated by the evaluated coefficients. The first $b$ evaluations still generate $I$. All $H_i(z)$ lie in $k[[t^Q]]$. Group the terms of $H(t,z)=0$ by the exponent of $t$ modulo $Q$. For $0\le i<b<Q$, the terms in the residue class of $i$ have indices $i+jQ$ with $j\ge 0$. Dividing that part by $t^i$ gives
+\begin{equation}\label{eq:nakayama}
+H_i(z) = -\sum_{j\ge 1} t^{jQ} H_{i+jQ}(z) \in t^Q I.
+\end{equation}
+The inclusion for the infinite sum holds because ideals of the complete discrete valuation ring are closed. Thus $I=t^Q I$ and $I=0$ by Nakayama's lemma. The substitution assertion now follows.
+\end{proof}
+
+There are two uses of the lemma. The vanishing of every $H_i(z)$ persists under any integral power, positive or negative, of the $q$-Frobenius on $z$, since the $H_i$ have coefficients in $k$. Alternatively, when $t$ enters only through a distinguished formal point, varying the first argument moves that point alone. In the latter application $Z$ will also include an extra variable carrying the original equation's coefficients.
+
+\section{The local theorem}
+
+Let $\mathcal{G}/R$ be an extension of an abelian scheme by a torus, with generic fiber $G$. Suppose the formal completion along the identity is isomorphic over $R$ to the base change of a formal group over $k$. Reducing the isomorphism, we may take that model to be the formal group of $\mathcal{G}_k$. Choose $g=\dim G$ parameters on this model. Write $\mathcal{P}(R)$ and $\mathcal{P}(R_\infty)$ for the groups of points reducing to the identity, viewed inside $G(K_\infty)$. Their coordinates are tuples of elements of positive valuation, and their group law, denoted by $\oplus$ in coordinates, has coefficients in $k$. In particular,
+\[
+F(z_1,\ldots,z_g) = (z_1^q,\ldots,z_g^q)
+\]
+is an injective endomorphism on $\mathcal{P}(R)$ and an automorphism on $\mathcal{P}(R_\infty)$. We have $\mathcal{P}(R_\infty) = \bigcup_{n\ge 0} F^{-n}\mathcal{P}(R)$. This action need not come from an endomorphism of the generic fiber.
+
+The description of points follows from smooth formal coordinates and completeness at each finite level. Indeed, a section reducing to the identity belongs to any affine neighborhood of that point, and compatible coordinates modulo all powers of the uniformizer give a section there by taking limits in the affine equations. The group law agrees because it does so on every truncation.
+
+Let $M\subseteq \mathcal{P}(R)$ be a compact finitely generated $\Z_p$-module for the continuous multiplication action below, with $FM\subseteq M$. Put
+\begin{equation}\label{eq:V}
+V = \bigcup_{n\ge 0} F^{-n}M.
+\end{equation}
+We call a subset $T\subseteq V$ invariant in both directions if $F(T)=T$.
+
+\begin{maintheorem}\label{thm:B}
+For any closed subvariety $X$ of $G_{\overline{K}}$ there exist finitely many $a_i\in V$ and subsets $T_i\subseteq V$ with $F(T_i)=T_i$ such that
+\begin{equation}\label{eq:decomp}
+X(\overline{K})\cap V = \bigcup_i (a_i + T_i).
+\end{equation}
+\end{maintheorem}
+
+The $T_i$ are sets of points. No definability or finite generation of these sets is asserted.
+
+\medskip
+\noindent\textbf{Equations.} We can replace $X$ by the Zariski closure of its intersection with $V$. When the intersection is dense, $X$ is defined over $K_\infty$. On each affine chart over $K$, the equations of bounded degree vanishing on the intersection are the solution space of a linear system over $K_\infty$ with finitely many unknowns. Even with infinitely many rows a finite subsystem suffices. Taking generators gives descent, and a single finite level suffices for the finitely many equations. For a reducible closure the intersection is dense on each component, as one sees off the other components.
+
+In the chosen coordinates membership in $X$ for points of $\mathcal{P}(R_\infty)$ is thus tested by finitely many equations $H(t,Z)=0$ over $k[[t]]$, after replacing $t$ by $t^{1/q^a}$ for a fixed $a$ if needed. In fact, use an affine neighborhood of the special identity, clear denominators in the equations on its generic fiber, and expand in the formal coordinates. Enlarging the level replaces the old uniformizer by a power of the new one. It changes neither $F$ nor $V$, and $M$ is still a compact module of integral formal points. We keep this convention whenever we enlarge the level.
+
+\subsection{Compact modules and division}
+
+The group $\mathcal{P}(R_\infty)$ is torsion-free. On the constant formal model, a point killed by a nonzero integer is a torsion point of the constant semiabelian variety reducing to zero. Its coordinates are algebraic over $k$ since the relevant multiplication kernel is finite. Reduction on such points is injective, so it is zero. This applies also to powers of $p$.
+
+Multiplication by $p$ has zero linear term in the group law and therefore at least doubles the minimum coordinate valuation. Every integral multiplication preserves a lower bound on this valuation. It follows by approximation by integers that $\Z_p$ acts continuously at each finite level, with $[a]z$ the limit of $[a_i]z$ for integers $a_i\to a$ in $\Z_p$. These limits commute with $F$ and satisfy the module laws by continuity. For a fixed finite level the convergence is uniform on its group of formal points.
+
+The module $M$ is free of finite rank, and its module topology is its valuation topology. A basis gives a continuous bijection from a compact power of $\Z_p$ to a Hausdorff space. Thus $F^cM$ is clopen of finite index in $M$ for each $c\ge 0$, as $F$ is linear and injective. Also
+\begin{equation}\label{eq:nilp}
+F^nM \subseteq p^aM \qquad (n\gg_a 0).
+\end{equation}
+Indeed, $p^aM$ is open in the module topology, hence in the valuation topology on $M$. Every point of $F^nM$ has coordinates of valuation at least $q^n$ in the original normalization, so these images eventually lie in every neighborhood of zero. In matrix terms, the reduction of $F$ modulo $p$ on $M$ is nilpotent, so every eigenvalue on $M\otimes \Q_p$ has strictly positive $p$-adic valuation. This concerns the action on formal points, even if the full Frobenius polynomial of the special fiber has unit roots.
+
+Consequently, if $[m]x\in M$ for $x\in\mathcal{P}(R_\infty)$ and an integer $m\ne 0$, then $x\in V$. Remove the unit factor of $m$ in $\Z_p$, so $[p^a]x\in M$. By~\eqref{eq:nilp}, $[p^a]F^n x\in p^aM$ for large $n$, and torsion-freeness gives $F^n x\in M$. Conversely, $F^nM$ has finite $p$-power index in $M$, so some $p^e$ satisfies $p^e F^{-n}M\subseteq M$. Thus $V$ is exactly the $p$-division hull of $M$ inside $\mathcal{P}(R_\infty)$.
+
+Finally, $F$ is killed by a monic polynomial in $\Z[T]$ with nonzero constant term and no complex root a root of unity. This is the Frobenius polynomial argument of \cite[Proposition~4.16(i)]{Z} and \cite[proof of Theorem~3.6]{PR}. On the special fiber use the characteristic polynomial of Frobenius on the abelian quotient, whose roots have absolute value $\sqrt{q}$, and multiply by a polynomial killing Frobenius on the torus, for instance $T^l-q^l$ if the torus splits over $\F_{q^l}$. The first polynomial maps the extension into the torus and the second kills the result. Restrict to the constant formal model. Thus a finite list of points in $\mathcal{P}(R)$ generates a compact finitely generated $F$-stable $\Z_p$-module upon adjoining its forward $F$-iterates and taking the $\Z_p$-span. Only powers below the degree of the polynomial are needed.
+
+\section{Proof of the local decomposition}
+
+Use noetherian induction on $X$. The empty case is clear. We may pass to the closure of $X\cap V$ if smaller, and take a finite union for reducible $X$. Assume therefore that $X$ is irreducible and $X\cap V$ is dense, suppressing the field in sets of points. Use equations $H(t,Z)$ as in~\S3.
+
+We will remove translations that could prevent a dimension drop. Put
+\[
+S = \{s\in V : X + F^j s = X \text{ for every } j\in\Z\}.
+\]
+This is a subgroup with $F(S)=S$. On $M$ the conditions are closed. In fact, the translation stabilizer is Zariski closed, being the intersection of the closed conditions $x+s\in X$ for $x\in X$, as inclusion of translates of an irreducible variety implies equality. Each $F^j$ is continuous into a fixed finite level for a fixed $j$, including negative $j$. Hence $S\cap M$ is closed and it is a $\Z_p$-submodule by continuity of multiplication and density of $\Z$ in $\Z_p$. Since $FM$ has finite index and is clopen in $M$,
+\begin{equation}\label{eq:C}
+C = M\setminus (FM + S) = M\setminus \bigl(FM + (S\cap M)\bigr)
+\end{equation}
+is compact.
+
+For $x\in X\cap V$ let $n(x)$ be the least $n\ge 0$ for which $F^n(x-s)\in M$ for some $s\in S$. This exists by~\eqref{eq:V}. For such an $s$ write $w=F^n(x-s)$. For $n>0$ we have $w\in C$. Indeed, if $w\notin C$, write $w=Fv+s'$ with $v\in M$ and $s'\in S$. Then replacing $s$ by $s+F^{-n}s'$ decreases the required exponent by one.
+
+\subsection{Bounded depth}
+
+Fix $N\ge 0$. We first cover the points of $X\cap F^{-N}M$ by finitely many translates contained in $X\cap V$. This intersection is compact because $F^{-N}M$ is compact and the equations are continuous. Enlarge the finite level so that both the coefficients of the defining series $H$ and the coordinates of $F^{-N}M$ lie in $k[[t]]$, with $t$ denoting the new uniformizer. For each center $a=a(t)$ in the intersection apply Lemma~\ref{lem:sep} to the finite list
+\[
+H(t, a(t)\oplus Z).
+\]
+Choose $c$ with $q^c$ larger than the coefficient bound of the lemma. Every $z\in F^c(F^{-N}M)$ has coordinates in $t^{q^c}k[[t^{q^c}]]$. Thus if $x=a+z$ belongs to the intersection for such a $z$, every coefficient series in $Z$ vanishes at $z$. Since its coefficients are in $k$, the same is true at $F^j z$ for all $j\in\Z$. Therefore $x\in a+T_a$, where
+\[
+T_a = \{z\in V : a + F^j z \in X \text{ for every } j\in\Z\}.
+\]
+This set is invariant in both directions. The cosets $a+F^c(F^{-N}M)$ are open neighborhoods relative to $F^{-N}M$, so finitely many centers suffice. For $n(x)\le N$ one can move $x$ into this compact intersection by subtracting a member of $S$. Thus the finitely many sets $a+(T_a+S)$ cover this range and are still contained in $X\cap V$.
+
+\subsection{Unbounded depth}
+
+It suffices to handle $w\in C$ at large $n=n(x)$. If $C$ is empty we are done. Fix first the finite level of the uniformizer $t$ so that both the coefficients of $H$ and the coordinates of $M$ lie in $R=k[[t]]$; all bounds $b(y)$ and $c(y)$ below are chosen at this fixed level. Fix $y=y(t)\in C$. Form the finite list of power series
+\begin{equation}\label{eq:HUZ}
+H\bigl(U, y(t)\oplus Z\bigr) \in k[[t,U,Z]].
+\end{equation}
+In this expression $U$ is a new scalar variable. Here $y(t)$ denotes the tuple of coordinates and the group law is over $k$. Thus the only occurrence of the parameter $t$ is in $y(t)$, while the coefficients of the original equations are now functions of $U$.
+
+Use Lemma~\ref{lem:sep} with distinguished variable $t$ and remaining variables $(U,Z)$. Let $b(y)$ be its bound and choose $c(y)\ge 1$ with $q^{c(y)}>b(y)$. The sets $y+F^{c(y)}M$ cover $C$ by relatively open neighborhoods. Retain a finite subcover with centers $y_1,\ldots,y_h$ and put $N_0=\max_i c(y_i)$. The preceding argument handles $n<N_0$.
+
+Suppose $n\ge N_0$. Select a retained center $y$ with $w=y+z$, $z\in F^{c(y)}M$. Since $x-s\in X$, taking the $q^n$-th power of each equality $H(t,x-s)=0$ in coordinates gives
+\begin{equation}\label{eq:qn}
+H(t^{q^n}, y(t)\oplus z) = 0.
+\end{equation}
+Here $x-s$ denotes the formal coordinate tuple of the difference. Both $U=t^{q^n}$ and the coordinates of $z$ lie in $t^Q k[[t^Q]]$ with $Q=q^{c(y)}$, since $n\ge c(y)$. Thus the bound is uniform for all these $n$. Lemma~\ref{lem:sep} frees $t$ in~\eqref{eq:HUZ} with $U,z$ held fixed. Substitute zero, and then $t^{q^j}$ for each $j\in\Z$. Since $y(0)=0$ and $y(t^{q^j})=F^j y(t)$, we obtain
+\[
+H(t^{q^n},z) = 0, \qquad H(t^{q^n}, F^j y\oplus z) = 0 \qquad (j\in\Z).
+\]
+Undo the $q^n$-th power and translate back by $s$. Writing $u = s + F^{-n}z = x - F^{-n}y$, this says
+\begin{equation}\label{eq:rem}
+u\in X, \qquad u + F^j y \in X \qquad (j\in\Z),
+\end{equation}
+where we reindexed by subtracting $n$. In particular, the remainder $u$ is in $V$.
+
+Write $O_y = \{F^j y : j\in\Z\}$. By~\eqref{eq:rem} the remainder belongs to the Zariski closed set
+\[
+X_y = X \cap \bigcap_{v\in O_y} (X - v).
+\]
+This is proper in $X$, since equality would imply $X+v=X$ for every $v\in O_y$ and thus $y\in S$, contrary to~\eqref{eq:C}. This is the reason for minimizing the depth modulo $S$. The intersection defining $X_y$ is already a finite intersection by noetherianity. By induction $X_y\cap V$ is a finite union of translates $a+T$ as in~\eqref{eq:decomp}. For each of these, $a+(T+O_y)$ is contained in $X\cap V$ and $T+O_y$ is invariant in both directions. They cover the original points with this center because $x=u+F^{-n}y$. There are only finitely many centers. Together with~\S4.1 this proves Theorem~\ref{thm:B}. \hfill$\square$
+
+\section{Passing from invariant sets to special subvarieties}
+
+We recall the relation between~\eqref{eq:special} and torsion. The following facts apply to all semiabelian varieties over an algebraically closed field of characteristic $p$.
+
+\begin{lemma}\label{lem:special-torsion}
+An irreducible subvariety $X$ is special precisely when some translate contains a Zariski dense set of torsion points. This property is unchanged by algebraically closed extension of the ground field. It passes to the closure of a homomorphic image, to the closure of a sum of two special subvarieties, and, in both directions, across isogenies for an irreducible subvariety and its image.
+\end{lemma}
+
+\begin{proof}
+A constant semiabelian variety has all its constant points torsion. Under a surjective homomorphism of semiabelian varieties, every torsion point lifts to torsion and the torsion lifts are dense in its fiber. Indeed, multiplication by a suitable integer brings a lift into the identity component of the reduced kernel. If the lift is $z$ and $[n]z$ lies in that component, choose $z_0$ there with $[n]z_0=[n]z$. Then $z-z_0$ is a torsion lift. Torsion is dense on each kernel component, by translation and the usual density of prime-to-$p$ torsion on a semiabelian variety. For the latter, the closure of prime-to-$p$ torsion is a subgroup. Its dimension and torus rank must be those of the ambient variety by counting the $\ell^m$-torsion for a fixed prime $\ell\ne p$, whose cardinality for torus rank $t$ and abelian dimension $g$ is $\ell^{m(t+2g)}$. Indeed, the connected subgroup has torus rank at most $t$, abelian dimension at most $g$, and its finitely many components give only a bounded factor. The projection in~\eqref{eq:special} is open, as are its base changes, by faithful flatness. This proves density for the full inverse image.
+
+Conversely, apply the positive characteristic Manin--Mumford theorem \cite[Theorem~3.6(b)]{PR} to the translate with dense torsion. Modulo the identity component $B$ of the reduced stabilizer, it is a translate of $h(Y_0)$ with $h\colon D_0\to G/B$ of finite kernel, $D_0$ and $Y_0$ constant. Here is why this gives exactly~\eqref{eq:special}. Divide $D_0$ by the reduced kernel, which is constant since all torsion points on $D_0$ are constant. The remaining finite homomorphism to its image is radicial, with connected finite kernel killed by a sufficiently high relative Frobenius. Indeed, the augmentation ideal of that kernel is nilpotent. Hence that Frobenius factors through the image, giving a surjection from the image to a constant Frobenius twist, bijective on geometric points. The image of $Y_0$ after the two operations on the constant side is constant. Its full preimage recovers $h(Y_0)$. Pull back through $G\to G/B$ and lift the translation. The inverse image of the subgroup is connected because $B$ is connected, and the original subvariety is saturated under $B$. This gives~\eqref{eq:special}.
+
+Images and sums follow from density of torsion after translation, taking closures. For an isogeny with special image, lift the translation and use that a point mapping to torsion is torsion. The restricted finite surjection sends every proper closed subset of the irreducible source to a proper closed subset of the image. Thus torsion lifts densely on that source.
+
+Finally, all torsion in an algebraically closed extension already lies over the original algebraically closed field, by finiteness of the multiplication kernels. A translate with dense torsion upstairs is consequently defined downstairs, as a closure of original points. The set of translations taking one of the two given subvarieties to the other is constructible over the original field, by projecting the failures of the two inclusions. Its nonemptiness therefore descends. The reverse implication is immediate.
+\end{proof}
+
+\subsection{A dense invariant piece}
+
+\begin{lemma}\label{lem:dense-inv}
+In Theorem~\ref{thm:B}, if $X$ is irreducible and $X\cap V$ is dense, then $X$ is special.
+\end{lemma}
+
+\begin{proof}
+One translate $a+T$ in~\eqref{eq:decomp} is dense. This already follows from \cite[Theorem~3.10]{Z}; for completeness we give the direct argument for the two-sided case applied to $X-a$ with the polynomial at the end of~\S3.1, using equality $F(T)=T$ and taking closures of projections throughout.
+
+Write the polynomial as $P(U) = U^l + \sum_{0\le i<l} b_i U^i$. On $G^l$ use the isogeny
+\[
+D(z_0,\ldots,z_{l-1}) = \biggl(z_1,\ldots,z_{l-1}, -\sum_{i<l} [b_i]z_i\biggr).
+\]
+Its integer matrix has determinant $(-1)^l b_0\ne 0$ and satisfies $P(D)=0$. Let $W$ be the Zariski closure of the tuples
+\[
+(z, Fz, \ldots, F^{l-1}z), \qquad z\in T.
+\]
+The isogeny carries this set of tuples onto itself. Since $D$ is finite, $D(W)=W$. Thus it permutes the irreducible components. Indeed, the images are irreducible closed subsets, and each component must be covered by one such image, using all the components.
+
+Every component is therefore invariant by a power of $D$ and is special by \cite[Theorem~3.1 and Remark~3.2]{PR}. Indeed, fix a component preserved by $D^m$ and let $B$ be the identity component of its reduced stabilizer. The weight-zero factor $A_0$ of \cite[Theorem~3.1]{PR} maps equivariantly with finite kernel onto a $D^m$-invariant subgroup $h_0(A_0)$ of $G^l/B$. On this image some positive power of the induced action is the identity \cite[Definition~2.1]{PR}. But the characteristic polynomial of the matrix of $D^m$ annihilates the induced action there and has no root of unity among its roots, which are powers of roots of $P$. By B\'ezout with $U^r-1$ for the order $r$ of the action, a nonzero integer annihilates $h_0(A_0)$. Thus $A_0$ has dimension zero. The positive-weight factors give, after translation and quotient by the connected stabilizer, a finite-kernel image of a constant subvariety. Lemma~\ref{lem:special-torsion} explains the conversion to~\eqref{eq:special}.
+
+The closures of the projections of the components onto the first factor are special by Lemma~\ref{lem:special-torsion}. Their union is $X-a$, which is irreducible, so one is all of $X-a$.
+\end{proof}
+
+\section{The ordinary formal group}
+
+We explain the integral model required in~\S3. Let $\mathcal{G}$ be an extension of an ordinary abelian scheme $\mathcal{A}$ by a torus over $R=k[[t]]$. Then
+\begin{equation}\label{eq:const-formal}
+\widehat{\mathcal{G}} \simeq \widehat{\mathcal{G}_k} \times_k R
+\end{equation}
+as formal groups. This is the multiplicative case of the single-slope assertion of \cite[Proposition~4.10]{Z}, with the formal interpretation of \cite[Proposition~4.11]{Z}. We describe it directly.
+
+Let $C_n$ be the kernel of the $n$-fold relative $p$-Frobenius $F^n$ of $\mathcal{G}/R$. It is finite locally free, as one sees in smooth parameters, and supported on the identity section. On the geometric special fiber it is of multiplicative type. For the torus this is immediate. For the ordinary abelian part $\mathcal{A}$, the Cartier dual of $\ker(F^n)$ is the kernel $\ker(V^n)$ of the $n$-fold Verschiebung on the dual abelian variety $\mathcal{A}^\vee$, which is \'etale. Indeed, the dual is ordinary by isogeny invariance of $p$-rank. The Frobenius of the dual is bijective on geometric points, so its Verschiebung kernel has $p^{n\dim\mathcal{A}_k}$ geometric points by the multiplication factorization, equal to its length. The exact sequence on Frobenius kernels for the extension follows from surjectivity of relative Frobenius on the torus as a flat sheaf. Cartier duality thus makes the dual of $C_n$ \'etale on the special fiber.
+
+The dual is finite locally free over $R$, so it is \'etale everywhere. The support of its relative differentials has closed image avoiding the closed point. By the equivalence for finite \'etale schemes over a henselian local ring and its residue field, it is the base change of its special fiber, compatibly with all group laws and transition maps. Dualize back. In parameters $Z_1,\ldots,Z_g$ at the identity the ideals of $C_n$ are generated by $Z_1^{p^n},\ldots,Z_g^{p^n}$. They are cofinal with powers of the ideal of the identity section. Passing to the limit proves~\eqref{eq:const-formal}.
+
+The same conclusion holds for the product with a constant semiabelian scheme over $k$, without any ordinarity condition on that factor, by taking the product of~\eqref{eq:const-formal} with its given formal model. The distinction between~\eqref{eq:const-formal} and a trivialization only over $R_\infty$ matters. The proof of~\eqref{eq:qn} uses integral series over one discrete valuation ring, so that the two substitutions have a common bound in Lemma~\ref{lem:sep}.
+
+\subsection{Points over a perfect closure}
+
+\begin{proposition}\label{prop:perf}
+Let $L$ be an algebraically closed field of characteristic $p>0$, let $K_0\subseteq L$ be finitely generated over $\F_p$, and let $\Gamma\subseteq G(K_0^{\perf})$ have finite rank. Assume $G$ and $X$ are defined over $K_0$ and satisfy the geometric hypotheses of Theorem~\ref{thm:A} over $L$. If $\Gamma\cap X$ is dense in $X$ then $X$ is special.
+\end{proposition}
+
+\begin{proof}
+We may extend $K_0$ finitely and apply an isogeny \emph{towards} the product in Theorem~\ref{thm:A}. All the required data descend after finite extension. To see this if an isogeny was given only over a larger algebraically closed field, spread out its ordinary factor, the constant factor, and the isogeny over a finite type base over $\overline{K_0}$. After shrinking, the extension by a torus and the abelian scheme spread out with the same dimensions, the latter ordinary by openness, and the kernel has dimension zero by upper semicontinuity at the identity. A closed fiber gives the required isogeny over $\overline{K_0}$. One can reverse an isogeny by factoring a multiplication killing its kernel. Use the image of $X$ and Lemma~\ref{lem:special-torsion}. Working in this direction keeps the points in a perfect closure.
+
+Thus take $G$ to be the product, with the finite base extension still denoted by $K_0$. If $K_0$ is finite, density of torsion suffices. Otherwise choose an embedding into $K=k((t))$ for a finite field $k$, giving a semiabelian model as in~\S6, and making a finite list of points representing a rational basis of $\Gamma$ integral over $R_\infty$. We recall the construction, as in \cite[Proposition~4.19]{Z}. Enlarge the field by a finite extension to contain the coordinates of these points, split the torus, and define the constant factor over the finite constant field. Spread over a smooth integral affine base of finite type over that field and shrink so the abelian quotient of the ordinary factor has good ordinary reduction, the extension is defined, and the chosen points are sections. These are open conditions after spreading the group data. Take an \'etale coordinate chart at a closed point with residue field $k$. Lift the coordinates of its image to elements of $R$ algebraically independent over the finite field, possible successively since each residue class is uncountable. Hensel lifting gives an $R$-point through the chosen closed point. Its generic point maps to the generic point of the base by algebraic independence and quasi-finiteness. This gives the embedding and model.
+
+Every element of $\Gamma$ is integral over $R_\infty$. Some nonzero multiple is integral and multiplication is finite on the model. Indeed, multiplication is finite flat on the torus and the abelian scheme, hence on the extension by factoring through the pullback by multiplication on the abelian quotient and trivializing the torus torsors locally. The valuative criterion for the finite morphism applies at a common finite level. Reduction now has finite image in $\mathcal{G}_k(k)$. By irreducibility a single coset of its kernel meets $X$ densely. Translate the points and $X$ by the negative of a point in that intersection.
+
+The kernel has finite rank. Choose representatives of a rational basis in the kernel and enlarge the local level so their formal coordinates lie in the maximal ideal of the discrete valuation ring. By~\eqref{eq:const-formal} and the product observation the formal group is constant there. Form $M$ from these representatives as at the end of~\S3.1. Each point of the kernel has a nonzero multiple in $M$, hence belongs to $V$ by~\eqref{eq:nilp}. Theorem~\ref{thm:B} and Lemma~\ref{lem:dense-inv} prove specialness in the algebraic closure of the local field. Density is preserved under extension by expansion of coefficients in a field basis. Lemma~\ref{lem:special-torsion} gives descent and base change to the original algebraically closed field.
+\end{proof}
+
+\section{Removing the field restriction}
+
+For clarity we verify that the reduction of Ghioca and Moosa \cite[Theorem~2.2]{GM} works within the class of Theorem~\ref{thm:A}. It uses quotients by stabilizers and induction inside the same ambient group.
+
+\begin{lemma}\label{lem:quot}
+Every semiabelian quotient of a group in Theorem~\ref{thm:A} again belongs to that class.
+\end{lemma}
+
+\begin{proof}
+Compose an isogeny from the product with the quotient. The image $U$ of the ordinary factor is ordinary. Its abelian quotient is a quotient of the original ordinary abelian quotient, since a torus maps trivially into an abelian variety. Ordinarity passes to quotients by complete reducibility and isogeny invariance of $p$-rank. For the latter one can use the rank of the inverse limit of geometric $p$-power torsion under multiplication by $p$, unchanged after tensoring with $\Q_p$ under an isogeny. Both dimension and $p$-rank add on products, and $p$-rank is at most dimension.
+
+Let $D$ be the constant factor and $B\subset D$ the identity component of the reduced inverse image of $U$. It descends to $\overline{\F}_p$ because its torsion is dense and all torsion of $D$ is constant. There is a constant complementary semiabelian subvariety $D'$ with $B+D'=D$ and finite intersection. Here are details. Over a finite field splitting its torus, the constant group $D$ is isogenous to a product of a torus and an abelian variety. Indeed, if $\varphi$ is the $q$-Frobenius then $\varphi-[q]$ kills the torus and induces an isogeny on the abelian quotient, since its Frobenius eigenvalues have absolute value $\sqrt{q}$ \cite[proof of Theorem~3.6]{PR}. The image is therefore an abelian subvariety mapping isogenously onto the abelian quotient. In such a product every connected reduced subgroup is the product of a subtorus and an abelian subvariety. After dividing out its torus it is abelian and has zero projection to the remaining torus. Apply this to the reduced identity component of the inverse image of $B$. Take complements on the torus by rational linear algebra on characters, and on the abelian variety by a polarization. More explicitly, for an abelian subvariety $J$ of an abelian variety $A$, the map $A\to A^\vee\to J^\vee$ from a polarization restricts to an isogeny on $J$, so the reduced identity component of its kernel is a complement. Sending the product complement down gives $D'$, all over the constant field.
+
+Now $U\times D'$ maps onto the desired quotient by addition with finite kernel, since the full inverse image of $U$ in $D$ has only finitely many components and its intersection with $D'$ is finite.
+\end{proof}
+
+To prove Theorem~\ref{thm:A} use induction on $\dim X$, starting with points. We can divide out the full reduced stabilizer of $X$. Indeed, the quotient map $\rho$ sends $X$ to a closed set since $X$ is saturated and $\rho$ is open. The image has trivial stabilizer on geometric points and the group stays in the class by Lemma~\ref{lem:quot}. If the dimension drops, apply induction there. Otherwise it suffices to handle the same dimension with trivial stabilizer. To lift~\eqref{eq:special} from the quotient, lift its translation and take the inverse image of its semiabelian subgroup. The translated $X$ lies in one component of this inverse image. Translate again by a point of the kernel of $\rho$ to put this component at the identity. Such a point exists since the identity component maps onto the connected subgroup below by dimension. Saturation under the kernel then gives the whole inverse image in the identity component, as required.
+
+\subsection{Torsion in translates}
+
+Assume now that the stabilizer on geometric points is trivial. Enlarge $\Gamma$ to the full division hull of a finitely generated group $\Gamma_0$. Choose a finitely generated field $K_0$ defining $G,X$ and the generators. Then $\Gamma$ is contained in $G(\overline{K_0})$.
+
+We use the following two inputs of \cite[\S2]{GM}.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item By the uniform torsion lemma \cite[Lemma~2.3 and its proof]{GM}, there are finitely many irreducible closed subvarieties $Y_i$ with dense torsion such that, for each $a\in\Gamma$, the torsion in $X-a$ is covered by translates $\zeta+Y_i$ contained in $X-a$, using a torsion point $\zeta$ common to the selected indices. We use only this covering and containment. The lemma is due to Scanlon, and its proof in~\cite{GM} uses the difference-field argument from their reference~[11].
+\item For each fixed positive integer $d$, the torsion points of degree strictly less than $d$ over $K_0^{\perf}$ form a finite set \cite[Claim~2.5]{GM}.
+\end{itemize}
+
+For each positive-dimensional $Y_i$ put
+\[
+W_i = \{w\in G : w + Y_i \subseteq X\}.
+\]
+This is closed as an intersection of translates. It has dimension smaller than $\dim X$ if nonempty. In fact, a component of dimension $\dim X$ would translate onto $X$ by every point of $Y_i$, giving nonzero translations preserving $X$. By induction each component of the closure of $W_i\cap\Gamma$ is special. Take the closures of their sums with the corresponding $Y_i$. By Lemma~\ref{lem:special-torsion} these are special subvarieties in $X$. If one is $X$, we are done. Otherwise remove their finite union, leaving a dense open $U\subseteq X$. Enlarge $K_0$ to define $U$, which is possible by adjoining finitely many coefficients. The generators remain rational and every element of $\Gamma$ remains algebraic over this field.
+
+For $a\in U\cap\Gamma$ the positive-dimensional pieces of the uniform torsion covering cannot meet $U-a$. Indeed, $a+\zeta$ belongs to $W_i\cap\Gamma$ for every selected positive-dimensional piece, so the whole translated piece was removed. Hence the number of torsion points of $U-a$ is bounded by a fixed integer $b$.
+
+Write $K_* = K_0^{\perf}$. For every $\sigma\in\operatorname{Gal}(\overline{K_0}/K_*)$ the difference $\sigma a - a$ is torsion, since a multiple of $a$ lies in $\Gamma_0$, and belongs to $U-a$. There are at most $b$ possibilities for fixed $a$. Thus $[K_*(a):K_*]\le b$ by perfectness, and each difference has degree at most $b^2 < b^2 + 1$ over $K_*$. By the second input (with $d = b^2 + 1$) the possibilities are now finite independently of $a$. For any nonzero difference $t$ the corresponding points belong to the proper closed subset $X\cap (X-t)$ by triviality of the stabilizer. Removing finitely many such subsets leaves a dense set of points of $\Gamma$ fixed by every $\sigma$. Consequently,
+\[
+X \cap \bigl(\Gamma\cap G(K_*)\bigr) \quad \text{is Zariski dense in } X.
+\]
+Proposition~\ref{prop:perf} applies to this finite-rank subgroup. This proves Theorem~\ref{thm:A}. \hfill$\square$
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{GM}
+
+\bibitem[A]{A}
+E.~Ambrosi, \emph{Perfect points of abelian varieties}, arXiv:2103.16568v3.
+
+\bibitem[GM]{GM}
+D.~Ghioca and R.~Moosa, \emph{Division points on subvarieties of isotrivial semi-abelian varieties}, Int.\ Math.\ Res.\ Not.\ \textbf{2006} (2006), Art.\ ID 65437, 23~pp.
+
+\bibitem[G]{G}
+D.~Goel, \emph{The Full Mordell--Lang Conjecture Proved in Positive Characteristic}, Zenodo (2026), Hexagon~2612.02789, \href{https://doi.org/10.5281/zenodo.25274890}{doi:10.5281/zenodo.25274890}
+
+\bibitem[H]{H}
+D.~Helm, \emph{An ordinary abelian variety with an \'etale self-isogeny of $p$-power degree and no isotrivial factors}, arXiv:2009.08236v2.
+
+\bibitem[PR]{PR}
+R.~Pink and D.~R\"ossler, \emph{On $\psi$-invariant subvarieties of semiabelian varieties and the Manin--Mumford conjecture}, J.\ Algebraic Geom.\ \textbf{13} (2004), 771--798.
+
+\bibitem[Z]{Z}
+P.~Ziegler, \emph{Mordell--Lang in positive characteristic}, Rend.\ Semin.\ Mat.\ Univ.\ Padova \textbf{134} (2015), doi:10.4171/RSMUP/134-3.
+
+\end{thebibliography}
+
+\end{document}
