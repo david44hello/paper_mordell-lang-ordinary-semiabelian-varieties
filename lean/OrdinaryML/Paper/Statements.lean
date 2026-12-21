@@ -2,7 +2,13 @@
 module
 
 public import OrdinaryML.Defs
+public import OrdinaryML.World
 public import OrdinaryML.Proofs.ChartLink
+public import OrdinaryML.Proofs.TheoremB
+public import OrdinaryML.Proofs.Stage2
+public import OrdinaryML.Proofs.BaseChangeLemma
+public import OrdinaryML.Proofs.Prop61
+public import OrdinaryML.Proofs.TheoremA
 public import OrdinaryML.Proofs.TupleDegree
 public import OrdinaryML.Proofs.Companion
 public import OrdinaryML.Proofs.Bezout
@@ -26,13 +32,18 @@ public import Mathlib.Topology.ContinuousOn
 /-!
 # Statements
 
-One theorem per formalized claim of the paper
+One theorem per claim of the paper
 *Full Mordell–Lang for ordinary semiabelian varieties in positive characteristic*.
-Each docstring names the section of the paper. Theorems A and B, Proposition 6.1 and the
-geometric content of Lemmas 5.1, 5.2 and 7.1 concern semiabelian varieties, formal groups and
-subvarieties, which are beyond Lean's library; `CLAIM_MAP.tsv` records what is outside the
-formalization. The algebraic steps of their proofs are stated here in the generality in which
-the paper uses them.
+Each docstring names the section of the paper. Lean's library has no semiabelian varieties,
+isogenies or formal groups in several variables, so Theorems A and B, Proposition 6.1 and
+Lemmas 5.1, 5.2 and 7.1 are stated over interfaces whose fields are standard facts or cited
+results, each in its source's own terms (`Defs.lean`: the local setup `LocalModel`;
+`World.lean`: `SAWorld`, `Arith`, `GeomSec7`, `Cited`, `CitedSec7`, `CitedLocal`, `BaseChange`).
+They are proved for every model of those interfaces: the main results are proved given the listed
+standard and cited inputs, and no deduction of the paper is assumed. Some proofs follow different
+routes from the printed ones (`WHAT_TO_READ.md`). The algebraic steps are also stated separately,
+in the generality in which the paper uses them. `CLAIM_MAP.tsv` maps each claim to its theorem and
+inputs.
 -/
 
 @[expose] public section
@@ -41,6 +52,28 @@ open Polynomial IntermediateField Topology
 
 namespace OrdinaryML
 
+/-! ## §1 The finite-rank problem -/
+
+/-- §1, Theorem A. Let `L` be algebraically closed of characteristic `p > 0` and `G/L`
+isogenous to a product of an ordinary semiabelian variety and a constant one (either factor may
+be trivial). Let `Γ ≤ G(L)` have finite rank and `X ⊆ G` be irreducible with `X(L) ∩ Γ` Zariski
+dense in `X`. Then `X` is special: `X = a + π⁻¹(X₀)` as in `(1)`. Semiabelian varieties over `L`
+are seen through `SAWorld p L`; the inputs are the standard facts in `SAWorld`, `Arith`,
+`GeomSec7` and the cited results in `Cited`, `CitedSec7`, `CitedLocal`. -/
+theorem theorem_A {p : ℕ} [Fact p.Prime] {L : Type} [Field L] [IsAlgClosed L] [CharP L p]
+    (W : SAWorld p L) (hW : W.Cited) (Ar : W.Arith) (hloc : W.CitedLocal Ar)
+    (h7 : W.CitedSec7 Ar) (hg : W.GeomSec7) (G : W.Obj) (hG : W.InClass G)
+    (Γ : AddSubgroup (W.Pt G)) (hΓ : FiniteRank Γ) (X : Set (W.Pt G)) (hX : IsClosed X)
+    (hXi : IsIrreducible X) (hd : X ⊆ closure (X ∩ Γ)) : W.IsSpecial X :=
+  theorem_A_proof W hW Ar hloc h7 hg G hG Γ hΓ X hX hXi hd
+
+/-- §1. Finite rank (`dim_ℚ (Γ ⊗ ℚ) < ∞`) is equivalent to containment in the division hull of a
+finitely generated group: every element has a nonzero multiple in a fixed finitely generated
+subgroup. -/
+theorem sec1_finiteRank_iff {A : Type*} [AddCommGroup A] (Γ : AddSubgroup A) :
+    FiniteRank Γ ↔ ∃ Γ₀ : AddSubgroup A, Γ₀.FG ∧ ∀ x ∈ Γ, ∃ n : ℤ, n ≠ 0 ∧ n • x ∈ Γ₀ :=
+  sec1_finiteRank_iff_proof Γ
+
 /-! ## §2 Separating the coefficient variable -/
 
 /-- §2, Lemma 2.1. For a finite list of series `H(t, Z) = ∑_i t^i H_i(Z)` in `k[[t, Z]]` (here
@@ -48,8 +81,9 @@ over any noetherian commutative ring `k`, in particular `k = 𝔽_q`) there is `
 whenever `Q > b` and every coordinate of `z` lies in `t^Q k[[t^Q]]` (that is, `z = w(t^Q)` with `w`
 of zero constant term), `H(t, z) = 0` forces `H_i(z) = 0` for every `i`. In particular the first
 argument can then be replaced by any series of positive valuation, or by zero, keeping `z`
-fixed. Everything here is at one finite level `k[[t]]`; the paper's union `R_∞` of levels is
-handled by passing to a common finite level, a step not encoded in Lean. -/
+fixed. This helper is stated at one finite level `k[[t]]`. The passage from the union `R_∞` of
+levels to a common finite level is made separately, in the proof of Theorem B, through the level
+coordinates of `LocalModel` (`LocalModel.equations_of_levelClosed`). -/
 theorem lemma_2_1 {k σ ι : Type*} [CommRing k] [IsNoetherianRing k] [Finite σ] [Finite ι]
     (H : ι → ℕ → MvPowerSeries σ k) :
     ∃ b : ℕ, 1 ≤ b ∧ ∀ (Q : ℕ) (hQ : Q ≠ 0), b < Q → ∀ w : σ → PowerSeries k,
@@ -64,7 +98,8 @@ theorem lemma_2_1 {k σ ι : Type*} [CommRing k] [IsNoetherianRing k] [Finite σ
 every integral power of the `q`-Frobenius on `z`, positive or negative: `H_i(z^{q^m}) = 0` if and
 only if `H_i(z) = 0`, since `H_i` has coefficients in `k`. This is stated at one finite level
 `k[[t]]` for `m ≥ 0`; a negative power is the case of a `q^m`-th root at a higher level, by
-applying the equivalence to that root. The union of levels is not encoded in Lean. -/
+applying the equivalence to that root. This helper is stated at one finite level; the levels of
+the local setup are handled in the proof of Theorem B (`LocalModel.levCoord`). -/
 theorem sec2_frobenius_persistence {k σ : Type*} [Field k] [Fintype k] [Finite σ]
     (f : MvPowerSeries σ k) (z : σ → PowerSeries k)
     (hz : ∀ s, PowerSeries.constantCoeff (z s) = 0) (m : ℕ) :
@@ -215,6 +250,24 @@ theorem theorem_B_from_charts {k V : Type*} [Field k] [Fintype k]
       X = ⋃ a ∈ A, (a + ·) '' T a :=
   theorem_B_from_charts_proof F wf hcut hf hexh hK ho hclosed hc hb hu X hX
 
+open scoped PowerSeries.WithPiTopology in
+/-- §3, Theorem B as stated. In the local setup `Λ` of §3 (`LocalModel`: `𝒢/k[[t]]` with
+constant formal completion, `k = 𝔽_q`), let `M ⊆ 𝒫(R)` be a compact finitely generated
+`ℤ_p`-module with `F M ⊆ M` (compact for the `t`-adic topology on coordinates) and
+`V = ⋃_n F^{-n} M` as in (3). For every closed subvariety `X` of `G_{K̄}` there are finitely
+many `a_i ∈ V` and sets `T_i ⊆ V` with `F(T_i) = T_i` such that
+`X(K̄) ∩ V = ⋃_i (a_i + T_i)`, which is (4). -/
+theorem theorem_B {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [Fintype k] [CharP k p]
+    [TopologicalSpace k] [DiscreteTopology k] {Pt : Type} [AddCommGroup Pt] [TopologicalSpace Pt]
+    (Λ : LocalModel p k Pt)
+    (M : Submodule ℤ_[p] Λ.FP) (hMR : M ≤ Λ.PR) (hMfg : M.FG)
+    (hFM : ∀ x ∈ M, Λ.frob x ∈ M) (hMc : IsCompact (Λ.coord '' (M : Set Λ.FP)))
+    (X : Set Pt) (hX : IsClosed X) :
+    ∃ A : Set Λ.FP, A.Finite ∧ A ⊆ Λ.V M ∧ ∃ T : Λ.FP → Set Λ.FP,
+      (∀ a ∈ A, T a ⊆ Λ.V M ∧ Λ.frob '' T a = T a) ∧
+      {x | x ∈ Λ.V M ∧ Λ.emb x ∈ X} = ⋃ a ∈ A, (a + ·) '' T a :=
+  theorem_B_proof Λ M hMR hMfg hFM hMc X hX
+
 /-! ## §5 Passing from invariant sets to special subvarieties -/
 
 /-- §5, proof of Lemma 5.1 (density of prime-to-`p` torsion). Counting `ℓ^m`-torsion: if a
@@ -241,6 +294,64 @@ theorem lemma_5_2_bezout (P : ℤ[X]) (r : ℕ) (hr : 0 < r)
     ∃ (A B : ℤ[X]) (n : ℤ), n ≠ 0 ∧ A * P + B * (X ^ r - 1) = C n :=
   lemma_5_2_bezout_proof P r hr hP
 
+/-- §5, Lemma 5.1 (except base change, which is stated with Proposition 6.1). For semiabelian
+varieties over an algebraically closed field: an irreducible subvariety is special `(1)` iff some
+translate contains a Zariski-dense set of torsion points; specialness passes to the closure of a
+homomorphic image and to the closure of a sum of two special subvarieties, and holds for an
+irreducible subvariety iff it holds for the closure of its image under an isogeny. The clauses
+are proved from the cited results in `SAWorld.Cited` ([PR Thm. 3.6(b)] and [Z Thm. 3.10], in
+their own terms) and the standard facts of `SAWorld`, by the paper's argument. -/
+theorem lemma_5_1 {p : ℕ} [Fact p.Prime] {L : Type} [Field L] [IsAlgClosed L] [CharP L p]
+    (W : SAWorld p L) (hW : W.Cited) :
+    (∀ G (X : Set (W.Pt G)), IsClosed X → IsIrreducible X →
+      (W.IsSpecial X ↔ W.HasDenseTorsionTranslate X)) ∧
+    (∀ G H (f : W.Hom G H) (X : Set (W.Pt G)), IsClosed X → IsIrreducible X → W.IsSpecial X →
+      W.IsSpecial (closure (W.hom f '' X))) ∧
+    (∀ G (X Y : Set (W.Pt G)), IsClosed X → IsIrreducible X → W.IsSpecial X → IsClosed Y →
+      IsIrreducible Y → W.IsSpecial Y → W.IsSpecial (closure (Set.image2 (· + ·) X Y))) ∧
+    (∀ G H (f : W.Hom G H), W.IsIsogeny f → ∀ X : Set (W.Pt G), IsClosed X → IsIrreducible X →
+      (W.IsSpecial X ↔ W.IsSpecial (closure (W.hom f '' X)))) :=
+  lemma_5_1_proof W hW
+
+open scoped PowerSeries.WithPiTopology in
+/-- §5.1, Lemma 5.2. In Theorem B, with `G_{K̄}` a semiabelian variety of the world `W` over
+`K̄` and `F` killed by a good polynomial (§3.1: the argument of [Z Prop. 4.16(i)] with
+[GM Fact 3.1]; `LocalModel.exists_goodPoly_of_embedding` gives such a polynomial from an injective
+`F`-equivariant embedding into the special fibre and GM's annihilator): if `X` is irreducible and
+`X(K̄) ∩ V` is Zariski dense in `X`, then `X` is special. (The paper notes this already follows
+from [Z Thm. 3.10]; that is the route taken.) -/
+theorem lemma_5_2 {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [Fintype k] [CharP k p]
+    [TopologicalSpace k] [DiscreteTopology k] {Ω : Type} [Field Ω] [IsAlgClosed Ω] [CharP Ω p]
+    (W : SAWorld p Ω) (hW : W.Cited) (G : W.Obj) (Λ : LocalModel p k (W.Pt G))
+    (hP : ∃ P : ℤ[X], IsGoodPoly P ∧ aeval (show AddMonoid.End Λ.FP from Λ.frob.toAddMonoidHom) P = 0)
+    (M : Submodule ℤ_[p] Λ.FP) (hMR : M ≤ Λ.PR) (hMfg : M.FG)
+    (hFM : ∀ x ∈ M, Λ.frob x ∈ M) (hMc : IsCompact (Λ.coord '' (M : Set Λ.FP)))
+    (X : Set (W.Pt G)) (hX : IsClosed X) (hXi : IsIrreducible X)
+    (hd : X ⊆ closure (X ∩ Λ.emb '' Λ.V M)) : W.IsSpecial X :=
+  lemma_5_2_proof W hW G Λ hP M hMR hMfg hFM hMc X hX hXi hd
+
+/-! ## §6 The ordinary formal group -/
+
+/-- §6.1, Proposition 6.1. Let `K₀ ⊆ L` be finitely generated over `𝔽_p` and `Γ ⊆ G(K₀^perf)`
+of finite rank, with `G` and `X` defined over `K₀` and satisfying the hypotheses of Theorem A over
+`L`. If `Γ ∩ X` is dense in `X`, then `X` is special. -/
+theorem prop_6_1 {p : ℕ} [Fact p.Prime] {L : Type} [Field L] [IsAlgClosed L] [CharP L p]
+    (W : SAWorld p L) (hW : W.Cited) (Ar : W.Arith) (hloc : W.CitedLocal Ar) (G : W.Obj)
+    (hG : W.InClass G) (K₀ : Subfield L) (hK₀ : SubfieldFG K₀) (hGK : Ar.DefOver K₀ G)
+    (Γ : AddSubgroup (W.Pt G)) (hΓ : FiniteRank Γ) (hΓK : Γ ≤ Ar.Rat (perfSub K₀) G)
+    (X : Set (W.Pt G)) (hX : X ∈ Ar.ClosedOver K₀ G) (hXi : IsIrreducible X)
+    (hd : X ⊆ closure (X ∩ Γ)) : W.IsSpecial X :=
+  prop_6_1_proof W hW Ar hloc G hG K₀ hK₀ hGK Γ hΓ hΓK X hX hXi hd
+
+/-- §5, Lemma 5.1 (base change): specialness is unchanged by algebraically closed extension of the
+ground field [Z Lemma 3.4]. -/
+theorem lemma_5_1_baseChange {p : ℕ} [Fact p.Prime] {L L' : Type} [Field L] [IsAlgClosed L]
+    [CharP L p] [Field L'] [IsAlgClosed L'] [CharP L' p] (W : SAWorld p L) (W' : SAWorld p L')
+    (hW : W.Cited) (hW' : W'.Cited) (β : W.BaseChange W') (G : W.Obj) (X : Set (W.Pt G))
+    (hX : IsClosed X)
+    (hXi : IsIrreducible X) : W.IsSpecial X ↔ W'.IsSpecial (closure (β.pt G '' X)) :=
+  lemma_5_1_baseChange_proof W W' hW hW' β G X hX hXi
+
 /-! ## §7 Removing the field restriction -/
 
 /-- §7, proof of Lemma 7.1. Dimension and `p`-rank add on products and `p`-rank is at most
@@ -249,29 +360,37 @@ theorem lemma_7_1_rank_split (r₁ r₂ d₁ d₂ : ℕ) (h₁ : r₁ ≤ d₁) 
     (h : r₁ + r₂ = d₁ + d₂) : r₁ = d₁ ∧ r₂ = d₂ :=
   lemma_7_1_rank_split_proof r₁ r₂ d₁ d₂ h₁ h₂ h
 
-/-- §7.1. Over a perfect field `K_*`, an element of an algebraic closure with at most `b`
-distinct conjugates under `Gal` has degree at most `b`: `[K_*(a) : K_*] ≤ b` by perfectness.
-Stated for a field element; the passage from the point `a` to a generator of its field of
-definition is not encoded in Lean. -/
-theorem sec7_1_perfect_degree {K L : Type*} [Field K] [PerfectField K] [Field L] [Algebra K L]
-    [IsAlgClosure K L] (x : L) (b : ℕ)
+/-- §7, Lemma 7.1. Every semiabelian quotient of a group in the class of Theorem A (isogenous to
+an ordinary semiabelian variety times a constant one) is again in that class. -/
+theorem lemma_7_1 {p : ℕ} [Fact p.Prime] {L : Type} [Field L] [IsAlgClosed L] [CharP L p]
+    (W : SAWorld p L) {G Q : W.Obj} (hG : W.InClass G) (q : W.Hom G Q)
+    (hq : Function.Surjective (W.hom q)) : W.InClass Q :=
+  lemma_7_1_proof W hG q hq
+
+/-- §7.1. Over a perfect field `K_*` inside an algebraically closed `L` (not necessarily algebraic
+over `K_*`), an element algebraic over `K_*` with at most `b` distinct conjugates under
+`Aut(L/K_*)` has degree at most `b`: `[K_*(a) : K_*] ≤ b` by perfectness. -/
+theorem sec7_1_perfect_degree {K L : Type*} [Field K] [PerfectField K] [Field L] [IsAlgClosed L]
+    [Algebra K L] (x : L) (hx : IsAlgebraic K x) (b : ℕ)
     (hb : (Set.range fun σ : L ≃ₐ[K] L => σ x).encard ≤ b) :
     Module.finrank K K⟮x⟯ ≤ b :=
-  sec7_1_perfect_degree_proof x b hb
+  sec7_1_perfect_degree_proof x hx b hb
 
-/-- §7.1, for points. Over a perfect field `K_*`, a point given by finitely many coordinates
-`x_i` in an algebraic closure, with at most `b` distinct conjugate points `(σ x_i)_i` under `Gal`,
-has field of definition `K_*(x)` of degree at most `b`: `[K_*(a) : K_*] ≤ b` by perfectness, for
-`a` in an affine chart. -/
-theorem sec7_1_tuple_degree {K L ι : Type*} [Field K] [PerfectField K] [Field L] [Algebra K L]
-    [IsAlgClosure K L] [Finite ι] (x : ι → L) (b : ℕ)
+/-- §7.1, for points. Over a perfect field `K_*` inside an algebraically closed `L` (not
+necessarily algebraic over `K_*`), a point given by finitely many coordinates `x_i` algebraic
+over `K_*`, with at most `b` distinct conjugate points `(σ x_i)_i` under `Aut(L/K_*)`, has field
+`K_*(x)` of degree at most `b`: `[K_*(a) : K_*] ≤ b` for `a` in an affine chart. For the points of
+`SAWorld` this is `Arith.finrank_ptField_le_orbit`, used in the proof of Theorem A. -/
+theorem sec7_1_tuple_degree {K L ι : Type*} [Field K] [PerfectField K] [Field L] [IsAlgClosed L]
+    [Algebra K L] [Finite ι] (x : ι → L) (hx : ∀ i, IsAlgebraic K (x i)) (b : ℕ)
     (hb : (Set.range fun σ : L ≃ₐ[K] L => fun i => σ (x i)).encard ≤ b) :
     Module.finrank K (IntermediateField.adjoin K (Set.range x)) ≤ b :=
-  sec7_1_tuple_degree_proof x b hb
+  sec7_1_tuple_degree_proof x hx b hb
 
 /-- §7.1. If `K_*(a)` and `K_*(σ a)` have degree at most `b`, the field they generate, which
 contains the difference `σ a - a`, has degree at most `b^2 < b^2 + 1` over `K_*`. Stated for
-intermediate fields; the fields of definition of the points are not encoded in Lean. -/
+intermediate fields. The proof of Theorem A takes another route to the same bound: it bounds the
+conjugates of the difference by ordered pairs of conjugates of the two points. -/
 theorem sec7_1_compositum_degree {K L : Type*} [Field K] [Field L] [Algebra K L]
     (E₁ E₂ : IntermediateField K L) [FiniteDimensional K E₁] [FiniteDimensional K E₂] (b : ℕ)
     (h₁ : Module.finrank K E₁ ≤ b) (h₂ : Module.finrank K E₂ ≤ b) :

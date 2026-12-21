@@ -1,8 +1,10 @@
-# Lean proofs: the separation lemma and the reduction of the local theorem for full Mordell–Lang for ordinary semiabelian varieties in positive characteristic
+# Lean proofs for full Mordell–Lang for ordinary semiabelian varieties in positive characteristic
 
-This folder proves in Lean 4, with Lean's mathematical library, the separation lemma (Lemma 2.1) at each finite level, the decomposition (4) of its local Theorem B under explicit hypotheses (equations in formal coordinates, compactness and the noetherian property), and selected algebraic steps of the proofs of Lemmas 5.1, 5.2 and 7.1 and of §§3.1, 4 and 7.1: the division hull of a Frobenius-stable module, the polynomial properties of the Frobenius polynomial, the companion matrix and Bézout identity of Lemma 5.2, the torsion count, and the degree bounds over a perfect field. Every theorem is proved outright, with its hypotheses stated in full. Theorems A and B themselves are not formalized.
+The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties).
 
-What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO_READ.md).
+This folder proves in Lean 4, with Lean's mathematical library, every claim of the paper. These are Theorems A and B, Proposition 6.1, Lemmas 2.1, 5.1, 5.2 and 7.1, and the steps of §§1, 3, 4, 6 and 7. Where the paper uses semiabelian varieties, isogenies or formal groups, which Lean's library does not have, the theorems are stated over interfaces. These are structures whose fields are standard facts or results cited from other papers, each in its source's own terms. The theorems are proved for every model of those interfaces, given the listed standard and cited inputs. No deduction of the paper is assumed, and some proofs follow different routes from the printed ones. There are no axioms beyond Lean's three standard ones.
+
+What is proved, what each interface assumes, and where each input comes from: [WHAT_TO_READ.md](WHAT_TO_READ.md).
 
 ## How to verify
 
@@ -13,7 +15,7 @@ What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO
 
    It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
 
-       Audited 16 distinct declarations across 16 mapped rows (13 unmapped).
+       Audited 24 distinct declarations across 29 mapped rows (2 unmapped).
        PASS Published AUDIT.md matches the permitted axiom reports.
        PASS Build, source scan and mapped declaration audit.
 

@@ -2,31 +2,21 @@
 module
 
 public import OrdinaryML.Defs
-public import Mathlib.FieldTheory.Minpoly.IsConjRoot
-public import Mathlib.FieldTheory.Perfect
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-public import Mathlib.Data.Set.Card
+public import OrdinaryML.Proofs.AlgebraicTuple
 
 open IntermediateField
 
 namespace OrdinaryML
 
-/-- Count the roots of the separable minimal polynomial in the algebraic closure.
-Normality realizes each such root as a conjugate under an automorphism. -/
-public theorem sec7_1_perfect_degree_proof {K L : Type*} [Field K] [PerfectField K] [Field L] [Algebra K L]
-    [IsAlgClosure K L] (x : L) (b : ℕ)
+/-- The degree bound for one element algebraic over the perfect `K`, in any algebraically closed
+`L`: the one-coordinate case of `tuple_degree_le_orbit`. -/
+public theorem sec7_1_perfect_degree_proof {K L : Type*} [Field K] [PerfectField K] [Field L]
+    [IsAlgClosed L] [Algebra K L] (x : L) (hx : IsAlgebraic K x) (b : ℕ)
     (hb : (Set.range fun σ : L ≃ₐ[K] L => σ x).encard ≤ b) :
     Module.finrank K K⟮x⟯ ≤ b := by
-  have hsep : IsSeparable K x := Algebra.IsSeparable.isSeparable K x
-  have hs : (minpoly K x).rootSet L ⊆ Set.range (fun σ : L ≃ₐ[K] L => σ x) := by
-    intro y hy
-    exact ((isConjRoot_iff_mem_minpoly_rootSet hsep.isIntegral).mpr hy).symm.exists_algEquiv
-  have hle := (Set.encard_mono hs).trans hb
-  have hcard : Fintype.card ((minpoly K x).rootSet L) = (minpoly K x).natDegree :=
-    Polynomial.card_rootSet_eq_natDegree hsep ((IsAlgClosure.isAlgClosed K).splits _)
-  rw [← Set.coe_fintypeCard, hcard] at hle
-  rw [IntermediateField.adjoin.finrank hsep.isIntegral]
-  exact_mod_cast hle
+  have h := tuple_degree_le_orbit (ι := Unit) (fun _ => x) (fun _ => hx)
+  rw [show (fun σ : L ≃ₐ[K] L => fun _ : Unit => σ x) = Function.const Unit ∘ (fun σ => σ x)
+    from rfl, Set.range_comp, Function.const_injective.encard_image, Set.range_const] at h
+  exact_mod_cast h.trans hb
 
 end OrdinaryML

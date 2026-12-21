@@ -4,6 +4,9 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
 \PassOptionsToPackage{hyphens}{url}
 \usepackage[margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 
 \urldef{\ghvoneurl}\url{https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/v1}
@@ -40,7 +43,7 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25449621}{First version: December 20, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25449621}{December 20, 2026, 12:00 UTC}\footnotemark[1]
 \end{center}
 \vspace{0.5\baselineskip}
 
@@ -49,16 +52,14 @@ We prove the full Mordell--Lang conjecture in positive characteristic for ordina
 
 Let $L$ be algebraically closed of characteristic $p>0$, let $G$ be such a semiabelian variety over $L$, and let $\Gamma\subseteq G(L)$ satisfy $\dim_{\Q}(\Gamma\otimes_{\Z}\Q)<\infty$. If $\Gamma$ meets an irreducible closed subvariety $X$ densely, then a translate of $X$ is the full inverse image of a subvariety defined over $\overline{\F}_p$ under a surjective homomorphism from a semiabelian subvariety of $G$ to a semiabelian variety defined over $\overline{\F}_p$.
 
-Our local result describes the intersection of an algebraic subvariety with a subgroup of the formal neighborhood of the identity at a place of good reduction. When the formal group has a model over the finite residue field, take a compact finitely generated Frobenius-stable $\Z_p$-module and the union of all its inverse Frobenius images. The intersection with this union is a finite union of translates of sets invariant under Frobenius in both directions. Separating a leading term at unbounded Frobenius depth reduces the problem to proper closed subsets, avoiding any finite generation assumption on the group of perfect points. The deduction of the local Frobenius decomposition from explicit formal-coordinate hypotheses is verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+Our local result describes the intersection of an algebraic subvariety with a subgroup of the formal neighborhood of the identity at a place of good reduction. When the formal group has a model over the finite residue field, take a compact finitely generated Frobenius-stable $\Z_p$-module and the union of all its inverse Frobenius images. The intersection with this union is a finite union of translates of sets invariant under Frobenius in both directions. Separating a leading term at unbounded Frobenius depth reduces the problem to proper closed subsets, avoiding any finite generation assumption on the group of perfect points.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper\_mordell-lang-ordinary-semiabelian-varieties/tree/main/timestamps}{timestamp proofs} on GitHub):
-\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-20, 12:00 UTC} --- v1 (GitHub): Full PDF, \LaTeX{} source, and Lean~4 formalization posted publicly (\ghvoneurl).
-\item \textbf{2026-12-20, 12:00 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25449621}{doi:10.5281/zenodo.25449621} (latest version at \href{https://doi.org/10.5281/zenodo.25449620}{doi:10.5281/zenodo.25449620}).
-\item \textbf{2026-12-20} --- v2 (wording clarification; mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25452183}{doi:10.5281/zenodo.25452183}, GitHub \url{https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/v2} (\href{https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/main/timestamps}{timestamp proofs} on GitHub).
+\footnotetext[1]{Public chronology (UTC; \href{https://github.com/david44hello/paper\_mordell-lang-ordinary-semiabelian-varieties/tree/main/timestamps}{timestamp proofs}):\begin{itemize}[leftmargin=1.0em,topsep=0pt,itemsep=0pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-20, 12:00 UTC} --- v1: \href{https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/v1}{GitHub v1} $\cdot$ Zenodo \href{https://doi.org/10.5281/zenodo.25449621}{doi:10.5281/zenodo.25449621} (latest \href{https://doi.org/10.5281/zenodo.25449620}{doi:10.5281/zenodo.25449620})
+\item \textbf{2026-12-21, 12:26 UTC} --- v2 (Lean~4 files updated, mathematics unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25452183}{doi:10.5281/zenodo.25452183} $\cdot$ \href{https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/v2}{GitHub v2}
 \end{itemize}}
-\footnotetext[2]{The finite-level coefficient-separation lemma, the deduction of the local Frobenius decomposition under explicit formal-coordinate, compactness, and Noetherian hypotheses, and selected algebraic and field-degree steps are verified in Lean~4, while the semiabelian-variety and good-reduction theorems remain outside the formalization (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Lean source: \ghleanurl). Details: We verify Lemma~2.1 at each finite level and derive decomposition~(4) under the formal coordinate, Frobenius, compactness, and neighborhood hypotheses of \S\S3--4 for a Noetherian family of closed traces stable under the orbit intersections in \S4.2, together with the torsion count in Lemma~5.1, the companion-matrix and B\'ezout steps in Lemma~5.2, the rank arithmetic in Lemma~7.1, and the field-degree bounds in \S7.1. Theorems~A and~B and Proposition~6.1 are not formalized as stated.}
-\footnotetext[3]{Polished version of paper forthcoming.}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 17 of 24 checked statements are proved unconditionally (Lemma~2.1, the finite-rank criterion of \S1, Frobenius persistence, the division hull and Frobenius polynomial of \S3.1, the five reduction steps of \S\S3--4, the torsion count for Lemma~5.1, the companion matrix and B\'ezout steps for Lemma~5.2, the rank arithmetic for Lemma~7.1, and the three degree bounds of \S7.1), and 7 (Theorems~A and~B, Proposition~6.1, Lemmas~5.1, 5.2 and~7.1, and the base-change clause of Lemma~5.1) are proved from explicit hypotheses passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). These hypotheses are standard facts on semiabelian varieties, formal groups and fields of definition, and cited results of \cite{PR}, \cite{Z} and \cite{GM}, each in its source's own terms.}
+\setcounter{footnote}{2}
 
 \section{The finite-rank problem}
 
@@ -333,7 +334,7 @@ X \cap \bigl(\Gamma\cap G(K_*)\bigr) \quad \text{is Zariski dense in } X.
 Proposition~\ref{prop:perf} applies to this finite-rank subgroup. This proves Theorem~\ref{thm:A}. \hfill$\square$
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{GM}
 

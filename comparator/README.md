@@ -1,6 +1,6 @@
 # Comparing the statements
 
-`Challenge.lean` states the 16 theorems of `lean/OrdinaryML/Paper/Statements.lean` with their proofs left open. `comparator.json` lists them and permits only the axioms `propext`, `Classical.choice` and `Quot.sound`. `lake comparator` builds both sides in a sandbox and checks that each listed theorem is proved in the library with exactly the challenge's statement and only those axioms.
+`Challenge.lean` states the 24 theorems of `lean/OrdinaryML/Paper/Statements.lean` with their proofs left open. It imports the definitions and interfaces of `OrdinaryML.Defs` and `OrdinaryML.World` from the library; their files are hashed in `lean/FROZEN_STATEMENTS_SHA256SUMS`. `comparator.json` lists them and permits only the axioms `propext`, `Classical.choice` and `Quot.sound`. `lake comparator` builds both sides in a sandbox and checks that each listed theorem is proved in the library with exactly the challenge's statement and only those axioms.
 
 ## How to run
 
