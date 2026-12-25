@@ -78,13 +78,13 @@ public theorem aeval_intertwine {M N : Type*} [AddCommGroup M] [AddCommGroup N] 
 namespace CitedLocal
 
 /-- §6. The local embedding of Proposition 6.1, derived from one local witness. -/
-public theorem local_embedding {W : SAWorld p L} {Ar : W.Arith} (hloc : W.CitedLocal Ar) :
+public theorem local_embedding.{u} {W : SAWorld.{u} p L} {Ar : W.Arith} (hloc : W.CitedLocal Ar) :
     ∀ K, SubfieldFG K → (K : Set L).Infinite → ∀ (A C : W.Obj), W.IsOrdinary A →
     W.IsConstant C → Ar.DefOver K (W.prod A C) →
     ∀ S : Finset (Ar.Rat (perfSub K) (W.prod A C)),
     ∃ (k : Type) (_ : Field k) (_ : Fintype k) (_ : CharP k p) (_ : TopologicalSpace k)
       (_ : DiscreteTopology k) (Ω : Type) (_ : Field Ω) (_ : IsAlgClosed Ω) (_ : CharP Ω p)
-      (W' : SAWorld p Ω) (G' : W'.Obj) (Λ : LocalModel p k (W'.Pt G'))
+      (W' : SAWorld.{u} p Ω) (G' : W'.Obj) (Λ : LocalModel p k (W'.Pt G'))
       (ψ : Ar.Rat (perfSub K) (W.prod A C) →+ W'.Pt G') (Int : AddSubgroup (W'.Pt G'))
       (R : Type) (_ : AddCommGroup R) (_ : Finite R) (red : Int →+ R)
       (bc : Set (W.Pt (W.prod A C)) → Set (W'.Pt G')),

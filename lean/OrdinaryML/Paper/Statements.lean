@@ -34,16 +34,15 @@ public import Mathlib.Topology.ContinuousOn
 
 One theorem per claim of the paper
 *Full Mordell–Lang for ordinary semiabelian varieties in positive characteristic*.
-Each docstring names the section of the paper. Lean's library has no semiabelian varieties,
-isogenies or formal groups in several variables, so Theorems A and B, Proposition 6.1 and
-Lemmas 5.1, 5.2 and 7.1 are stated over interfaces whose fields are standard facts or cited
-results, each in its source's own terms (`Defs.lean`: the local setup `LocalModel`;
-`World.lean`: `SAWorld`, `Arith`, `GeomSec7`, `Cited`, `CitedSec7`, `CitedLocal`, `BaseChange`).
-They are proved for every model of those interfaces: the main results are proved given the listed
-standard and cited inputs, and no deduction of the paper is assumed. Some proofs follow different
-routes from the printed ones (`WHAT_TO_READ.md`). The algebraic steps are also stated separately,
-in the generality in which the paper uses them. `CLAIM_MAP.tsv` maps each claim to its theorem and
-inputs.
+Each docstring names the section of the paper. The abstract-interface statements below
+(`Defs.lean`: `LocalModel`; `World.lean`: `SAWorld`, `Arith`, `GeomSec7`, `Cited`, `CitedSec7`,
+`CitedLocal`, `BaseChange`) are proved for every model of their interfaces; the concrete
+Mathlib scheme and multidimensional formal-group-law formulations live in `OrdinaryML.Honest`
+(`OrdinaryML.Honest.formal_equations_of_closed`, `OrdinaryML.Honest.theorem_B_honest`,
+`OrdinaryML.Honest.prop_6_1_honest`, `OrdinaryML.Honest.theorem_A_honest`). Some proofs follow
+different routes from the printed ones (`WHAT_TO_READ.md`). The algebraic steps are also stated
+separately, in the generality in which the paper uses them. `CLAIM_MAP.tsv` and `README.md` map
+each claim to its theorem and honestly classify proved steps versus supplied inputs.
 -/
 
 @[expose] public section

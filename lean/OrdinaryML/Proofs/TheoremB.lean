@@ -128,16 +128,16 @@ end Chart
 
 open Chart
 
-public theorem theorem_B_proof {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [Fintype k]
+public theorem theorem_B_proof_of_fg {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [Fintype k]
     [CharP k p] [TopologicalSpace k] [DiscreteTopology k] {Pt : Type} [AddCommGroup Pt] [TopologicalSpace Pt]
     (Λ : LocalModel p k Pt)
     (M : Submodule ℤ_[p] Λ.FP) (hMR : M ≤ Λ.PR) (hMfg : M.FG)
-    (hFM : ∀ x ∈ M, Λ.frob x ∈ M) (_hMc : IsCompact (Λ.coord '' (M : Set Λ.FP)))
+    (hFM : ∀ x ∈ M, Λ.frob x ∈ M)
     (X : Set Pt) (hX : IsClosed X) :
     ∃ A : Set Λ.FP, A.Finite ∧ A ⊆ Λ.V M ∧ ∃ T : Λ.FP → Set Λ.FP,
       (∀ a ∈ A, T a ⊆ Λ.V M ∧ Λ.frob '' T a = T a) ∧
       {x | x ∈ Λ.V M ∧ Λ.emb x ∈ X} = ⋃ a ∈ A, (a + ·) '' T a := by
-  -- Compactness also follows from the finite p-adic parametrization.
+  -- Compactness follows from the finite p-adic parametrization.
   let W := points Λ M hFM
   let e := W.subtype
   let F := zmultiplesHom (AddAut W) (shift Λ M hFM)
@@ -177,5 +177,16 @@ public theorem theorem_B_proof {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [Fi
         exact ⟨v.2, hv⟩
     rw [hi, hX', biUnion_image]
     simp only [image_iUnion, hinv, image_image, map_add]
+
+public theorem theorem_B_proof {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [Fintype k]
+    [CharP k p] [TopologicalSpace k] [DiscreteTopology k] {Pt : Type} [AddCommGroup Pt] [TopologicalSpace Pt]
+    (Λ : LocalModel p k Pt)
+    (M : Submodule ℤ_[p] Λ.FP) (hMR : M ≤ Λ.PR) (hMfg : M.FG)
+    (hFM : ∀ x ∈ M, Λ.frob x ∈ M) (_hMc : IsCompact (Λ.coord '' (M : Set Λ.FP)))
+    (X : Set Pt) (hX : IsClosed X) :
+    ∃ A : Set Λ.FP, A.Finite ∧ A ⊆ Λ.V M ∧ ∃ T : Λ.FP → Set Λ.FP,
+      (∀ a ∈ A, T a ⊆ Λ.V M ∧ Λ.frob '' T a = T a) ∧
+      {x | x ∈ Λ.V M ∧ Λ.emb x ∈ X} = ⋃ a ∈ A, (a + ·) '' T a :=
+  theorem_B_proof_of_fg Λ M hMR hMfg hFM X hX
 
 end OrdinaryML

@@ -3,3 +3,10 @@ module
 
 public import OrdinaryML.Defs
 public import OrdinaryML.Paper.Statements
+public import OrdinaryML.Honest.Schemes
+public import OrdinaryML.Honest.FormalGroupLaw
+public import OrdinaryML.Honest.PadicAction
+public import OrdinaryML.Honest.LocalDefs
+public import OrdinaryML.Honest.LocalScheme
+public import OrdinaryML.Honest.WorldDefs
+public import OrdinaryML.Honest.SchemeWorld

@@ -1,1 +1,6 @@
 Copyright (C) Dave Goel 2026--now.
+
+This repository includes small definitional adaptations from the following Apache-2.0-licensed Lean 4 libraries (see lean/THIRD_PARTY.md):
+- lsernau/abc-lean (Apache License, Version 2.0)
+- google-deepmind/formal-papers (Apache License, Version 2.0)
+- LeanPool/lean-pool, ChabautyColeman.FormalGroupLaw, Copyright (c) 2026 Michael Stoll (Apache License, Version 2.0)

@@ -1,88 +1,51 @@
 # What to read
 
-This folder proves in Lean 4 every claim of the paper: Theorems A and B, Proposition 6.1, Lemmas 2.1, 5.1, 5.2 and 7.1, and the steps of §§1, 3, 4, 6 and 7. Lean's mathematical library (Mathlib) has no semiabelian varieties, isogenies, quotients, p-ranks or formal groups in several variables. Theorems A and B, Proposition 6.1 and Lemmas 5.1, 5.2 and 7.1 are therefore stated over *interfaces*: Lean structures whose fields are standard facts of algebraic geometry or results cited from other papers, each in its source's own terms and with its source named in the field's comment. Each such theorem is proved for every model of its interfaces: the main results are proved given the listed standard and cited inputs, and no deduction of the paper is an interface field. Some proofs follow different routes from the printed ones (see below). The steps that need no interface are stated and proved outright. The Lean files contain no axioms of their own, and `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for every theorem.
+The comments above the compared theorems name all hypotheses. All other comments of the library, also those at the head of a file, are short descriptions. They do not always repeat each hypothesis. What is proved is the Lean statement below the comment.
 
-The paper's claims are listed in [CLAIM_MAP.tsv](CLAIM_MAP.tsv). For each claim, `lean_declaration` names the compared theorem that covers it (one of the 24 in `comparator.json`; empty for an input row), and `supporting_declarations` names helper theorems and structures. `paper_lines` are line numbers of the TeX source of the paper's first edition (sha256 bdba5d13cec88b494c566566ca26b0d7d65b7857962e58ac6d631529bbed5527). Row numbers cited in the notes are line numbers of CLAIM_MAP.tsv itself. The scope classes are:
+This folder proves in Lean 4.35.0 the claims of *Full Mordell–Lang Conjecture Proven in Positive Characteristic for Ordinary Semiabelian Varieties* (`v3` TeX source sha256 `01d50a98e9524c9114ca3f0e68583f170512a4c67a9fa2c16fd84f17d8d1205c`):
 
-- `UNCONDITIONAL-CORE`: proved outright, with the hypotheses stated in the theorem.
-- `PROVED GIVEN`: proved for every model of the interfaces named in the row.
-- `STANDARD INPUT` and `CITED INPUT`: the row is itself an interface (standard facts, or results of other papers); its application in the paper is proved.
+- **Unconditional scheme & formal-group Theorem B (`OrdinaryML.Honest.theorem_B_honest`)**, built directly on Mathlib's `Scheme`, `Grp (Over (Spec (.of L)))`, `SemiabelianVariety`, multidimensional commutative formal group laws `FormalGroupLaw k (Fin g)`, concrete formal points `FormalPointsInf Φ = 𝒫(R_∞)`, a proved continuous `ℤ_p`-module action (`continuous_coord_smul_inf`), and linear-system descent (`formal_equations_of_closed`) on a `ConstantFormalChart`. This is the sole theorem selected in `comparator/Challenge.lean` and `comparator/comparator.json`.
+- **Scheme-level global Theorem A (`OrdinaryML.Honest.theorem_A_honest`) and Proposition 6.1 (`OrdinaryML.Honest.prop_6_1_honest`)**, wired through `HonestCitedLocal` and `ConstantFormalChart.toLocalModel` so the local step executes `theorem_B_honest`, with global algebraic-geometry foundations (`SemiabelianFoundations`, `SAWorld.Arith`, `SAWorld.GeomSec7`), published theorems (`[PR]`, `[Z]`, indexed `[GM, Lemma 2.3]` and `[GM, Claim 2.5]`), and the §6 local spreading-out / `ConstantFormalChart` witness (`HonestCitedLocal`) passed explicitly as typed hypotheses.
+- **All supporting algebraic/combinatorial steps and abstract-interface theorems** from `v2`/`v3` (`OrdinaryML/Paper/Statements.lean`).
 
-The statements are in [OrdinaryML/Paper/Statements.lean](OrdinaryML/Paper/Statements.lean). [AUDIT.md](AUDIT.md) lists the axioms that Lean reports for each mapped declaration. [AUDIT_NOTES.md](AUDIT_NOTES.md) records a qualification of one input's source.
+The Lean files contain no custom axioms and no `sorry`; `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound` for every declaration.
 
-## The interfaces
+The paper's claims are listed in [CLAIM_MAP.tsv](CLAIM_MAP.tsv). Scope classes:
+- `UNCONDITIONAL-CORE`: proved outright under the stated mathematical hypotheses on concrete Mathlib / `OrdinaryML.Honest` objects.
+- `PROVED GIVEN`: proved for every model of the explicit typed interfaces named in the row.
+- `STANDARD INPUT` and `CITED INPUT`: interface rows recording standard facts or published results of other papers.
 
-- [OrdinaryML/Defs.lean](OrdinaryML/Defs.lean): `FormalData`, the formal points 𝒫(R_∞) ⊇ 𝒫(R) of a model 𝒢/R, R = k[[t]], with constant formal completion; their coordinates, group law over k = 𝔽_q, the Frobenius F and the ℤ_p-action [Z §5.1]. `LocalModel` extends it with the points of the generic fibre and the inputs of §3, *Equations*: Galois descent of the closure of a set of K_∞-points, finite presentation over the directed union of the levels K_a, level coordinates, and the expansion of the equations of Y over K_a in formal coordinates, fixed before the point and given at one level of each point.
-- [OrdinaryML/FormalProduct.lean](OrdinaryML/FormalProduct.lean): the product of two such formal models is one (proved).
-- [OrdinaryML/World.lean](OrdinaryML/World.lean):
-  - `SAWorld p L`: semiabelian varieties over an algebraically closed L, seen through their points with the Zariski topology, with homomorphisms, products, images, quotients with their universal property, identity components, stabilizer quotients, dimension and p-rank, complements, constants (defined over 𝔽̄_p), and isogeny reversal [PR §2].
-  - `Arith`: fields of definition, rational points, the action of Aut(L/K), affine coordinates (the field of a point, `Arith.ptField`, is the field generated by its coordinate tuple), and descent of finitely many coefficients.
-  - `GeomSec7`: Krull dimension of closed sets.
-  - `Cited`: [PR Thm. 3.6(b)] and [Z Thm. 3.10], with specialness in Ziegler's sense [Z Def. 3.1] (`IsZSpecial`). The paper's specialness (1) is `IsSpecial`; the equivalences between the two and with dense torsion in a translate are proved (Bridges.lean).
-  - `CitedSec7`: [GM Lemma 2.3] and [GM Claim 2.5].
-  - `CitedLocal`: one local witness (`LocalWitness`) for Proposition 6.1. It has fields for each of the following, each sourced:
-    - the construction of §6 as in the proof of [Z Prop. 4.19];
-    - the rank facts from which the single slope 1 is derived in Lean ([Chai–Oort §§10.6–10.24], [Z Def. 4.1]);
-    - [Z Props. 4.10, 4.11];
-    - the special fibre with [GM Fact 3.1];
-    - reduction and torsion;
-    - [Z Lemma 4.18];
-    - base change with [Z Lemma 3.4] through the algebraic closure of K₀.
+[AUDIT.md](AUDIT.md) lists the kernel axioms Lean reports for every mapped declaration. [AUDIT_NOTES.md](AUDIT_NOTES.md) records two source qualifications (Chai–Oort `n = 1` and the indexed form of `[GM, Lemma 2.3]` vs. lines 320 and 330 of the `v3` manuscript). [THIRD_PARTY.md](THIRD_PARTY.md) lists Apache-2.0 definitional attributions.
 
-    Its application, `CitedLocal.local_embedding`, is proved (Proofs/Derived.lean).
-  - `BaseChange`: [Z Lemma 3.4] for an algebraically closed extension.
+## Module layout (`OrdinaryML/Honest/`)
 
-A trivial model of every interface is built in [Sanity.lean](Sanity.lean) (the lake target `Sanity`), and the main theorems are applied to it. This shows that the hypotheses can hold together, so the theorems are not vacuous. It says nothing about real varieties.
+- [OrdinaryML/Honest/Schemes.lean](OrdinaryML/Honest/Schemes.lean): `GroupScheme`, `AbelianVariety`, `splitTorus`, `IsTorus`, `IsSemiabelian`, `SemiabelianVariety`, `RationalPoints` (honest `L`-points with Zariski subspace topology via `pointEquivClosedPoint`), `NoetherianSpace`, `T1Space`, `continuous_add_left`, `continuous_neg`, `continuous_mapPoints`, `isClosedEmbedding_of_isClosedImmersion`, `AbelianVariety.nonempty_scheme`, `AbelianVariety.pRank` (over `[IsAlgClosed F]`), and presentation-independent `IsOrdinary`, `IsConstant`, `ConstClosed`, `IsIsogeny`, `InClass`, and `IsSpecial`.
+- [OrdinaryML/Honest/FormalGroupLaw.lean](OrdinaryML/Honest/FormalGroupLaw.lean): multidimensional commutative formal group laws `FormalGroupLaw O ι`, concrete formal-point group `FormalPointsR Φ = 𝒫(R)` (addition via `Φ.F` and inverse by well-founded degree recursion), Frobenius endomorphism `frobR`, concrete direct limit `FormalPointsInf Φ = 𝒫(R_∞)`, Frobenius automorphism `frobInf`, and level coordinates `coord` / `levCoord`.
+- [OrdinaryML/Honest/PadicAction.lean](OrdinaryML/Honest/PadicAction.lean): concrete `Module ℤ_[p] (FormalPointsR Φ)` and `Module ℤ_[p] (FormalPointsInf Φ)` constructed via the inverse limit of `n`-th partial truncations, proving `continuous_coord_smul_inf` (continuity of the `ℤ_p`-action in the `t`-adic topology).
+- [OrdinaryML/Honest/LocalDefs.lean](OrdinaryML/Honest/LocalDefs.lean): `LocalKbar k = AlgebraicClosure (LaurentSeries k)`, `frobQ`, level embeddings `ιR n`, `ιK n`, perfect union `KInf p k`, `packRingHom`, `evalFormal`, `evalFormalInf`, and `ConstantFormalChart`. (Definition-only module imported by `comparator/Challenge.lean`; no proof imports.)
+- [OrdinaryML/Honest/LocalScheme.lean](OrdinaryML/Honest/LocalScheme.lean): proves `formal_equations_of_closed` (§3 linear-system descent via a `K_∞`-basis of `K̄`, Noetherianity of `K_∞ ⊗_R A`, and clearing denominators), `ConstantFormalChart.toLocalModel`, and **`theorem_B_honest`** (with compactness of `coord '' M` proved automatically from `M.FG` and `continuous_coord_smul_inf`).
+- [OrdinaryML/Honest/WorldDefs.lean](OrdinaryML/Honest/WorldDefs.lean): `SemiabelianFoundations p L`, `toSAWorld`, `SemiabelianVariety.isOrdinary_iff`, `SemiabelianVariety.InClass.toSAWorld`, `HonestLocalWitness`, and `HonestCitedLocal`.
+- [OrdinaryML/Honest/SchemeWorld.lean](OrdinaryML/Honest/SchemeWorld.lean): proves `HonestCitedLocal.local_embedding`, **`prop_6_1_honest`**, and **`theorem_A_honest`**.
+- [OrdinaryML/Honest/SanityHonest.lean](OrdinaryML/Honest/SanityHonest.lean): non-trivial concrete 1D `𝔾_m` instantiation (`mulFormalGroupLaw`, `gmChart`, infinite non-zero `ℤ_p`-module `gmModuleM p = ℤ_p · ⟨t⟩`) executing `theorem_B_honest` on both `X = univ` (`sanity_theorem_B_gm`) and the proper closed singleton `X = {1 + t}` (`sanity_theorem_B_gm_proper`).
 
-## Series
+## Abstract interfaces & supporting proofs
 
-A series H(t, Z) = Σ_i t^i H_i(Z) in k[[t, Z]], with Z a finite tuple of variables, is given by its coefficient series H_i(Z). The value H_i(z) at a tuple z of series with zero constant term is Mathlib's substitution `MvPowerSeries.subst`. The value H(u, z) = Σ_i u^i H_i(z), for u with zero constant term, is `evalAt u H z` in [OrdinaryML/Defs.lean](OrdinaryML/Defs.lean); H(t, z) is `evalAt X H z`. A tuple with coordinates in t^Q k[[t^Q]] is written w(t^Q) with w of zero constant term, using Mathlib's `PowerSeries.expand`.
-
-## Proved over the interfaces
-
-- `theorem_A` (Theorem A): for G isogenous to an ordinary semiabelian variety times a constant one, Γ of finite rank and X irreducible with X ∩ Γ dense, X is special (1).
-- `theorem_B` (Theorem B): in the local setup, X(K̄) ∩ V is a finite union of translates a_i + T_i with F(T_i) = T_i.
-- `prop_6_1` (Proposition 6.1), `lemma_5_1` and `lemma_5_1_baseChange` (Lemma 5.1), `lemma_5_2` (Lemma 5.2), `lemma_7_1` (Lemma 7.1).
-- The derived steps: `LocalModel.exists_levelClosed_trace`, `LocalModel.levCoord_eq_coord`, `LocalModel.equations_of_levelClosed` (§3, Equations); `local_module_from_points_proof`, `Chart.contraction` (§3.1, with (5)) and `LocalModel.exists_goodPoly_of_embedding` (§3.1: a good polynomial for F from [GM Fact 3.1] through an injective equivariant embedding); `CitedLocal.local_embedding` (§6); `Arith.exists_isogeny_to_product` (§6); `Arith.finrank_ptField_le_orbit` (§7.1).
-
-## Proved outright
-
-- `sec1_finiteRank_iff` (§1): finite rank is containment in the division hull of a finitely generated subgroup.
-- `lemma_2_1` (Lemma 2.1): for a finite list of series over any noetherian commutative ring k, in particular k = 𝔽_q, there is b ≥ 1 such that for every Q > b and every z = w(t^Q) with w of zero constant term, H(t, z) = 0 forces H_i(z) = 0 for all i; then H(u, z) = 0 for every u of zero constant term, including u = 0.
-- `sec2_frobenius_persistence` (§2, after Lemma 2.1): over a finite field k with q elements, for z of zero constant term and m ≥ 0, H_i(z^{q^m}) = 0 if and only if H_i(z) = 0.
-- `sec3_1_division_hull` (§3.1): for a ℤ_p-module P without torsion killed by a nonzero integer, a ℤ_p-linear automorphism F and a submodule M satisfying (5) and, for each n, p^e M ⊆ F^n M for some e, an element x lies in V = ⋃_n F^{-n} M if and only if [m] x ∈ M for some integer m ≠ 0.
-- `sec3_1_frobenius_polynomial` (§3.1): if P₁ ∈ ℤ[T] is monic with every complex root of absolute value √q, q ≥ 2 and l ≥ 1, then P₁ · (T^l − q^l) is monic, has nonzero constant term and has no root of unity among its complex roots.
-- `sec4_minimal_depth` (§4): for an automorphism F of an abelian group and subgroups M and S with F(S) = S, if n > 0 is least with F^n(x − s) ∈ M for some s ∈ S, then F^n(x − s) ∉ F M + S.
-- `sec4_1_bounded_chart`, `sec4_2_unbounded_chart`, `theorem_B_reduction` and `theorem_B_from_charts` (§§3–4): see the next section.
-- `sec5_1_torsion_count` (proof of Lemma 5.1): for ℓ ≥ 2, t' ≤ t and g' ≤ g, if ℓ^{m(t+2g)} ≤ c · ℓ^{m(t'+2g')} for all m, then t' = t and g' = g.
-- `lemma_5_2_companion` and `lemma_5_2_bezout` (proof of Lemma 5.2): the companion matrix of P has determinant (−1)^l b_0 and P(D) = 0; if no complex r-th root of unity is a root of P, then A · P + B · (U^r − 1) is a nonzero integer.
-- `lemma_7_1_rank_split` (proof of Lemma 7.1): if r₁ ≤ d₁, r₂ ≤ d₂ and r₁ + r₂ = d₁ + d₂, then r₁ = d₁ and r₂ = d₂.
-- `sec7_1_perfect_degree` and `sec7_1_tuple_degree` (§7.1): over a perfect field K inside an algebraically closed L, which need not be algebraic over K, an algebraic element, or a finite tuple of algebraic coordinates, with at most b distinct conjugates under Aut(L/K) generates a field of degree at most b.
-- `sec7_1_compositum_degree` (§7.1): if two intermediate fields have degree at most b over K, the field they generate has degree at most b² < b² + 1.
-
-## The reduction of Theorem B
-
-`theorem_B_reduction` proves the passage from the local separation steps of §4 to the decomposition (4). It is stated for an abelian group V with a ℤ-action F by automorphisms (F j is the j-th power of the Frobenius), a subset M with F M ⊆ M such that every element x of V has F^n x ∈ M for some n (V is the union (3)), a topology on V, and a family P of subsets of V standing for the traces X(K̄) ∩ V of closed subvarieties. Its hypotheses are steps that the paper establishes:
-
-1. P has no infinite strictly descending chain, and contains with each X the set X_y ∩ V = {u ∈ X : u + F^j y ∈ X for all j}.
-2. M is compact, each y + F^c M is a neighbourhood of y in M, and each X ∩ F^{−N} M is compact (§3.1, §4.1).
-3. At bounded depth, each point a of X ∩ F^{−N} M has a neighbourhood there on which a + F^j(x − a) ∈ X for all j (§4.1, from Lemma 2.1).
-4. At unbounded depth, the remainder statement (9) holds: for each y ∈ M there is c > 0 such that, for n ≥ c and x ∈ X with F^n x − y ∈ F^c M, the point u = x − F^{−n} y satisfies u ∈ X and u + F^j y ∈ X for all j (§4.2, from Lemma 2.1).
-
-The conclusion is (4): X is a finite union of translates a + T_a with F(T_a) = T_a. Hypotheses 3 and 4 are derived from Lemma 2.1 in formal coordinates by `sec4_1_bounded_chart` and `sec4_2_unbounded_chart`, and `theorem_B_from_charts` joins the three. `theorem_B` applies them to a `LocalModel` and a compact finitely generated F-stable module M, as in the paper. It derives the coordinates and equations from the inputs of §3, *Equations*. It also proves the topology, the continuity of F, the coset neighbourhoods, the closedness of the traces and the noetherian property from the fields of `LocalModel`.
+- [OrdinaryML/Defs.lean](OrdinaryML/Defs.lean) & [OrdinaryML/FormalProduct.lean](OrdinaryML/FormalProduct.lean): abstract `FormalData` / `LocalModel` interfaces and their product construction.
+- [OrdinaryML/World.lean](OrdinaryML/World.lean): abstract `SAWorld`, `Arith`, `GeomSec7`, `Cited`, `CitedSec7`, `CitedLocal`, `BaseChange`.
+- [OrdinaryML/Paper/Statements.lean](OrdinaryML/Paper/Statements.lean): all 24 statements from `v2`/`v3` (including `lemma_2_1`, the §§3–4 local reduction theorems, and the algebraic steps of §§1, 3.1, 4, 5, 7.1).
+- [Sanity.lean](Sanity.lean): trivial model witnessing joint satisfiability of the abstract `SAWorld` / `LocalModel` interfaces.
 
 ## Where Lean takes another route
 
-- Lemma 2.1 is proved by induction on the order in t of the evaluated coefficients, using that finitely many coefficients generate the ideal of all of them; the printed proof uses that ideals of k[[t]] are closed and Nakayama's lemma. The Lean statement holds over any noetherian commutative ring k.
-- `theorem_B_reduction` is proved by two nested inductions: noetherian induction on X and, when X_y = X, induction on the depth with the same centres. The printed proof instead chooses a representative of least depth modulo the stabilizer S, so that X_y is always proper. The step of the printed route that uses S is formalized separately as `sec4_minimal_depth`.
-- The union R_∞ of levels is handled through the level coordinates of `LocalModel`. The expansion of the equations is an input at one level of each point. The test at every later level is proved by transport of coefficients (`equations_of_levelClosed`).
-- Lemma 5.2 is proved through [Z Thm. 3.10], which the paper notes suffices; the companion matrix and Bézout steps of the paper's direct argument are proved separately.
-- The constant formal group (10) of the ordinary factor is [Z Prop. 4.10] (single-slope clause) with [Z Prop. 4.11]. The single slope 1 (ker F = ker [p], [Z Def. 4.1]) is derived from supplied rank facts: ker F ⊆ ker [p], both of rank p^(t+g) under good ordinary reduction [Chai–Oort §§10.6–10.24]. The paper's direct argument by Cartier duality is not formalized. The product with the constant factor is proved.
-- In the proof of Theorem A, the stabilizer quotient is the full scheme-theoretic one. Its stabilizer is trivial even when the dimension does not drop, and the strict drop is proved through heights of irreducible closed sets. A minimal closed set of centres with dense sums gives irreducibility and dense group points directly.
+- **Lemma 2.1:** proved by induction on the `t`-adic order of evaluated coefficients using Noetherianity of `k[[Z]]`, holding over any Noetherian commutative ring `k`.
+- **§3 Equations (`formal_equations_of_closed`):** uses linear-system descent via a `K_∞`-basis of `K̄` on the formal trace ideal in `K_∞ ⊗_R A` (bypassing scheme-level Galois descent of `X` itself), then clears denominators to obtain integral series at one common finite level `a`.
+- **§4 (`theorem_B_reduction`):** proved by nested induction (Noetherian induction on `X`, then induction on Frobenius depth) rather than minimal-depth representatives modulo the stabilizer `S` (`sec4_minimal_depth` is proved separately).
+- **Lemma 5.2:** proved via `[Z, Thm. 3.10]` (which the paper notes suffices); the companion-matrix and Bézout steps of the direct argument are proved separately.
+- **Theorem A (§7):** uses the full scheme-theoretic stabilizer quotient and Krull-height induction, with the true published indexed form of `[GM, Lemma 2.3]` (`AUDIT_NOTES.md`).
 
-## Comparing the statements
+## Comparing the statement
 
-The folder [comparator](../comparator) holds `Challenge.lean`, which states the theorems of `OrdinaryML/Paper/Statements.lean` with their proofs left open, and `comparator.json`, which lists them and permits only the axioms `propext`, `Classical.choice` and `Quot.sound`. `lake comparator` checks that each listed theorem is proved in the library with exactly the challenge's statement and only those axioms. [comparator/README.md](../comparator/README.md) gives the commands.
+The folder [comparator](../comparator) holds `Challenge.lean` (stating `OrdinaryML.Honest.theorem_B_honest` with proof left open and importing only definition modules) and `comparator.json`. See [comparator/README.md](../comparator/README.md) for the `lake comparator` and NanoDa 0.4.32 commands.
 
 ## References
 
@@ -92,15 +55,5 @@ The folder [comparator](../comparator) holds `Challenge.lean`, which states the 
 - [PR] R. Pink and D. Rössler, *On ψ-invariant subvarieties of semiabelian varieties and the Manin–Mumford conjecture*, J. Algebraic Geom. 13 (2004), 771–798.
 - [Scanlon] T. Scanlon, *A positive characteristic Manin–Mumford theorem*, Compos. Math. 141 (2005), 1351–1364, Lemma 3.1 (as cited in [Z Prop. 4.19]).
 - [Z] P. Ziegler, *Mordell–Lang in positive characteristic*, Rend. Semin. Mat. Univ. Padova 134 (2015).
-
-## How this release was checked
-
-An independent build from an empty project build directory reproduced the three final lines in the Lean README. The public axiom report matched an independent probe for all 24 compared statements. Each used only `propext`, `Classical.choice` and `Quot.sound`. The 20 axiom reports for the trivial model also used only these axioms.
-
-Native `leanchecker` replayed all 30 modules containing declarations, including `Sanity`. The remaining module was an empty parent. The full export covered all 827 distinct local declaration names and their dependencies, with 57,094 declaration records. No unsafe or partial declarations were omitted. The replay used the same Lean code before comment edits. A fresh export after those edits was byte-for-byte identical.
-
-All seven checks of the full export passed. They used Lean's default and paranoid kernels, lean4lean, con-leche, con-ron, the bundled NanoDa and standalone NanoDa 0.4.32. The two NanoDa runs used different builds of the same checker.
-
-Both `lake comparator` and `lake comparator --paranoid` accepted all 24 statements using standalone NanoDa 0.4.32. The paranoid run also used the bundled checkers. In a separate control, changing the coefficient bound in the challenge's copy of `OrdinaryML.evalAt` while keeping the accepted solution fixed caused the comparator to reject that definition.
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).

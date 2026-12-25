@@ -1,11 +1,18 @@
 # Kernel axiom audit
 
-Lean reported dependencies for 24 distinct declarations in 29 mapped rows of CLAIM_MAP.tsv. Rows without a declaration: 2.
+Lean reported dependencies for 31 distinct declarations in 35 mapped rows of CLAIM_MAP.tsv. Rows without a declaration: 2.
 
 The permitted kernel axioms are `propext`, `Classical.choice` and `Quot.sound`. CLAIM_MAP.tsv describes the scope of each statement.
 
 | Lean declaration | CLAIM_MAP.tsv lines | Kernel axioms |
 | --- | --- | --- |
+| `OrdinaryML.Honest.Sanity.sanity_theorem_B_gm` | 38 | `Classical.choice`, `Quot.sound`, `propext` |
+| `OrdinaryML.Honest.Sanity.sanity_theorem_B_gm_proper` | 38 | `Classical.choice`, `Quot.sound`, `propext` |
+| `OrdinaryML.Honest.continuous_coord_smul_inf` | 33 | `Classical.choice`, `Quot.sound`, `propext` |
+| `OrdinaryML.Honest.formal_equations_of_closed` | 34 | `Classical.choice`, `Quot.sound`, `propext` |
+| `OrdinaryML.Honest.prop_6_1_honest` | 36 | `Classical.choice`, `Quot.sound`, `propext` |
+| `OrdinaryML.Honest.theorem_A_honest` | 37 | `Classical.choice`, `Quot.sound`, `propext` |
+| `OrdinaryML.Honest.theorem_B_honest` | 35 | `Classical.choice`, `Quot.sound`, `propext` |
 | `OrdinaryML.lemma_2_1` | 4 | `Classical.choice`, `Quot.sound`, `propext` |
 | `OrdinaryML.lemma_5_1` | 18 | `Classical.choice`, `Quot.sound`, `propext` |
 | `OrdinaryML.lemma_5_1_baseChange` | 19 | `Classical.choice`, `Quot.sound`, `propext` |

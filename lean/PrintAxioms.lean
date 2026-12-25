@@ -2,9 +2,26 @@
 module
 
 public import OrdinaryML
+public import OrdinaryML.Honest.SanityHonest
 
 @[expose] public section
 
+#check @OrdinaryML.Honest.theorem_A_honest
+#print axioms OrdinaryML.Honest.theorem_A_honest
+#check @OrdinaryML.Honest.prop_6_1_honest
+#print axioms OrdinaryML.Honest.prop_6_1_honest
+#check @OrdinaryML.Honest.theorem_B_honest
+#print axioms OrdinaryML.Honest.theorem_B_honest
+#check @OrdinaryML.Honest.formal_equations_of_closed
+#print axioms OrdinaryML.Honest.formal_equations_of_closed
+#check @OrdinaryML.Honest.Sanity.sanity_theorem_B_gm
+#print axioms OrdinaryML.Honest.Sanity.sanity_theorem_B_gm
+#check @OrdinaryML.Honest.Sanity.sanity_theorem_B_gm_proper
+#print axioms OrdinaryML.Honest.Sanity.sanity_theorem_B_gm_proper
+#check @OrdinaryML.Honest.Sanity.gmModuleM_ne_bot
+#print axioms OrdinaryML.Honest.Sanity.gmModuleM_ne_bot
+#check @OrdinaryML.Honest.Sanity.gmModuleM_infinite
+#print axioms OrdinaryML.Honest.Sanity.gmModuleM_infinite
 #check @OrdinaryML.theorem_A
 #print axioms OrdinaryML.theorem_A
 #check @OrdinaryML.sec1_finiteRank_iff

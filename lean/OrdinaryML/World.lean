@@ -53,8 +53,9 @@ through their groups of `L`-points with the Zariski topology.
   `ConstClosed G`: the closed subvarieties of a constant `G` defined over `𝔽̄_p`.
 * `prod A B` with projections: the product; `abDim G`, `pRank G`: dimension and `p`-rank of the
   abelian quotient of `G`. -/
-structure SAWorld (p : ℕ) [Fact p.Prime] (L : Type) [Field L] [IsAlgClosed L] [CharP L p] where
-  Obj : Type
+structure SAWorld.{u} (p : ℕ) [Fact p.Prime] (L : Type) [Field L] [IsAlgClosed L] [CharP L p] :
+    Type (u + 1) where
+  Obj : Type u
   Pt : Obj → Type
   [instAddCommGroup : ∀ G, AddCommGroup (Pt G)]
   [instTopologicalSpace : ∀ G, TopologicalSpace (Pt G)]
@@ -413,20 +414,22 @@ structure GeomSec7 (W : SAWorld p L) : Prop where
 
 /-- The cited results of [GM, §2] used in §7.1. -/
 structure CitedSec7 (W : SAWorld p L) (Ar : W.Arith) : Prop where
-  /-- [GM Lemma 2.3 (Scanlon) and its proof; the source gives the closure of the torsion of
-  `X - a` as the union, of which only covering and containment are used] For irreducible `X`
-  with trivial stabilizer, finitely generated `Γ₀` and `X ∩ Γ₀^div` dense in `X` (GM's setting), there are finitely many irreducible closed
-  `Y_i` with dense torsion such that, for each `a` in the division hull of `Γ₀`, the torsion in
-  `X - a` is covered by translates `ζ + Y_i ⊆ X - a`, `i ∈ I`, with one torsion point `ζ`. -/
+  /-- [GM Lemma 2.3 (Scanlon) and its proof — TRUE indexed statement]: For irreducible `X`
+  with trivial stabilizer, finitely generated `Γ₀` and `X ∩ Γ₀^div` dense in `X`, there exist
+  finitely many irreducible closed `Y_1, ..., Y_n` with dense torsion AND a uniform integer
+  multiplicity bound `b` such that, for each `a` in the division hull of `Γ₀`, the torsion in
+  `X - a` is covered by at most `b` translates `ζ_j + Y_{i_j} ⊆ X - a`, each with its own
+  torsion point `ζ_j`. -/
   uniform_torsion : ∀ G (X : Set (W.Pt G)) (Γ₀ : AddSubgroup (W.Pt G)), IsClosed X →
     IsIrreducible X → (∀ g : W.Pt G, (g + ·) '' X = X → g = 0) → Γ₀.FG →
     X ⊆ closure (X ∩ {a | ∃ m : ℤ, m ≠ 0 ∧ m • a ∈ Γ₀}) →
-    ∃ (n : ℕ) (Y : Fin n → Set (W.Pt G)),
+    ∃ (n b : ℕ) (Y : Fin n → Set (W.Pt G)),
       (∀ i, IsClosed (Y i) ∧ IsIrreducible (Y i) ∧ Y i ⊆ closure (Y i ∩ {x | IsOfFinAddOrder x})) ∧
-      ∀ a : W.Pt G, (∃ m : ℤ, m ≠ 0 ∧ m • a ∈ Γ₀) → ∃ (I : Finset (Fin n)) (ζ : W.Pt G),
-        IsOfFinAddOrder ζ ∧
-        ((· - a) '' X ∩ {x | IsOfFinAddOrder x} ⊆ ⋃ i ∈ I, (ζ + ·) '' Y i) ∧
-        ∀ i ∈ I, (ζ + ·) '' Y i ⊆ (· - a) '' X
+      ∀ a : W.Pt G, (∃ m : ℤ, m ≠ 0 ∧ m • a ∈ Γ₀) →
+        ∃ (k : ℕ) (_ : k ≤ b) (idx : Fin k → Fin n) (ζ : Fin k → W.Pt G),
+          (∀ j, IsOfFinAddOrder (ζ j)) ∧
+          ((· - a) '' X ∩ {x | IsOfFinAddOrder x} ⊆ ⋃ j : Fin k, (ζ j + ·) '' Y (idx j)) ∧
+          ∀ j : Fin k, (ζ j + ·) '' Y (idx j) ⊆ (· - a) '' X
   /-- [GM Claim 2.5] For `G` defined over a finitely generated `K` and `d > 0`, only finitely many
   torsion points `α` have `[K^perf(α) : K^perf] < d`. -/
   finite_torsion_small_degree : ∀ K, SubfieldFG K → ∀ G, Ar.DefOver K G → ∀ d : ℕ, 0 < d →
@@ -473,8 +476,8 @@ Proposition 6.1 (`CitedLocal.local_embedding`) is a theorem.
   rational points, density (expansion of coefficients in a field basis). Specialness in the sense
   of [Z, Def. 3.1]: `X` and `bc X` are the base changes to `L` and to `Ω` of one `X₀` over the
   algebraic closure `K̄₀` of `K₀`, and [Z Lemma 3.4] applies to `K̄₀ ⊆ L` and to `K̄₀ ⊆ Ω`. -/
-structure LocalWitness (W : SAWorld p L) (Ar : W.Arith) (K : Subfield L) (A C : W.Obj)
-    (S : Finset (Ar.Rat (perfSub K) (W.prod A C))) : Type 1 where
+structure LocalWitness.{u} (W : SAWorld.{u} p L) (Ar : W.Arith) (K : Subfield L) (A C : W.Obj)
+    (S : Finset (Ar.Rat (perfSub K) (W.prod A C))) : Type (u + 1) where
   k : Type
   [instField : Field k]
   [instFintype : Fintype k]
@@ -485,7 +488,7 @@ structure LocalWitness (W : SAWorld p L) (Ar : W.Arith) (K : Subfield L) (A C : 
   [instFieldΩ : Field Ω]
   [instAlgClosedΩ : IsAlgClosed Ω]
   [instCharPΩ : CharP Ω p]
-  W' : SAWorld p Ω
+  W' : SAWorld.{u} p Ω
   /-- [PR Thm. 3.6(b), Z Thm. 3.10] over `Ω`. -/
   cited' : W'.Cited
   A' : W'.Obj

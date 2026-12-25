@@ -341,13 +341,13 @@ theorem trivialGeomSec7 : (trivialWorld p L).GeomSec7 where
         ⟨⟨Set.univ, isIrreducible_of_nonempty ⟨⟨x, hx⟩, trivial⟩, isClosed_univ⟩⟩
       exact (topologicalKrullDim_zero_of_discreteTopology _).trans Order.krullDim_nonneg
 
-/-- The cited results of [GM, §2] in the trivial world. -/
+/-- The cited results of [GM, §2] in the trivial world (TRUE indexed `[GM, Lemma 2.3]`). -/
 theorem trivialCitedSec7 : (trivialWorld p L).CitedSec7 (trivialArith p L) where
   uniform_torsion _ X _ hXc hXi _ _ _ :=
-    ⟨1, fun _ => X, fun _ => ⟨hXc, hXi, fun x hx => subset_closure ⟨hx, isOfFinAddOrder_of_finite x⟩⟩,
-      fun _ _ => ⟨Finset.univ, 0, isOfFinAddOrder_of_finite _,
-        fun _ ⟨⟨x, hx, _⟩, _⟩ => Set.mem_iUnion₂.2 ⟨0, Finset.mem_univ _, x, hx, rfl⟩,
-        fun _ _ _ ⟨x, hx, _⟩ => ⟨x, hx, rfl⟩⟩⟩
+    ⟨1, 1, fun _ => X, fun _ => ⟨hXc, hXi, fun x hx => subset_closure ⟨hx, isOfFinAddOrder_of_finite x⟩⟩,
+      fun _ _ => ⟨1, le_rfl, fun _ => 0, fun _ => 0, fun _ => isOfFinAddOrder_of_finite _,
+        fun _ ⟨⟨x, hx, _⟩, _⟩ => Set.mem_iUnion.2 ⟨0, x, hx, rfl⟩,
+        fun _ _ ⟨x, hx, _⟩ => ⟨x, hx, rfl⟩⟩⟩
   finite_torsion_small_degree _ _ _ _ _ _ := Set.toFinite _
 
 /-- `X - p` has its only root of absolute value `p = |𝔽_p|` (Frobenius weight condition

@@ -1,6 +1,8 @@
-# Comparing the statements
+# Comparing the statement
 
-`Challenge.lean` states the 24 theorems of `lean/OrdinaryML/Paper/Statements.lean` with their proofs left open. It imports the definitions and interfaces of `OrdinaryML.Defs` and `OrdinaryML.World` from the library; their files are hashed in `lean/FROZEN_STATEMENTS_SHA256SUMS`. `comparator.json` lists them and permits only the axioms `propext`, `Classical.choice` and `Quot.sound`. `lake comparator` builds both sides in a sandbox and checks that each listed theorem is proved in the library with exactly the challenge's statement and only those axioms.
+`Challenge.lean` states the paper's main local theorem, `OrdinaryML.Honest.theorem_B_honest` (Theorem B of *Full Mordell–Lang Conjecture Proven in Positive Characteristic for Ordinary Semiabelian Varieties*), with its proof left open. It imports only the scheme, formal-group, `p`-adic action, and local-chart definitions from `OrdinaryML.Honest.{Schemes, FormalGroupLaw, PadicAction, LocalDefs}` (no proof modules); those files are hashed in `lean/FROZEN_STATEMENTS_SHA256SUMS`. `comparator.json` lists `OrdinaryML.Honest.theorem_B_honest` and permits only the axioms `propext`, `Classical.choice` and `Quot.sound`. `lake comparator` builds both sides in a sandbox and checks that the theorem is proved in the library with exactly the challenge's statement and only those axioms.
+
+All supporting lemmas (`OrdinaryML.lemma_2_1`, `OrdinaryML.Honest.formal_equations_of_closed`, and the algebraic steps of §§1–7) and the conditional global reductions (`OrdinaryML.Honest.theorem_A_honest`, `OrdinaryML.Honest.prop_6_1_honest`, `OrdinaryML.lemma_5_1`, `OrdinaryML.lemma_5_2`, `OrdinaryML.lemma_7_1`) remain proved in the `OrdinaryML` library and audited in `lean/CLAIM_MAP.tsv` and `lean/AUDIT.md`.
 
 ## How to run
 

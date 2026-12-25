@@ -218,7 +218,7 @@ private theorem adjoin_torsion {B : Type} [AddCommGroup B] {Γ : AddSubgroup B}
 
 /-- On the complement of one proper closed set the translates of
 nonsingleton pieces do not contribute. The remaining choices come from
-one fixed finite list, with a common torsion shift for each a. -/
+at most `b` singleton translates, each with its own torsion shift `ζ j`. -/
 private theorem uniform_bound (hW : W.Cited) (Ar : W.Arith) (h7 : W.CitedSec7 Ar)
     (hg : W.GeomSec7) (hG : W.InClass G) {Γ Γ₀ : AddSubgroup (W.Pt G)}
     (hΓ : FiniteRank Γ) (hfg : Γ₀.FG)
@@ -228,11 +228,11 @@ private theorem uniform_bound (hW : W.Cited) (Ar : W.Arith) (h7 : W.CitedSec7 Ar
     (hns : ¬ W.IsSpecial X) :
     ∃ (E : Set (W.Pt G)) (b : ℕ), IsClosed E ∧ ¬ X ⊆ E ∧
       ∀ a ∈ Γ, ∃ f : Fin b → W.Pt G, ∀ x ∈ X, x ∉ E → IsOfFinAddOrder (x-a) → x ∈ range f := by
-  obtain ⟨b, Y, hy, hu⟩ := h7.uniform_torsion G X Γ₀ hx hi hf hfg
+  obtain ⟨n, b, Y, hy, hu⟩ := h7.uniform_torsion G X Γ₀ hx hi hf hfg
     (hd.trans (closure_mono (fun x h => ⟨h.1, hdiv x h.2⟩)))
   let D := Γ ⊔ AddCommGroup.torsion (W.Pt G)
-  let I := {i | (Y i).Nontrivial}
-  let T (i : Fin b) := closure (image2 (· + ·) (centres W X (Y i) ∩ D) (Y i))
+  let I := {i : Fin n | (Y i).Nontrivial}
+  let T (i : Fin n) := closure (image2 (· + ·) (centres W X (Y i) ∩ D) (Y i))
   have hI : I.Finite := Set.toFinite _
   have hc : ∀ i ∈ I, IsClosed (T i) := fun _ _ => isClosed_closure
   have ha : ∀ i ∈ I, ¬X ⊆ T i := fun i h =>
@@ -240,29 +240,32 @@ private theorem uniform_bound (hW : W.Cited) (Ar : W.Arith) (h7 : W.CitedSec7 Ar
       (adjoin_torsion hΓ) ih hns
   refine ⟨⋃ i ∈ I, T i, b, hI.isClosed_biUnion hc, avoid_union hi hI T hc ha, ?_⟩
   intro a hag
-  obtain ⟨J, ζ, hζ, hcov, hsub⟩ := hu a (hdiv a hag)
-  have ham : a + ζ ∈ D := AddSubgroup.mem_sup.mpr
-    ⟨a, hag, ζ, (AddCommGroup.mem_torsion _).mpr hζ, rfl⟩
-  let y (i) := (hy i).2.1.nonempty.some
-  refine ⟨fun i => a + ζ + y i, ?_⟩
+  obtain ⟨k, hkb, idx, ζ, hζ, hcov, hsub⟩ := hu a (hdiv a hag)
+  let y (i : Fin n) := (hy i).2.1.nonempty.some
+  refine ⟨fun j : Fin b =>
+    if hjk : j.1 < k then a + ζ ⟨j.1, hjk⟩ + y (idx ⟨j.1, hjk⟩) else 0, ?_⟩
   intro x hx' hn ht
-  obtain ⟨i, hij, z, hz, he⟩ := mem_iUnion₂.mp (hcov ⟨⟨x, hx', rfl⟩, ht⟩)
-  have hzx : a + ζ + z = x := by
-    rw [add_assoc, show ζ + z = x - a from he, add_sub_cancel]
-  have hw : a + ζ ∈ centres W X (Y i) := by
+  obtain ⟨j, z, hz, he⟩ := mem_iUnion.mp (hcov ⟨⟨x, hx', rfl⟩, ht⟩)
+  have ham : a + ζ j ∈ D := AddSubgroup.mem_sup.mpr
+    ⟨a, hag, ζ j, (AddCommGroup.mem_torsion _).mpr (hζ j), rfl⟩
+  have hzx : a + ζ j + z = x := by
+    rw [add_assoc, show ζ j + z = x - a from he, add_sub_cancel]
+  have hw : a + ζ j ∈ centres W X (Y (idx j)) := by
     intro w hw
-    obtain ⟨v, hv, hv'⟩ := hsub i hij ⟨w, hw, rfl⟩
-    rw [add_assoc, ← show v - a = ζ + w from hv', add_sub_cancel]
+    obtain ⟨v, hv, hv'⟩ := hsub j ⟨w, hw, rfl⟩
+    rw [add_assoc, ← show v - a = ζ j + w from hv', add_sub_cancel]
     exact hv
-  have hs : (Y i).Subsingleton := by
+  have hs : (Y (idx j)).Subsingleton := by
     apply not_nontrivial_iff.mp
     intro hne
     apply hn
-    refine mem_iUnion₂.mpr ⟨i, hne, subset_closure ?_⟩
+    refine mem_iUnion₂.mpr ⟨idx j, hne, subset_closure ?_⟩
     exact ⟨_, ⟨hw, ham⟩, z, hz, hzx⟩
-  refine ⟨i, ?_⟩
-  change a + ζ + y i = x
-  rw [hs (show y i ∈ Y i from (hy i).2.1.nonempty.some_mem) hz, hzx]
+  have hjb : j.1 < b := lt_of_lt_of_le j.2 hkb
+  refine ⟨⟨j.1, hjb⟩, ?_⟩
+  simp only [j.2, ↓reduceDIte]
+  change a + ζ j + y (idx j) = x
+  rw [hs (show y (idx j) ∈ Y (idx j) from (hy (idx j)).2.1.nonempty.some_mem) hz, hzx]
 
 
 omit [IsAlgClosed L] in
@@ -366,7 +369,11 @@ private theorem rational_dense (Ar : W.Arith) (hg : W.GeomSec7)
     (Ar.closedOver_mono _ _ G X hk hX)).subset (mem_image_of_mem _ ha)
 
 
-private theorem trivial_case (hW : W.Cited) (Ar : W.Arith) (hloc : W.CitedLocal Ar)
+private theorem trivial_case (hW : W.Cited) (Ar : W.Arith)
+    (hprop61 : ∀ (G : W.Obj), W.InClass G → ∀ (K₀ : Subfield L), SubfieldFG K₀ →
+      Ar.DefOver K₀ G → ∀ (Γ : AddSubgroup (W.Pt G)), FiniteRank Γ →
+      Γ ≤ Ar.Rat (perfSub K₀) G → ∀ (X : Set (W.Pt G)), X ∈ Ar.ClosedOver K₀ G →
+      IsIrreducible X → X ⊆ closure (X ∩ Γ) → W.IsSpecial X)
     (h7 : W.CitedSec7 Ar) (hg : W.GeomSec7) (hG : W.InClass G)
     (Γ : AddSubgroup (W.Pt G)) (hΓ : FiniteRank Γ)
     (X : Set (W.Pt G)) (hx : IsClosed X) (hi : IsIrreducible X)
@@ -396,7 +403,7 @@ private theorem trivial_case (hW : W.Cited) (Ar : W.Arith) (hloc : W.CitedLocal 
   have hden := rational_dense W Ar hg K hGK hX hx hi hf he hne Γ hd hdiv' T ht hT
   have hr : FiniteRank (Γ ⊓ Ar.Rat (perfSub K) G) :=
     (sec1_finiteRank_iff_proof _).mpr ⟨B, hB, fun a ha => hdiv a ha.1⟩
-  exact hns (prop_6_1_proof W hW Ar hloc G hG K hK hGK _ hr inf_le_right X hX hi hden)
+  exact hns (hprop61 G hG K hK hGK _ hr inf_le_right X hX hi hden)
 
 /-- Saturation and removal of all translations fixing the set. -/
 private theorem quotient_trace {Q : W.Obj} (ρ : W.Hom G Q)
@@ -549,7 +556,11 @@ private theorem lift_special {Q : W.Obj} (ρ : W.Hom G Q)
     exact ⟨_, ⟨W.hom g z, hz, rfl⟩, rfl⟩
 
 open scoped ENat in
-private theorem by_dimension (hW : W.Cited) (Ar : W.Arith) (hloc : W.CitedLocal Ar)
+private theorem by_dimension (hW : W.Cited) (Ar : W.Arith)
+    (hprop61 : ∀ (G : W.Obj), W.InClass G → ∀ (K₀ : Subfield L), SubfieldFG K₀ →
+      Ar.DefOver K₀ G → ∀ (Γ : AddSubgroup (W.Pt G)), FiniteRank Γ →
+      Γ ≤ Ar.Rat (perfSub K₀) G → ∀ (X : Set (W.Pt G)), X ∈ Ar.ClosedOver K₀ G →
+      IsIrreducible X → X ⊆ closure (X ∩ Γ) → W.IsSpecial X)
     (h7 : W.CitedSec7 Ar) (hg : W.GeomSec7) (n : WithBot ℕ∞) :
     ∀ (G : W.Obj), W.InClass G → ∀ (Γ : AddSubgroup (W.Pt G)), FiniteRank Γ →
       ∀ X : Set (W.Pt G), IsClosed X → IsIrreducible X → X ⊆ closure (X ∩ Γ) →
@@ -575,7 +586,7 @@ private theorem by_dimension (hW : W.Cited) (Ar : W.Arith) (hloc : W.CitedLocal 
     -- The quotient can have the same dimension. It already has trivial
     -- stabilizer, so we recurse only on its smaller sets of centres.
     apply lift_special W ρ hr hi hsat
-    apply trivial_case W hW Ar hloc h7 hg hQ _ (finiteRank_image hΓ _) _ hc hi' hd' hf
+    apply trivial_case W hW Ar hprop61 h7 hg hQ _ (finiteRank_image hΓ _) _ hc hi' hd' hf
     intro H hH Δ hΔ Z hz hzi hdz hlt
     exact ih _ (hlt.trans_le hle) H hH Δ hΔ Z hz hzi hdz rfl
 
@@ -583,10 +594,20 @@ end Descent
 
 variable {p : ℕ} [Fact p.Prime] {L : Type} [Field L] [IsAlgClosed L] [CharP L p]
 
+public theorem theorem_A_of_prop61 (W : SAWorld p L) (hW : W.Cited) (Ar : W.Arith)
+    (hprop61 : ∀ (G : W.Obj), W.InClass G → ∀ (K₀ : Subfield L), SubfieldFG K₀ →
+      Ar.DefOver K₀ G → ∀ (Γ : AddSubgroup (W.Pt G)), FiniteRank Γ →
+      Γ ≤ Ar.Rat (perfSub K₀) G → ∀ (X : Set (W.Pt G)), X ∈ Ar.ClosedOver K₀ G →
+      IsIrreducible X → X ⊆ closure (X ∩ Γ) → W.IsSpecial X)
+    (h7 : W.CitedSec7 Ar) (hg : W.GeomSec7) (G : W.Obj)
+    (hG : W.InClass G) (Γ : AddSubgroup (W.Pt G)) (hΓ : FiniteRank Γ) (X : Set (W.Pt G))
+    (hX : IsClosed X) (hXi : IsIrreducible X) (hd : X ⊆ closure (X ∩ Γ)) : W.IsSpecial X := by
+  exact Descent.by_dimension W hW Ar hprop61 h7 hg _ G hG Γ hΓ X hX hXi hd rfl
+
 public theorem theorem_A_proof (W : SAWorld p L) (hW : W.Cited) (Ar : W.Arith)
     (hloc : W.CitedLocal Ar) (h7 : W.CitedSec7 Ar) (hg : W.GeomSec7) (G : W.Obj)
     (hG : W.InClass G) (Γ : AddSubgroup (W.Pt G)) (hΓ : FiniteRank Γ) (X : Set (W.Pt G))
-    (hX : IsClosed X) (hXi : IsIrreducible X) (hd : X ⊆ closure (X ∩ Γ)) : W.IsSpecial X := by
-  exact Descent.by_dimension W hW Ar hloc h7 hg _ G hG Γ hΓ X hX hXi hd rfl
+    (hX : IsClosed X) (hXi : IsIrreducible X) (hd : X ⊆ closure (X ∩ Γ)) : W.IsSpecial X :=
+  theorem_A_of_prop61 W hW Ar (prop_6_1_proof W hW Ar hloc) h7 hg G hG Γ hΓ X hX hXi hd
 
 end OrdinaryML

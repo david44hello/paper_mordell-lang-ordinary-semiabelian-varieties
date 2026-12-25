@@ -12,22 +12,28 @@
 
 We prove the full Mordell–Lang conjecture in positive characteristic for ordinary semiabelian varieties, in every dimension and for arbitrary finite-rank subgroups. In particular, there is no restriction on the powers of the characteristic occurring in division points. The result also holds for any semiabelian variety isogenous to a product of an ordinary semiabelian variety and a semiabelian variety defined over a finite field. Let L be algebraically closed of characteristic p > 0, let G be such a semiabelian variety over L, and let Gamma be a subgroup of G(L) of finite rational rank. If Gamma meets an irreducible closed subvariety X densely, then a translate of X is the full inverse image of a subvariety defined over the algebraic closure of F_p under a surjective homomorphism from a semiabelian subvariety of G to a semiabelian variety defined over the algebraic closure of F_p. Our local result describes the intersection of an algebraic subvariety with a subgroup of the formal neighborhood of the identity at a place of good reduction. When the formal group has a model over the finite residue field, take a compact finitely generated Frobenius-stable Z_p-module and the union of all its inverse Frobenius images. The intersection with this union is a finite union of translates of sets invariant under Frobenius in both directions. Separating a leading term at unbounded Frobenius depth reduces the problem to proper closed subsets, avoiding any finite generation assumption on the group of perfect points.
 
-## Lean 4 Formalization (Partial; Full Formalization Forthcoming)
+## Lean 4 Formalization (Unconditional Scheme-Level Theorem B; Conditional Global Theorem A)
 
-The existing partial Lean 4.35.0 formalization preserved in [`lean/`](lean/) (unchanged from tag `v2`; checked with `lake comparator` using `nanoda 0.4.32`) contains 24 compared statements: 17 proved unconditionally and 7 proved from explicit hypotheses passed as theorem inputs (not custom Lean axioms). An audit of the `v2` formalization found that 26 of its 208 explicit hypotheses are steps of this paper itself alongside external citations and standard facts on semiabelian varieties and formal groups; full Lean formalization is forthcoming. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`comparator/README.md`](comparator/README.md) for the exact breakdown.
+The Lean 4.35.0 formalization in [`lean/`](lean/) (using only Lean's three standard axioms, zero custom axioms, and zero `sorry`) proves:
+
+- **Unconditional scheme & formal-group Theorem B (`OrdinaryML.Honest.theorem_B_honest`)** directly on Mathlib `SemiabelianVariety`, multidimensional commutative formal group laws `FormalGroupLaw k (Fin g)`, concrete formal points `FormalPointsInf Φ = 𝒫(R_∞)`, a proved continuous `ℤ_p`-module action (`continuous_coord_smul_inf`), and linear-system descent (`formal_equations_of_closed`) on a `ConstantFormalChart`. Checked with `lake comparator` (including `--paranoid` and `nanoda 0.4.32`) and instantiated on non-trivial 1-dimensional `𝔾_m` examples (`sanity_theorem_B_gm`, `sanity_theorem_B_gm_proper`).
+- **Scheme-level global Theorem A (`OrdinaryML.Honest.theorem_A_honest`) and Proposition 6.1 (`OrdinaryML.Honest.prop_6_1_honest`)** wired directly through `HonestCitedLocal` and `ConstantFormalChart.toLocalModel` to `theorem_B_honest`, while algebraic-geometry foundations, published external theorems (`[PR]`, `[Z]`, indexed `[GM, Lemma 2.3]` & `Claim 2.5`), and remaining §5–§7 steps (listed in [`lean/README.md`](lean/README.md)) are passed explicitly as typed hypotheses and are not formalized in Lean.
+- **All supporting algebraic and abstract-interface statements** (31 mapped declarations total in [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv)).
+
+See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/THIRD_PARTY.md`](lean/THIRD_PARTY.md), and [`comparator/README.md`](comparator/README.md) for the exact scope breakdown and verification commands.
 
 ## Contents
 
 - `paper/mordell_lang_ordinary_semiabelian_varieties_v3.pdf` — Preprint PDF (`v3`, 11 pages; MD5 `27cdf6ac6923be78e3346ccc5fc56ad8`)
 - `paper/mordell_lang_ordinary_semiabelian_varieties_v3.tex` — Complete standalone LaTeX source (`v3`; MD5 `3ed0492587b8d00802aad8c34bd16223`)
-- `lean/` — Partial Lean 4.35.0 formalization preserved from `v2` ([`lean/README.md`](lean/README.md))
-- `comparator/` — Sandboxed `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and guide (`nanoda 0.4.32`)
-- `SHA256SUMS` — SHA-256 checksums for the `v3` release files (excluding `timestamps/`)
+- `lean/` — Lean 4.35.0 formalization ([`lean/README.md`](lean/README.md))
+- `comparator/` — Sandboxed `lake comparator` challenge (`Challenge.lean` for `OrdinaryML.Honest.theorem_B_honest`), configuration (`comparator.json`), and guide (`nanoda 0.4.32`)
+- `SHA256SUMS` — SHA-256 checksums for the release files (excluding `timestamps/`)
 
 ## License
 
 - Manuscript (`paper/mordell_lang_ordinary_semiabelian_varieties_v3.pdf`, `paper/mordell_lang_ordinary_semiabelian_varieties_v3.tex`, and earlier tagged manuscript versions): Copyright (C) Dave Goel 2026–present. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–present. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–present. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), [`NOTICE`](NOTICE), and [`lean/THIRD_PARTY.md`](lean/THIRD_PARTY.md).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
