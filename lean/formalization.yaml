@@ -1,0 +1,182 @@
+version: v0.4
+project:
+  name: >-
+    Local Mordell-Lang Theorem in Positive Characteristic for Constant Formal Groups over Finite Fields (Theorem B)
+  description: >-
+    The source paper has two main theorems: Theorem A (global) and Theorem B (local). This entry covers one of the two
+    main theorems, namely Theorem B (OrdinaryML.Honest.theorem_B_honest), proved unconditionally from Lean's three
+    standard axioms (propext, Classical.choice, Quot.sound) with zero custom axioms and zero external hypotheses. The
+    other main theorem (Theorem A, OrdinaryML.Honest.theorem_A_honest) and Proposition 6.1 remain in the library as
+    partial global reductions that still assume algebraic-geometry foundations, published results, and steps of this
+    paper's own proof, and are not compared in this entry. For Theorem B: let k = F_q be a finite field of
+    characteristic p, R = k[[t]], K = k((t)), Kbar = AlgebraicClosure K, Phi a g-dimensional commutative formal group
+    law over k, G_Kbar a semiabelian variety over Kbar equipped with a ConstantFormalChart C over R (a finite-type
+    R-algebra A, a formal completion homomorphism theta : A -> R[[Z_1, ..., Z_g]], and the three disclosed chart
+    interface fields ConstantFormalChart.emb, ConstantFormalChart.emb_injective, and
+    ConstantFormalChart.closed_cut_out), M a finitely generated Frobenius-stable Z_p-submodule of P(R) inside
+    P(R_infty) = FormalPointsInf Phi, and V = union_{n >= 0} F^{-n} M. Then for every Zariski-closed subset
+    X subset G_Kbar(Kbar), the trace {x in V : C.emb x in X} is a finite union of translates a + T_a with a in V,
+    T_a subset V, and F(T_a) = T_a. Compactness of coord '' M is proved automatically from M.FG and the continuous
+    Z_p-action on formal points. Fourteen supporting lemmas required by the definitions of FormalPointsR,
+    FormalPointsInf, the Z_p-module action, and formal evaluation are also listed in comparator.json and proved in
+    OrdinaryML. Joint consistency of Theorem B is witnessed in OrdinaryML.Honest.SanityHonest on non-trivial
+    1-dimensional G_m examples over an infinite Z_p-module.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.AG]
+  msc2020: [11G10, 14K15, 14L05, 14G17]
+sources:
+- title: "Full Mordell-Lang Conjecture Proven in Positive Characteristic for Ordinary Semiabelian Varieties"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25449620
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25449620
+  relationship: formalizes
+  note: >-
+    Preprint. 10.5281/zenodo.25449620 is the concept DOI for all versions. The theorem numbers are those of
+    version 3 (10.5281/zenodo.25607701). The paper has two main theorems (Theorem A and Theorem B); this entry covers
+    Theorem B only.
+- title: "Mordell-Lang in positive characteristic"
+  authors: [P. Ziegler]
+  id: 10.4171/RSMUP/134-3
+  type: paper
+  location: https://doi.org/10.4171/RSMUP/134-3
+  relationship: background
+  note: >-
+    Rend. Semin. Mat. Univ. Padova 134 (2015). Background reference for positive-characteristic Mordell-Lang
+    reductions; Theorem B in this entry is proved unconditionally without external theorem hypotheses.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Local Mordell-Lang Theorem in Positive Characteristic for Constant Formal Groups over Finite Fields (Theorem B)
+  abstract: >-
+    Unconditional machine-checked proof of Theorem B (one of the two main theorems) of the source paper, using only
+    Lean's three standard axioms (propext, Classical.choice, Quot.sound). For a finite field k = F_q of characteristic
+    p, R = k[[t]], K = k((t)), Kbar = AlgebraicClosure K, a g-dimensional commutative formal group law Phi over k, a
+    Mathlib semiabelian variety G_Kbar over Kbar equipped with a ConstantFormalChart C (with explicit interface fields
+    ConstantFormalChart.emb, ConstantFormalChart.emb_injective, and ConstantFormalChart.closed_cut_out), a finitely
+    generated F-stable Z_p-submodule M of P(R) inside the concrete direct-limit formal point group
+    P(R_infty) = FormalPointsInf Phi, and V = union_{n >= 0} F^{-n} M, the intersection of any Zariski-closed
+    subvariety X of G_Kbar(Kbar) with V is a finite union of translates a + T_a with a in V, T_a subset V, and
+    F(T_a) = T_a. The other main theorem of the paper (Theorem A) and Proposition 6.1 remain partial reductions in the
+    library that still assume algebraic-geometry foundations, published results, and steps of this paper's own proof,
+    and are not compared in this entry.
+status:
+  scope: >-
+    The source paper has two main theorems (Theorem A and Theorem B). This entry covers 1 of the 2 main theorems:
+    Theorem B (OrdinaryML.Honest.theorem_B_honest), proved unconditionally from Lean's three standard axioms with zero
+    custom axioms, together with 14 definition-support lemmas required by the definitions of FormalPointsR,
+    FormalPointsInf, the Z_p-module action, and formal evaluation. The three formal-chart interface fields
+    (ConstantFormalChart.emb, ConstantFormalChart.emb_injective, ConstantFormalChart.closed_cut_out) are explicit
+    parameters of Theorem B; joint consistency is witnessed in OrdinaryML.Honest.SanityHonest on non-trivial 1D G_m
+    examples. The other main theorem (Theorem A, OrdinaryML.Honest.theorem_A_honest) and Proposition 6.1
+    (OrdinaryML.Honest.prop_6_1_honest) remain partial in the library and are NOT compared in this entry because they
+    still assume algebraic-geometry foundations, published literature results ([PR], [Z], [GM]), and steps of this
+    paper's own proof (exists_frobenius_factor, exists_complement_ranks, exists_frobenius_torus_abelian,
+    immersion_torus_abelian_split, and HonestLocalWitness in HonestCitedLocal). CLAIM_MAP.tsv lists every item.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Theorem B takes a ConstantFormalChart C over R = k[[t]] whose affine formal neighborhood is specified via a
+    finite-type R-algebra A, a formal completion homomorphism theta : A -> R[[Z_1, ..., Z_g]], and the three disclosed
+    interface fields ConstantFormalChart.emb, ConstantFormalChart.emb_injective, and
+    ConstantFormalChart.closed_cut_out (rather than constructing the formal completion of an integral model from SGA
+    formal-scheme machinery not yet in Mathlib). Compactness of coord '' M is proved automatically from M.FG and
+    continuity of the Z_p-action, so it is not needed as an extra hypothesis. The proof of formal_equations_of_closed
+    uses linear-system descent via a K_infty-basis of Kbar on the formal trace ideal rather than scheme-level Galois
+    descent of X itself. Theorem A and Proposition 6.1 are not compared in this entry. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: "Each Lean statement in this entry was compared with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: OrdinaryML.Honest
+  statements:
+  - source: "Theorem B (thm:B, sections 3-4; 1 of 2 main theorems): for k = F_q of char p, R = k[[t]], Kbar = AlgebraicClosure (k((t))), a g-dimensional commutative formal group law Phi over k, a semiabelian variety G_Kbar over Kbar with ConstantFormalChart C (explicit fields C.emb, C.emb_injective, C.closed_cut_out), a finitely generated F-stable Z_p-submodule M <= P(R) of P(R_infty), V = union_{n >= 0} F^{-n} M, and any Zariski-closed X <= G_Kbar(Kbar), the trace X(Kbar) cap V is a finite union of translates a + T_a with a in V, T_a <= V, and F(T_a) = T_a."
+    lean: OrdinaryML.Honest.theorem_B_honest
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for FormalPointsR.instAdd: substituting zero-constant-term series into Phi.F has zero constant term."
+    lean: OrdinaryML.Honest.FormalPointsR.add_zero_const
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for FormalPointsR.instAddCommGroup: the five AddCommGroup axioms on FormalPointsR Phi."
+    lean: OrdinaryML.Honest.FormalPointsR.group_laws
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for FormalPointsR.frobR: q-th powering preserves 0 and formal group addition on FormalPointsR Phi."
+    lean: OrdinaryML.Honest.FormalPointsR.frobR_laws
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for frobSetoid: the direct-limit equivalence relation frobRel Phi is an equivalence relation."
+    lean: OrdinaryML.Honest.frobRel_equiv
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for FormalPointsInf.instAdd and instNeg: direct-limit addition and negation respect frobSetoid Phi."
+    lean: OrdinaryML.Honest.FormalPointsInf.ops_wd
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for FormalPointsInf.instAddCommGroup: the five AddCommGroup axioms on FormalPointsInf Phi."
+    lean: OrdinaryML.Honest.FormalPointsInf.group_laws
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for FormalPointsInf.ofR and frobInf: additivity of ofR and well-definedness of Frobenius maps on the quotient."
+    lean: OrdinaryML.Honest.FormalPointsInf.ofR_frobInf_laws
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for FormalPointsInf.frobInf: frobInfToFun and frobInfInvFun are inverse additive automorphisms."
+    lean: OrdinaryML.Honest.FormalPointsInf.frobInf_equiv_laws
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for evalFormalA: every point of FormalPointsInf Phi enters P(R) under some iterate of frobInf."
+    lean: OrdinaryML.Honest.FormalPointsInf.frobInf_pow_mem_range
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for instModulePadicIntR: the six Z_p-module axioms for smulR on FormalPointsR Phi."
+    lean: OrdinaryML.Honest.instModulePadicIntR_laws
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for smulInf: Z_p-scalar multiplication respects frobSetoid Phi."
+    lean: OrdinaryML.Honest.smulInf_wd
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for instModulePadicIntInf: the six Z_p-module axioms for smulInf on FormalPointsInf Phi."
+    lean: OrdinaryML.Honest.instModulePadicIntInf_laws
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for mvToPs: reorganizing R[[Z_1, ..., Z_g]] into k[[Z_1, ..., Z_g]][[t]] is a ring homomorphism."
+    lean: OrdinaryML.Honest.mvToPs_laws
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition-support lemma for evalAtLevel: level-n formal evaluation is a PowerSeries k-algebra homomorphism."
+    lean: OrdinaryML.Honest.evalAtLevel_laws
+    module: RegistryChallenge
+    status: proved

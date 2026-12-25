@@ -1,0 +1,28 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "OrdinaryML.Honest.theorem_B_honest",
+    "OrdinaryML.Honest.FormalPointsR.add_zero_const",
+    "OrdinaryML.Honest.FormalPointsR.group_laws",
+    "OrdinaryML.Honest.FormalPointsR.frobR_laws",
+    "OrdinaryML.Honest.frobRel_equiv",
+    "OrdinaryML.Honest.FormalPointsInf.ops_wd",
+    "OrdinaryML.Honest.FormalPointsInf.group_laws",
+    "OrdinaryML.Honest.FormalPointsInf.ofR_frobInf_laws",
+    "OrdinaryML.Honest.FormalPointsInf.frobInf_equiv_laws",
+    "OrdinaryML.Honest.FormalPointsInf.frobInf_pow_mem_range",
+    "OrdinaryML.Honest.instModulePadicIntR_laws",
+    "OrdinaryML.Honest.smulInf_wd",
+    "OrdinaryML.Honest.instModulePadicIntInf_laws",
+    "OrdinaryML.Honest.mvToPs_laws",
+    "OrdinaryML.Honest.evalAtLevel_laws"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
