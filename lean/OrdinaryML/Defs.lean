@@ -62,7 +62,7 @@ open scoped PowerSeries.WithPiTopology in
   `ℤ_p` for the `t`-adic topology (§3.1; [Z §5.1, p. 123]). -/
 structure FormalData (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Fintype k] [CharP k p]
     [TopologicalSpace k] [DiscreteTopology k] (Pt : Type) [AddCommGroup Pt] where
-  /-- `g = dim G`, the number of formal parameters. -/
+  /-- The number of parameters, equal to the dimension in geometric charts. -/
   g : ℕ
   /-- The group `𝒫(R_∞)` of points reducing to the identity. -/
   FP : Type
@@ -97,8 +97,8 @@ subvarieties of `G_{K̄}`; it is noetherian and translations are continuous), to
 standard inputs of §3, *Equations*. The two consequences used in the proof
 (`exists_levelClosed_trace`, `equations_of_levelClosed`) are theorems, not fields.
 
-* `ClosedInf`: the closed subvarieties defined over the perfect field `K_∞ = ⋃_a K_a`, and
-  `LevelClosed a` those defined over `K_a = k((t^{1/q^a}))`.
+* `ClosedInf` and `LevelClosed a` are predicates for formal traces, modeled
+  on closed subvarieties over the perfect closure and its finite levels.
 * `levCoord n x`: for `x ∈ 𝒫(R_n)` (`R_n = k[[t^{1/q^n}]]`, i.e. `F^n x ∈ 𝒫(R)`), the coordinates
   of `x`, as series in the uniformizer `s = t^{1/q^n}` of `R_n`. -/
 structure LocalModel (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Fintype k] [CharP k p]
@@ -106,12 +106,12 @@ structure LocalModel (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Fintype k] [
     [TopologicalSpace Pt] extends FormalData p k Pt where
   noetherianSpace : TopologicalSpace.NoetherianSpace Pt
   continuous_add_left : ∀ a : Pt, Continuous (a + ·)
-  /-- Closed subvarieties of `G_{K̄}` defined over `K_∞`. -/
+  /-- Predicate for traces over the perfect closure. -/
   ClosedInf : Set (Set Pt)
   /-- [standard: Galois descent — the Zariski closure of a set of `K_∞`-points is defined over the
   perfect field `K_∞`; §3, Equations] -/
   closure_mem_closedInf : ∀ T : Set FP, closure (emb '' T) ∈ ClosedInf
-  /-- Closed subvarieties of `G_{K̄}` defined over the level `K_a = k((t^{1/q^a}))`. -/
+  /-- Predicate for traces at the level indexed by a. -/
   LevelClosed : ℕ → Set (Set Pt)
   /-- [standard: finitely many equations have finitely many coefficients, and `K_∞ = ⋃_a K_a`] -/
   exists_level : ∀ Y ∈ ClosedInf, ∃ a : ℕ, Y ∈ LevelClosed a

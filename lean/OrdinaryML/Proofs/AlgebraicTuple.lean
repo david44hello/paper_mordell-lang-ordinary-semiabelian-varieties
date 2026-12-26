@@ -48,7 +48,7 @@ private theorem extend_algebraic {K E L M ι : Type*} [Field K] [Field E] [Field
     ((Algebra.IsAlgebraic.isTranscendenceBasis_iff K E).mp hw)
   exact ⟨σ.restrictScalars K, fun x => σ.commutes x⟩
 
-/-- The degree of an algebraic coordinate tuple over a perfect field
+/-- The degree of a finite algebraic coordinate tuple over a perfect field
 is at most the number of conjugate tuples, even in a transcendental
 algebraically closed overfield. -/
 public theorem tuple_degree_le_orbit {K L ι : Type*} [Field K] [PerfectField K] [Field L]

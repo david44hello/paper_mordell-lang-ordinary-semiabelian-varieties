@@ -349,8 +349,8 @@ structure Arith (W : SAWorld p L) where
   act : ∀ (K : Subfield L) (G : W.Obj), (L ≃ₐ[K] L) → (W.Pt G ≃+ W.Pt G)
   /-- The number of coordinates of `coords K G`. -/
   chartDim : Subfield L → W.Obj → ℕ
-  /-- The affine coordinates of `x`, together with the index of its chart, in the first chart of a
-  fixed finite affine open cover of `G` defined over `K` that contains `x`. -/
+  /-- The affine coordinates of `x`, together with the index of its chart, in a chosen chart
+  containing x from a fixed finite affine open cover of G defined over K. -/
   coords : ∀ (K : Subfield L) (G : W.Obj), W.Pt G → Fin (chartDim K G) → L
   /-- `HomDefOver K f`: the homomorphism `f` is defined over `K`. -/
   HomDefOver : Subfield L → ∀ {G H : W.Obj}, W.Hom G H → Prop
@@ -439,7 +439,9 @@ structure CitedSec7 (W : SAWorld p L) (Ar : W.Arith) : Prop where
 /-- §6, the local witness of Proposition 6.1: ONE model, with each standard or cited fact stated on
 it. The data are `G = A × C` (`A` ordinary, `C` constant) defined over an infinite finitely
 generated `K₀ = K`, and a finite list `S` of points of `G(K₀^perf)`. The application to
-Proposition 6.1 (`CitedLocal.local_embedding`) is a theorem.
+Proposition 6.1 (`CitedLocal.local_embedding`) is a theorem. The following
+paragraphs describe the intended geometric interpretation. In this abstract
+version only the point map and its specified properties are data.
 
 * Embedding and models [paper §6, the construction as in the proof of Z Prop. 4.19: spread out
   over a finite-type `𝔽_q`-algebra and shrink to the open set where the ordinary factor has good
@@ -471,7 +473,8 @@ Proposition 6.1 (`CitedLocal.local_embedding`) is a theorem.
 * Integral points: `IntR = 𝒢(R_∞)` contains `ψ(S)` [construction]; `ψ` lands in `G'(K^perf)`;
   `IntQ = 𝒢(Q)`, `Q` the valuation ring of `Ω`, is closed under division [Z Lemma 4.18];
   `𝒢(Q) ∩ G'(K^perf) ⊆ 𝒢(R_∞)` (`Q ∩ K^perf = R_∞`); reduction `IntR → 𝒢_k(k)` (finite: residue
-  field `k`) has kernel the formal points [§3].
+  field `k`) vanishes on an integral point exactly when that point lies in
+  the image of the formal embedding [§3].
 * Base change `bc X = X_Ω` of `K₀`-closed sets [standard]: closedness, geometric irreducibility,
   rational points, density (expansion of coefficients in a field basis). Specialness in the sense
   of [Z, Def. 3.1]: `X` and `bc X` are the base changes to `L` and to `Ω` of one `X₀` over the
@@ -534,7 +537,7 @@ structure LocalWitness.{u} (W : SAWorld.{u} p L) (Ar : W.Arith) (K : Subfield L)
   ordinarity condition] -/
   formalC : FormalData p k (W'.Pt C')
   Λ : LocalModel p k (W'.Pt (W'.prod A' C'))
-  /-- The formal part of `Λ` is the product of the two formal models (`FormalData.prod`). -/
+  /-- Input identifying the formal part of `Λ` with the constructed product (`FormalData.prod`). -/
   Λ_formal : Λ.toFormalData =
     (formalA (eq_of_finLe_of_rank kerF kerP kerF_le_kerP
       (rank_kerF.trans (rank_kerP ordRed).symm))).prod
@@ -617,8 +620,8 @@ structure CitedLocal (W : SAWorld p L) (Ar : W.Arith) : Prop where
     W.IsConstant C → Ar.DefOver K (W.prod A C) →
     ∀ S : Finset (Ar.Rat (perfSub K) (W.prod A C)), Nonempty (LocalWitness W Ar K A C S)
 
-/-- Base change to an algebraically closed extension `L ⊆ L'`: `G(L) ⊆ G_{L'}(L')` (the Zariski
-topology of `G(L)` is the subspace topology), and the closure of `X(L)` is `X_{L'}`. -/
+/-- An injective continuous point map modeling base change to an
+algebraically closed extension, with the stated specialness comparison. -/
 structure BaseChange {L' : Type} [Field L'] [IsAlgClosed L'] [CharP L' p] (W : SAWorld p L)
     (W' : SAWorld p L') where
   obj : W.Obj → W'.Obj

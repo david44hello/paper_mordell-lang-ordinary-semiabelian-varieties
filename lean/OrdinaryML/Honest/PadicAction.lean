@@ -7,16 +7,16 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.Topology.Algebra.Group.Basic
 
 /-!
-# Continuous `ℤ_p`-module action on formal points `𝒫(R)` and `𝒫(R_∞)` (§3.1)
+# The `ℤ_p`-module action and scalar continuity at integral formal points `𝒫(R)` and `𝒫(R_∞)` (§3.1)
 
-For a `g`-dimensional commutative formal group law `Φ` over a field `k` of characteristic `p > 0`:
+For a `g`-dimensional commutative formal group law `Φ` over a field `k` of characteristic `p > 0`, finite for Frobenius and the direct limit,
 * In `𝒫(R)`, multiplication by `n : ℕ` has linear term `n • z` modulo higher powers of `t`.
-* Since `(p : k) = 0`, `p • z` strictly increases the minimum coordinate valuation by at least `1`.
+* Multiplication by `p` increases any common lower bound on the coordinate valuations by one.
 * By induction, `(p ^ m) • z` vanishes in degrees `< m + 1` for every `z ∈ 𝒫(R)`.
 * Therefore `a : ℤ_[p]` acts on `z ∈ 𝒫(R)` by the explicit coefficientwise formula
   `coeff d ((a • z).val i) = coeff d ((PadicInt.appr a (d + 1) • z).val i)`,
   which is independent of any truncation precision `m > d`.
-* We prove unconditionally (zero assumptions):
+* Under these hypotheses the following hold.
   - `Module ℤ_[p] (FormalPointsR Φ)`,
   - `Continuous fun a : ℤ_[p] => (a • z).val` for the `t`-adic (`PowerSeries.WithPiTopology`) topology,
   - `frobR Φ (a • z) = a • frobR Φ z`,
@@ -109,7 +109,7 @@ lemma vanishLt_neg {x : FormalPointsR Φ} {d : ℕ} (hx : VanishLt x d) : Vanish
     rw [hx s r hr, zero_add] at h1
     exact h1.symm.trans h0
 
-/-- In characteristic `p`, multiplication by `p` strictly increases the vanishing order! -/
+/-- In characteristic `p`, vanishing below degree `d` implies vanishing below degree `d + 1` after multiplication by `p`. -/
 theorem vanishLt_p_nsmul {p : ℕ} [CharP k p] {x : FormalPointsR Φ} {d : ℕ}
     (hx : VanishLt x d) : VanishLt (p • x) (d + 1) := by
   intro i m hm

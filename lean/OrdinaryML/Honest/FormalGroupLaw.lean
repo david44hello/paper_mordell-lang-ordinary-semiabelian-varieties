@@ -123,7 +123,7 @@ lemma hasSubst_assocRight (Φ : FormalGroupLaw O ι) :
   · exact constantCoeff_subst_eq_zero (hasSubst_emb23 (O := O) (ι := ι))
       (by rintro (a | b) <;> simp) (Φ.zero_constantCoeff j)
 
-/-- Substituting a tuple `a : σ → PowerSeries O` with zero constant term satisfies `HasSubst`. -/
+/-- A finite family of power series with zero constant terms satisfies `HasSubst`. -/
 lemma hasSubst_ps {σ : Type*} [Finite σ] {a : σ → PowerSeries O}
     (ha : ∀ s, PowerSeries.constantCoeff (a s) = 0) :
     MvPowerSeries.HasSubst a :=
@@ -409,8 +409,8 @@ lemma coeff_finsuppProd_congr_of_degree_ge_two {σ : Type*} [DecidableEq σ]
               coeff_finsuppProd_eq_zero_of_lt hb d' (Nat.pos_of_ne_zero hd'), mul_zero, mul_zero]
       · rw [coeff_pow_congr_lt (h s) e (by omega), hlt d' (by omega)]
 
-/-- Key degree-`n` formula for `Φ.F i` evaluated on `(x, y)` with zero constant term:
-if `y` and `y'` agree on all coefficients `< n`, then
+/-- Suppose all coordinates of x, y and y′ have zero constant terms.
+If y and y′ agree on coefficients of degrees below n, then
 `coeff n (subst (x, y) (Φ.F i)) - coeff n (y i) = coeff n (subst (x, y') (Φ.F i)) - coeff n (y' i)`. -/
 theorem coeff_subst_F_congr [DecidableEq ι] (Φ : FormalGroupLaw O ι)
     {x y y' : ι → PowerSeries O}
@@ -503,7 +503,7 @@ theorem coeff_subst_F_congr [DecidableEq ι] (Φ : FormalGroupLaw O ι)
         (by rintro (s | s); exact hx s; exact hy' s)
         (by rintro (s | s) m hm; rfl; exact heq s m hm) d hdeg2
 
-/-- When `x` and `y` vanish in degrees `< n`, `coeff n (subst (x, y) (Φ.F i)) = coeff n (x i) + coeff n (y i)`. -/
+/-- When `x` and `y` have zero constant terms and vanish in degrees `< n`, `coeff n (subst (x, y) (Φ.F i)) = coeff n (x i) + coeff n (y i)`. -/
 theorem coeff_subst_F_of_vanish_lt [DecidableEq ι] (Φ : FormalGroupLaw O ι)
     {x y : ι → PowerSeries O}
     (hx : ∀ s, PowerSeries.constantCoeff (x s) = 0)

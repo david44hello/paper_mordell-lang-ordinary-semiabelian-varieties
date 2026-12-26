@@ -24,7 +24,7 @@ theorem lemma_7_1_rank_split_proof (r₁ r₂ d₁ d₂ : ℕ) (h₁ : r₁ ≤ 
     (h : r₁ + r₂ = d₁ + d₂) : r₁ = d₁ ∧ r₂ = d₂ := by
   omega
 
-/-- If `ℓ^{mB} ≤ c ℓ^{ma}` for every `m` and `a < B`, taking `m = c` gives
+/-- For ℓ ≥ 2, if `ℓ^{mB} ≤ c ℓ^{ma}` for every `m` and `a < B`, taking `m = c` gives
 `c < 2^c ≤ ℓ^{c(B - a)} ≤ c`. -/
 private theorem exponent_eq (ℓ a B c : ℕ) (hℓ : 2 ≤ ℓ) (hle : a ≤ B)
     (hcount : ∀ m : ℕ, ℓ ^ (m * B) ≤ c * ℓ ^ (m * a)) : a = B := by

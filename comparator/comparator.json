@@ -3,7 +3,9 @@
   "solution_module": "OrdinaryML",
   "definition_names": [],
   "theorem_names": [
-    "OrdinaryML.Honest.theorem_B_honest"
+    "OrdinaryML.Honest.theorem_B_honest",
+    "OrdinaryML.Honest.prop_6_1_honest",
+    "OrdinaryML.Honest.theorem_A_honest"
   ],
   "permitted_axioms": [
     "propext",

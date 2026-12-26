@@ -32,7 +32,7 @@ public import Mathlib.Topology.ContinuousOn
 /-!
 # Statements
 
-One theorem per claim of the paper
+Selected abstract results and supporting lemmas for the paper
 *Full Mordell–Lang for ordinary semiabelian varieties in positive characteristic*.
 Each docstring names the section of the paper. The abstract-interface statements below
 (`Defs.lean`: `LocalModel`; `World.lean`: `SAWorld`, `Arith`, `GeomSec7`, `Cited`, `CitedSec7`,
@@ -40,9 +40,8 @@ Each docstring names the section of the paper. The abstract-interface statements
 Mathlib scheme and multidimensional formal-group-law formulations live in `OrdinaryML.Honest`
 (`OrdinaryML.Honest.formal_equations_of_closed`, `OrdinaryML.Honest.theorem_B_honest`,
 `OrdinaryML.Honest.prop_6_1_honest`, `OrdinaryML.Honest.theorem_A_honest`). Some proofs follow
-different routes from the printed ones (`WHAT_TO_READ.md`). The algebraic steps are also stated
-separately, in the generality in which the paper uses them. `CLAIM_MAP.tsv` and `README.md` map
-each claim to its theorem and honestly classify proved steps versus supplied inputs.
+different routes from the printed ones (`WHAT_TO_READ.md`). The claim map and README distinguish the statements proved from the inputs supplied.
+The library does not claim a separate proof for each intermediate assertion in the paper.
 -/
 
 @[expose] public section
@@ -55,7 +54,7 @@ namespace OrdinaryML
 
 /-- §1, Theorem A. Let `L` be algebraically closed of characteristic `p > 0` and `G/L`
 isogenous to a product of an ordinary semiabelian variety and a constant one (either factor may
-be trivial). Let `Γ ≤ G(L)` have finite rank and `X ⊆ G` be irreducible with `X(L) ∩ Γ` Zariski
+be trivial). Let `Γ ≤ G(L)` have finite rank and `X ⊆ G` be closed and irreducible with `X(L) ∩ Γ` Zariski
 dense in `X`. Then `X` is special: `X = a + π⁻¹(X₀)` as in `(1)`. Semiabelian varieties over `L`
 are seen through `SAWorld p L`; the inputs are the standard facts in `SAWorld`, `Arith`,
 `GeomSec7` and the cited results in `Cited`, `CitedSec7`, `CitedLocal`. -/
@@ -75,7 +74,7 @@ theorem sec1_finiteRank_iff {A : Type*} [AddCommGroup A] (Γ : AddSubgroup A) :
 
 /-! ## §2 Separating the coefficient variable -/
 
-/-- §2, Lemma 2.1. For a finite list of series `H(t, Z) = ∑_i t^i H_i(Z)` in `k[[t, Z]]` (here
+/-- §2, Lemma 2.1. For a finite list of series in finitely many variables `H(t, Z) = ∑_i t^i H_i(Z)` in `k[[t, Z]]` (here
 over any noetherian commutative ring `k`, in particular `k = 𝔽_q`) there is `b ≥ 1` such that,
 whenever `Q > b` and every coordinate of `z` lies in `t^Q k[[t^Q]]` (that is, `z = w(t^Q)` with `w`
 of zero constant term), `H(t, z) = 0` forces `H_i(z) = 0` for every `i`. In particular the first
@@ -93,7 +92,7 @@ theorem lemma_2_1 {k σ ι : Type*} [CommRing k] [IsNoetherianRing k] [Finite σ
             evalAt u (H r) (fun s => PowerSeries.expand Q hQ (w s)) = 0 :=
   lemma_2_1_proof H
 
-/-- §2, after Lemma 2.1 (first use). Over `k = 𝔽_q` the vanishing of `H_i(z)` persists under
+/-- §2, after Lemma 2.1 (first use). Over `k = 𝔽_q`, for a finite tuple `z` of series with zero constant terms, the vanishing of `H_i(z)` persists under
 every integral power of the `q`-Frobenius on `z`, positive or negative: `H_i(z^{q^m}) = 0` if and
 only if `H_i(z) = 0`, since `H_i` has coefficients in `k`. This is stated at one finite level
 `k[[t]]` for `m ≥ 0`; a negative power is the case of a `q^m`-th root at a higher level, by
@@ -122,7 +121,7 @@ theorem sec3_1_division_hull {p : ℕ} [Fact p.Prime] {P : Type*} [AddCommGroup 
   sec3_1_division_hull_proof htf F M h5 hidx x
 
 /-- §3.1, last paragraph. If `P₁ ∈ ℤ[T]` is monic with every complex root of absolute value
-`√q` (the Frobenius polynomial of the abelian quotient) and `q ≥ 2`, then
+`√q` (the Frobenius polynomial of the abelian quotient) and `q ≥ 2`, `l ≥ 1`, then
 `P = P₁ · (T^l - q^l)` is monic, has nonzero constant term and has no root of unity among its
 complex roots. -/
 theorem sec3_1_frobenius_polynomial (q l : ℕ) (hq : 2 ≤ q) (hl : 1 ≤ l) (P₁ : ℤ[X])
@@ -142,7 +141,7 @@ theorem sec4_minimal_depth {P : Type*} [AddCommGroup P] (F : P ≃+ P) (M S : Ad
     ∀ v ∈ M, ∀ s' ∈ S, (⇑F)^[n] (x - s) ≠ F v + s' :=
   sec4_minimal_depth_proof F M S hS x s hs n hn hxs hmin
 
-/-- §4.1, bounded depth, from Lemma 2.1. Let `X ⊆ V` be the trace of a closed subvariety, `a`
+/-- §4.1, bounded depth, from Lemma 2.1. Assume `F M ⊆ M` and finitely many equations in finitely many coordinates. Let `X ⊆ V` be the trace of a closed subvariety, `a`
 a centre with `F^N a ∈ M`, and `Z v` the formal coordinates (zero constant term) of `v ∈ M`, on
 which `F` acts by the `q`-th power. Suppose membership of `a + F^{-N-m} v` in `X` is tested by the
 equations `H(t, Z)` of `X` in the chart about `a` at level `N`, with `t` replaced by `t^{q^m}`.
@@ -162,7 +161,7 @@ theorem sec4_1_bounded_chart {k σ ι V : Type*} [Field k] [Fintype k]
     {x | ∀ j : ℤ, a + F j (x - a) ∈ X} ∈ 𝓝[{x | x ∈ X ∧ F (N : ℤ) x ∈ M}] a :=
   sec4_1_bounded_chart_proof F hf N a hc ho H Z hz hs he
 
-/-- §4.2, unbounded depth, from Lemma 2.1: the remainder statement (9). Fix `y ∈ M`. The
+/-- §4.2, unbounded depth, from Lemma 2.1: the remainder statement (9). Fix `y ∈ M`. Assume `F M ⊆ M`, a finite family of equations and a finite tuple of coordinates with zero constant terms. The
 equations `H` of `X` are written in the chart of (7): the tuple `Z n v` holds the old parameter
 `U = t^{q^n}` and the formal coordinates of `v ∈ M`, and `F` acts on it by the `q`-th power.
 Suppose `F^{-n} v ∈ X` is tested by `H` at `t = 0`, and `F^{-n} v + F^{m-n} y ∈ X` by `H` at
@@ -269,7 +268,7 @@ theorem theorem_B {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [Fintype k] [Cha
 
 /-! ## §5 Passing from invariant sets to special subvarieties -/
 
-/-- §5, proof of Lemma 5.1 (density of prime-to-`p` torsion). Counting `ℓ^m`-torsion: if a
+/-- §5, proof of Lemma 5.1 (density of prime-to-`p` torsion). For `ℓ ≥ 2`, counting `ℓ^m`-torsion shows that if a
 subgroup with torus rank `t' ≤ t` and abelian dimension `g' ≤ g` and a bounded number `c` of
 components contains all `ℓ^{m(t + 2g)}` points of `ℓ^m`-torsion for every `m`, then `t' = t` and
 `g' = g`. -/
@@ -286,7 +285,7 @@ theorem lemma_5_2_companion {n : ℕ} (b : Fin (n + 1) → ℤ) :
       aeval (companionD b) (X ^ (n + 1) + ∑ i : Fin (n + 1), C (b i) * X ^ (i : ℕ)) = 0 :=
   lemma_5_2_companion_proof b
 
-/-- §5.1, proof of Lemma 5.2 (Bézout with `U^r - 1`). If no complex `r`-th root of unity is a
+/-- §5.1, proof of Lemma 5.2 (Bézout with `U^r - 1`). For `r > 0`, if no complex `r`-th root of unity is a
 root of `P ∈ ℤ[U]`, then a nonzero integer is a `ℤ[U]`-combination of `P` and `U^r - 1`. -/
 theorem lemma_5_2_bezout (P : ℤ[X]) (r : ℕ) (hr : 0 < r)
     (hP : ∀ ζ : ℂ, ζ ^ r = 1 → aeval ζ P ≠ 0) :
@@ -294,7 +293,7 @@ theorem lemma_5_2_bezout (P : ℤ[X]) (r : ℕ) (hr : 0 < r)
   lemma_5_2_bezout_proof P r hr hP
 
 /-- §5, Lemma 5.1 (except base change, which is stated with Proposition 6.1). For semiabelian
-varieties over an algebraically closed field: an irreducible subvariety is special `(1)` iff some
+varieties over an algebraically closed field of characteristic `p > 0`, take all subvarieties to be closed and irreducible, including both summands. A subvariety is special `(1)` iff some
 translate contains a Zariski-dense set of torsion points; specialness passes to the closure of a
 homomorphic image and to the closure of a sum of two special subvarieties, and holds for an
 irreducible subvariety iff it holds for the closure of its image under an isogeny. The clauses
@@ -313,7 +312,7 @@ theorem lemma_5_1 {p : ℕ} [Fact p.Prime] {L : Type} [Field L] [IsAlgClosed L] 
   lemma_5_1_proof W hW
 
 open scoped PowerSeries.WithPiTopology in
-/-- §5.1, Lemma 5.2. In Theorem B, with `G_{K̄}` a semiabelian variety of the world `W` over
+/-- §5.1, Lemma 5.2. Given `W.Cited`, in Theorem B, with `G_{K̄}` a semiabelian variety of the world `W` over
 `K̄` and `F` killed by a good polynomial (§3.1: the argument of [Z Prop. 4.16(i)] with
 [GM Fact 3.1]; `LocalModel.exists_goodPoly_of_embedding` gives such a polynomial from an injective
 `F`-equivariant embedding into the special fibre and GM's annihilator): if `X` is irreducible and
@@ -342,8 +341,7 @@ theorem prop_6_1 {p : ℕ} [Fact p.Prime] {L : Type} [Field L] [IsAlgClosed L] [
     (hd : X ⊆ closure (X ∩ Γ)) : W.IsSpecial X :=
   prop_6_1_proof W hW Ar hloc G hG K₀ hK₀ hGK Γ hΓ hΓK X hX hXi hd
 
-/-- §5, Lemma 5.1 (base change): specialness is unchanged by algebraically closed extension of the
-ground field [Z Lemma 3.4]. -/
+/-- §5, Lemma 5.1. Given `Cited` in both worlds and `BaseChange`, a closed irreducible X is special if and only if the closure of its image is special [Z, Lemma 3.4]. -/
 theorem lemma_5_1_baseChange {p : ℕ} [Fact p.Prime] {L L' : Type} [Field L] [IsAlgClosed L]
     [CharP L p] [Field L'] [IsAlgClosed L'] [CharP L' p] (W : SAWorld p L) (W' : SAWorld p L')
     (hW : W.Cited) (hW' : W'.Cited) (β : W.BaseChange W') (G : W.Obj) (X : Set (W.Pt G))
@@ -353,8 +351,7 @@ theorem lemma_5_1_baseChange {p : ℕ} [Fact p.Prime] {L L' : Type} [Field L] [I
 
 /-! ## §7 Removing the field restriction -/
 
-/-- §7, proof of Lemma 7.1. Dimension and `p`-rank add on products and `p`-rank is at most
-dimension, so if a product is ordinary (`p`-rank equal to dimension) then so is each factor. -/
+/-- §7, proof of Lemma 7.1. Use the dimension and geometric `p`-rank of the abelian quotient. If the sums of the ranks and dimensions agree and each rank is at most the corresponding dimension, both factors are ordinary. -/
 theorem lemma_7_1_rank_split (r₁ r₂ d₁ d₂ : ℕ) (h₁ : r₁ ≤ d₁) (h₂ : r₂ ≤ d₂)
     (h : r₁ + r₂ = d₁ + d₂) : r₁ = d₁ ∧ r₂ = d₂ :=
   lemma_7_1_rank_split_proof r₁ r₂ d₁ d₂ h₁ h₂ h
@@ -378,8 +375,8 @@ theorem sec7_1_perfect_degree {K L : Type*} [Field K] [PerfectField K] [Field L]
 /-- §7.1, for points. Over a perfect field `K_*` inside an algebraically closed `L` (not
 necessarily algebraic over `K_*`), a point given by finitely many coordinates `x_i` algebraic
 over `K_*`, with at most `b` distinct conjugate points `(σ x_i)_i` under `Aut(L/K_*)`, has field
-`K_*(x)` of degree at most `b`: `[K_*(a) : K_*] ≤ b` for `a` in an affine chart. For the points of
-`SAWorld` this is `Arith.finrank_ptField_le_orbit`, used in the proof of Theorem A. -/
+`K_*(x)` of degree at most `b`: `[K_*(a) : K_*] ≤ b` for `a` in an affine chart. For torsion points of a group defined over the base field in
+`SAWorld` this gives `Arith.finrank_ptField_le_orbit`, used in the proof of Theorem A. -/
 theorem sec7_1_tuple_degree {K L ι : Type*} [Field K] [PerfectField K] [Field L] [IsAlgClosed L]
     [Algebra K L] [Finite ι] (x : ι → L) (hx : ∀ i, IsAlgebraic K (x i)) (b : ℕ)
     (hb : (Set.range fun σ : L ≃ₐ[K] L => fun i => σ (x i)).encard ≤ b) :

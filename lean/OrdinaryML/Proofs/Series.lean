@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.MvPowerSeries.Equiv
 /-! # Uniform separation of the coefficient variable
 
 A finite generating prefix controls the ideal of the entire sequence. At degree
-`n + i` with `Q ∣ n` and `i` in this prefix, terms before `i` vanish by sparsity.
+`n + i` with `Q ∣ n` and `i` in this prefix of indices below Q, terms before `i` vanish by sparsity.
 Terms after `i` vanish by induction on `n`. This proves the separation directly,
 without having to pass to limits in an ideal.
 -/
@@ -175,7 +175,7 @@ private theorem expand_card_pow {k : Type*} [Field k] [Fintype k]
     rw [expand_mul _ (pow_ne_zero m Fintype.card_ne_zero) _ Fintype.card_ne_zero,
       FiniteField.PowerSeries.expand_card, map_pow, ih, pow_mul]
 
-/-- Frobenius preserves and reflects vanishing at every finite level. -/
+/-- For finite tuples of series with zero constant terms, Frobenius preserves and reflects vanishing at every finite level. -/
 public theorem sec2_frobenius_persistence_proof {k σ : Type*} [Field k] [Fintype k] [Finite σ]
     (f : MvPowerSeries σ k) (z : σ → PowerSeries k)
     (hz : ∀ s, PowerSeries.constantCoeff (z s) = 0) (m : ℕ) :

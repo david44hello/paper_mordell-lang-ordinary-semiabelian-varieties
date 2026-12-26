@@ -1,14 +1,15 @@
-# Comparing the statement
+# Comparing the statements
 
-`Challenge.lean` states the paper's main local theorem, `OrdinaryML.Honest.theorem_B_honest` (Theorem B of *Full Mordell–Lang Conjecture Proven in Positive Characteristic for Ordinary Semiabelian Varieties*), with its proof left open. It imports only the scheme, formal-group, `p`-adic action, and local-chart definitions from `OrdinaryML.Honest.{Schemes, FormalGroupLaw, PadicAction, LocalDefs}` (no proof modules); those files are hashed in `lean/FROZEN_STATEMENTS_SHA256SUMS`. `comparator.json` lists `OrdinaryML.Honest.theorem_B_honest` and permits only the axioms `propext`, `Classical.choice` and `Quot.sound`. `lake comparator` builds both sides in a sandbox and checks that the theorem is proved in the library with exactly the challenge's statement and only those axioms.
+The three targets in `Challenge.lean` are `OrdinaryML.Honest.theorem_B_honest`, `OrdinaryML.Honest.prop_6_1_honest` and `OrdinaryML.Honest.theorem_A_honest`. The global results include geometric, arithmetic and literature hypotheses. See the [proof guide](../lean/WHAT_TO_READ.md) for their scope.
 
-All supporting lemmas (`OrdinaryML.lemma_2_1`, `OrdinaryML.Honest.formal_equations_of_closed`, and the algebraic steps of §§1–7) and the conditional global reductions (`OrdinaryML.Honest.theorem_A_honest`, `OrdinaryML.Honest.prop_6_1_honest`, `OrdinaryML.lemma_5_1`, `OrdinaryML.lemma_5_2`, `OrdinaryML.lemma_7_1`) remain proved in the `OrdinaryML` library and audited in `lean/CLAIM_MAP.tsv` and `lean/AUDIT.md`.
+The challenge imports the shared definitions and their supporting lemmas. It leaves the three proofs open. The library provides the proofs in `LocalScheme.lean` and `SchemeWorld.lean`. Comparator checks agreement with the challenge and permits only `propext`, `Classical.choice` and `Quot.sound`. These checks do not prove the assumed background theorems.
 
 ## How to run
 
 1. Make a new folder. Copy into it `OrdinaryML.lean`, `OrdinaryML/`, `lean-toolchain` and `lake-manifest.json` from `lean/`, and `Challenge.lean`, `comparator.json` and `lakefile.toml` from this folder.
 2. In that folder run
 
+       export PATH="$(lean --print-prefix)/bin:$PATH"
        lake comparator --config=comparator.json
        lake comparator --config=comparator.json --paranoid
 
@@ -16,7 +17,7 @@ All supporting lemmas (`OrdinaryML.lemma_2_1`, `OrdinaryML.Honest.formal_equatio
 
 ## NanoDa 0.4.32
 
-`comparator.json` enables NanoDa, which the comparator runs as the `nanoda_bin` executable found on `PATH`. To name a NanoDa 0.4.32 binary explicitly instead, copy `comparator.json` to `comparator-nanoda.json`, replace the line `"enable_nanoda": true` by
+`comparator.json` enables NanoDa. The standard run used the checker bundled with Lean 4.35.0. For the paranoid run we put the directory containing nanoda 0.4.32 first on `PATH` and verified the selected `nanoda_bin` executable. To specify this executable in a configuration file instead, copy `comparator.json` to `comparator-nanoda.json`, replace the line `"enable_nanoda": true` by
 
     "external_kernels": {"nanoda": ["/absolute/path/to/nanoda-0.4.32"]}
 

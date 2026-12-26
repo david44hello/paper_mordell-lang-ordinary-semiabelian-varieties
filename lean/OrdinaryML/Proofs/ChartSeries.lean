@@ -13,8 +13,8 @@ namespace OrdinaryML.Chart
 
 variable {k σ : Type*} [CommRing k] [Finite σ] {d : ℕ}
 
-/-- To know an output coefficient it suffices to substitute in a polynomial
-of degree at most the total degree of that coefficient. -/
+/-- For finite tuples with coordinates continuous in the parameter and with zero
+constant terms, truncate at the output degree to prove continuity of substitution. -/
 public theorem continuous_subst_tuple [TopologicalSpace k] [DiscreteTopology k]
     {B : Type*} [TopologicalSpace B] (z : B → σ → PowerSeries k)
     (hz : ∀ b i, PowerSeries.constantCoeff (z b i) = 0)

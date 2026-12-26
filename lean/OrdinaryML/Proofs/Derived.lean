@@ -13,7 +13,7 @@ import OrdinaryML.Proofs.Stage2
 * `Arith.exists_isogeny_to_product` (§6, proof of Prop. 6.1): from `InClass`, isogeny reversal
   [PR §2] and finite-coefficient descent of the supplied morphism, its points and closed images,
   over one finitely generated `K'` (no finite extension is needed).
-* `Arith.finrank_ptField_le_orbit` (§7.1): the degree of the field of a torsion point over
+* `Arith.finrank_ptField_le_orbit` (§7.1): for a group defined over K, the degree of the field of a torsion point over
   `K^perf` is at most its number of conjugates, via its coordinate tuple.
 * `CitedLocal.local_embedding` (§6): the local embedding of Proposition 6.1, from one local
   witness: `P(F) = 0` on formal points (GM Fact 3.1 transferred along `ιF`), torsion-freeness
@@ -35,8 +35,9 @@ public theorem le_perfSub (K : Subfield L) : K ≤ perfSub K :=
 
 namespace Arith
 
-/-- §6, proof of Prop. 6.1: an isogeny from `G` to an ordinary-times-constant product, defined
-over a finitely generated `K' ⊇ K`, mapping `G(K'^perf)` and `K'`-closed sets accordingly. -/
+/-- §6, proof of Prop. 6.1. Use descent of the reverse isogeny to a finitely
+generated extension. Return the isogeny, the ordinary and constant factors,
+the product's field of definition and the point and image properties. -/
 public theorem exists_isogeny_to_product {W : SAWorld p L} (Ar : W.Arith) :
     ∀ G K, SubfieldFG K → Ar.DefOver K G → W.InClass G →
       ∃ (K' : Subfield L) (A C : W.Obj) (g : W.Hom G (W.prod A C)), K ≤ K' ∧ SubfieldFG K' ∧
@@ -50,7 +51,7 @@ public theorem exists_isogeny_to_product {W : SAWorld p L} (Ar : W.Arith) :
   exact ⟨K', A, C, g, hKK', hK', ⟨hgs, hgk⟩, hA, hC, hdef,
     Ar.hom_rat K' g hg (perfSub K') (le_perfSub K'), Ar.closure_image_closedOver K' g hg⟩
 
-/-- §7.1: for a torsion point, the degree of its field over `K^perf` is at most its number of
+/-- §7.1. For a group defined over K and a torsion point, the degree of its field over `K^perf` is at most its number of
 conjugates under `Aut(L/K^perf)`. -/
 public theorem finrank_ptField_le_orbit {W : SAWorld p L} (Ar : W.Arith) :
     ∀ K G, Ar.DefOver K G → ∀ x : W.Pt G, IsOfFinAddOrder x →

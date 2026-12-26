@@ -94,7 +94,8 @@ public theorem compact_of_fg (hfg : M.FG) : IsCompact (Λ.coord '' (M : Set Λ.F
   exact isCompact_range (continuous_params Λ M hMR P)
 
 include hMR in
-/-- The complement of a scalar multiple is compact in formal coordinates.
+/-- For a finitely generated integral M and a nonzero scalar a, the proof uses
+compactness of the coordinate image of the complement of aM in M.
 Take its inverse image in a finite power of the p-adic integers. -/
 private theorem scalar_neighbourhood (hfg : M.FG) (a : ℤ_[p]) (ha : a ≠ 0) :
     ∃ U : Set (Fin Λ.g → PowerSeries k), U ∈ 𝓝 0 ∧
@@ -158,6 +159,43 @@ public theorem contraction (hfg : M.FG) (a : ℤ_[p]) (ha : a ≠ 0) :
     | succ n ih => rw [Function.iterate_succ_apply']; exact hFM _ ih
   obtain ⟨y, hy, he⟩ := hu' _ (hmem (m i)) hi
   exact hf i y hy he
+
+/-- A monic Frobenius relation alone rules out torsion on formal points.
+For nonzero n, inside a finite forward span the subgroup killed by n is finitely
+generated over the Noetherian ring of p-adic integers. Contraction by
+the scalar n sends a Frobenius iterate of this subgroup to zero. -/
+public theorem torsion_free_of_monic {P : ℤ[X]} (hp : P.Monic)
+    (h0 : aeval (show AddMonoid.End Λ.FP from Λ.frob.toAddMonoidHom) P = 0)
+    (x : Λ.FP) (n : ℕ) (hn : n ≠ 0) (hx : n • x = 0) : x = 0 := by
+  obtain ⟨d, hd⟩ := Λ.exists_frob_pow_mem x
+  let z := (⇑Λ.frob)^[d] x
+  obtain ⟨M, hM, hfg, hf, hz⟩ := forward_span Λ hp h0 {z} (Set.finite_singleton z)
+    (Set.singleton_subset_iff.mpr hd)
+  let N : Submodule ℤ_[p] Λ.FP :=
+    { carrier := {y | y ∈ M ∧ n • y = 0}
+      zero_mem' := ⟨M.zero_mem, smul_zero _⟩
+      add_mem' := fun {a b} ha hb => ⟨M.add_mem ha.1 hb.1, by rw [smul_add, ha.2, hb.2, zero_add]⟩
+      smul_mem' := fun r y hy => ⟨M.smul_mem r hy.1, by rw [smul_comm, hy.2, smul_zero]⟩ }
+  have hle : N ≤ M := fun _ h => h.1
+  have hF : ∀ y ∈ N, Λ.frob y ∈ N := fun y hy =>
+    ⟨hf y hy.1, by rw [← map_nsmul, hy.2, map_zero]⟩
+  have hzN : z ∈ N := by
+    refine ⟨hz (Set.mem_singleton _), ?_⟩
+    change n • (⇑Λ.frob)^[d] x = 0
+    clear hz hd z
+    induction d with
+    | zero => exact hx
+    | succ d ih => rw [Function.iterate_succ_apply', ← map_nsmul, ih, map_zero]
+  obtain ⟨b, hb⟩ := contraction Λ N (hle.trans hM) hF (hfg.of_le hle) n
+    (Nat.cast_ne_zero.mpr hn)
+  obtain ⟨y, hy, he⟩ := hb b le_rfl z hzN
+  have hz0 : z = 0 := by
+    apply Λ.frob.injective.iterate b
+    rw [he, Nat.cast_smul_eq_nsmul, show n • y = 0 from hy.2,
+      Function.iterate_fixed (map_zero Λ.frob)]
+  apply Λ.frob.injective.iterate d
+  rw [Function.iterate_fixed (map_zero Λ.frob)]
+  exact hz0
 
 private theorem cancel_int (htf : ∀ x : Λ.FP, ∀ n : ℕ, n ≠ 0 → n • x = 0 → x = 0)
     {x y : Λ.FP} {m : ℤ} (hm : m ≠ 0) (h : m • x = m • y) : x = y := by

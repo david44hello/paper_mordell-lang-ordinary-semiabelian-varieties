@@ -1,16 +1,17 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
--- version 0.40 (20261221) trivial model of every interface structure: the hypotheses are satisfiable
+-- version 0.50 (20261225) scope of the one-point model for the abstract interfaces
 
 public import OrdinaryML
 public import Mathlib.Topology.Instances.ZMod
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-!
-# Sanity: the hypothesis bundles of the main theorems are jointly satisfiable
+# Joint consistency of the abstract interfaces
 
-This file builds a *trivial model* of every interface structure of the formalization and applies
-the main theorems to it. It shows that the hypotheses of `theorem_A`, `prop_6_1`, `lemma_5_2`,
+This file builds a one-point model for the abstract interfaces of OrdinaryML.
+The scheme-level hypotheses of theorem_A_honest are outside its scope.
+It shows that the hypotheses of `theorem_A`, `prop_6_1`, `lemma_5_2`,
 `lemma_5_1_baseChange` (and `theorem_B`, `lemma_5_1`) are not contradictory (the theorems are not
 vacuous). `theorem_A_hypotheses` and `lemma_5_2_hypotheses` state the hypothesis bundles alone,
 so they do not depend on the proofs of the main theorems.

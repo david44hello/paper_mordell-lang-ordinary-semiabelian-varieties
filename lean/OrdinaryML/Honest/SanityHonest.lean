@@ -10,10 +10,10 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Instances.ZMod
 
 /-!
-# Non-Trivial Honest Joint-Consistency Examples
+# Examples for Theorem B on the multiplicative group
 
-This module constructs **genuine, non-trivial scheme-theoretic and formal-group examples**
-satisfying the hypotheses of our honest main theorems (not merely the `g = 0`, `Unit` model):
+This module constructs examples of the formal chart and the infinite module
+used for Theorem B. The global geometric hypotheses of Theorem A are separate.
 
 1. `mulFormalGroupLaw O : FormalGroupLaw O (Fin 1)`:
    the **1-dimensional multiplicative formal group law** `F(X, Y) = X + Y + X * Y`.
@@ -28,7 +28,7 @@ satisfying the hypotheses of our honest main theorems (not merely the `g = 0`, `
    `𝔾ₘ` with `Φ = mulFormalGroupLaw (ZMod p)` and the **non-zero, infinite** compact finitely
    generated `F`-stable `ℤ_p`-module `M = ℤ_p · ⟨t⟩ ⊆ 𝒫(R)` (where `F(t) = t^p = p • t ∈ M`
    in characteristic `p`!).
-5. `#print axioms` confirming strictly `[propext, Classical.choice, Quot.sound]`.
+5. `sanity_theorem_B_gm_proper` applies the same result to a proper closed singleton.
 -/
 
 @[expose] public section
@@ -1005,7 +1005,7 @@ theorem sanity_theorem_B_gm :
 /-- **PROPER CLOSED SUBVARIETY INSTANTIATION OF `theorem_B_honest`:**
 Instantiates `theorem_B_honest` on the genuine proper Zariski-closed subvariety
 `X = {(gmChart p).emb (FormalPointsInf.ofR (gmPointT p))}` (the point `1 + t ∈ 𝔾ₘ(K̄)`, closed by
-`T1Space` on `RationalPoints`), testing a nontrivial proper intersection with the infinite
+`T1Space` on `RationalPoints`), giving the decomposition for this singleton and the infinite
 `ℤ_p`-module `M = ℤ_p · ⟨t⟩`. -/
 theorem sanity_theorem_B_gm_proper :
     let pt := (gmChart p).emb (FormalPointsInf.ofR (gmPointT p))

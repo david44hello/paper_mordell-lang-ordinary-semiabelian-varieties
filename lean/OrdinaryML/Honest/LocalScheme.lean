@@ -327,11 +327,11 @@ noncomputable def ConstantFormalChart.toLocalModel {G_Kbar : SemiabelianVariety 
   expansion _ _ hY := hY.2
 
 /-- **THEOREM B (`thm:B`, Honest Scheme & Formal-Group Formulation):**
-Let `k = 𝔽_q` of characteristic `p`, `R = k[[t]]`, `K = k((t))`, `K̄ = AlgebraicClosure K`,
+Let `k = 𝔽_q` of characteristic `p` with the discrete topology, `R = k[[t]]`, `K = k((t))`, `K̄ = AlgebraicClosure K`,
 `Φ` a `g`-dimensional commutative formal group law over `k`, `G_Kbar` a semiabelian variety over
 `K̄` equipped with a `ConstantFormalChart C` over `R`, `M ⊆ 𝒫(R)` a finitely generated
-`F`-stable `ℤ_p`-submodule of `𝒫(R_∞)`, and `V = ⋃_{n ≥ 0} F^{-n} M`.
-(Compactness of `coord '' M` is proved automatically from `M.FG` and `continuous_coord_smul_inf`,
+`ℤ_p`-submodule of `𝒫(R_∞)` with `F(M) ⊆ M` for coordinatewise `q`-power Frobenius, and `V = ⋃_{n ≥ 0} F^{-n} M`.
+(Compactness of `coord '' M` is proved for integral `M` from `M.FG` and `continuous_coord_smul_inf`,
 so it is not required as an extra hypothesis.)
 Then for any Zariski-closed subvariety `X ⊆ G_Kbar(K̄)`, there exist finitely many `a_i ∈ V` and
 subsets `T_i ⊆ V` with `F(T_i) = T_i` such that `X(K̄) ∩ V = ⋃_i (a_i + T_i)`.

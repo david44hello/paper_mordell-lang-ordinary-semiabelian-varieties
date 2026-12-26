@@ -11,8 +11,8 @@ import OrdinaryML.Proofs.Series
 From the standard inputs of `LocalModel` (Galois descent over `K_∞`, finitely many coefficients,
 level coordinates, expansion):
 
-* `exists_levelClosed_trace`: the closure `Y` of the trace of a closed `X` on `𝒫(R_∞)` is defined
-  over a finite level and has the same trace;
+* `exists_levelClosed_trace`: a set at some finite level has the same trace as X.
+  The proof takes the closure of its formal trace.
 * `levCoord_eq_coord`: the level-`n` coordinates of `x ∈ 𝒫(R_n)` have the same coefficients as
   `coord (F^n x)` (since `a^q = a` on `k = 𝔽_q`);
 * `equations_of_levelClosed`: the expanded equations test membership at every later level;
@@ -26,8 +26,7 @@ namespace LocalModel
 variable {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [Fintype k] [CharP k p]
   [TopologicalSpace k] [DiscreteTopology k] {Pt : Type} [AddCommGroup Pt] [TopologicalSpace Pt]
 
-/-- §3, Equations: the closure `Y` of the trace of a closed `X` on `𝒫(R_∞)` is defined over a finite
-level and has the same trace. -/
+/-- §3, Equations. A closed X admits a set Y at a finite level with the same formal trace. -/
 public theorem exists_levelClosed_trace (Λ : LocalModel p k Pt) :
     ∀ X : Set Pt, IsClosed X →
       ∃ (a : ℕ) (Y : Set Pt), Y ∈ Λ.LevelClosed a ∧ ∀ x : Λ.FP, Λ.emb x ∈ Y ↔ Λ.emb x ∈ X := by
@@ -120,9 +119,8 @@ public theorem equations_of_levelClosed (Λ : LocalModel p k Pt) :
   exact (vanishing_at_higher_level Λ a x (H r) haj hj (max j n) (le_max_left _ _)).symm.trans
     (vanishing_at_higher_level Λ a x (H r) han hn (max j n) (le_max_right _ _))
 
-/-- The combined membership test of §3, Equations: for a closed `X`, the closure `Y` of its trace
-is defined over a finite level `a`, the expanded equations of `Y` test membership of formal points,
-and `X` and `Y` have the same trace. -/
+/-- The combined membership test of §3. For closed X choose finitely many equations
+at one finite level that test membership of formal points at every later level. -/
 public theorem equations (Λ : LocalModel p k Pt) :
     ∀ X : Set Pt, IsClosed X → ∃ a l : ℕ, ∃ H : Fin l → ℕ → MvPowerSeries (Fin Λ.g) k,
       ∀ x : Λ.FP, ∀ n : ℕ, a ≤ n → (⇑Λ.frob)^[n] x ∈ Λ.PR →

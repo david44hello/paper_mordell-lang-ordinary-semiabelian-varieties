@@ -120,8 +120,8 @@ private theorem special_from_reduction {k : Type} [Field k] [Fintype k] [CharP k
     simp only [add_neg_cancel_left, image_id']
   exact hh ▸ special_translate W z hsy
 
-/-- General Proposition 6.1 given any local-embedding provider (either abstract `SAWorld.CitedLocal`
-or the concrete `HonestCitedLocal` built from `ConstantFormalChart.toLocalModel`). -/
+/-- Proposition 6.1 given a local provider supplying a second SAWorld with Cited.
+The scheme application uses the separate prop_6_1_via_criterion. -/
 public theorem prop_6_1_of_embedding.{u} (W : SAWorld.{u} p L) (hW : W.Cited) (Ar : W.Arith)
     (hemb : ∀ K, SubfieldFG K → (K : Set L).Infinite → ∀ (A C : W.Obj), W.IsOrdinary A →
       W.IsConstant C → Ar.DefOver K (W.prod A C) →

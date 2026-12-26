@@ -1,13 +1,13 @@
 <!-- LIVE-LINKS-START -->
-**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
+**Lean 4 and nanoda accepted the proofs. Comparator matched all three Lean statements.**
 
-Theorem B (`OrdinaryML.Honest.theorem_B_honest`) is proved unconditionally from Lean's three standard axioms; Theorem A and Proposition 6.1 remain conditional on algebraic-geometry foundations, cited literature results, and steps of this paper's own proof that are not formalized in Lean (zero custom Lean axioms).
+One statement, Theorem B, is proved for a specified constant formal chart and module. Proposition 6.1 and Theorem A are conditional on the stated inputs. Some short steps of this paper’s own proof remain hypotheses. They include the expansion map, injective chart and affine equations, polarization restriction, quotient topology, divisibility and closed images, torsion and rank formulas, constant models, field descent, separate good models with projections and section germs, reduction at finite levels and evaluation on the constant and special fibres. In particular, `HonestCitedLocal.completion` supplies the smooth parameters, formal kernel ranks and Ziegler comparison for the ordinary model. `HonestCitedLocal.geometry` supplies the base change of closed sets compatible with the constructed product point map. The external results are not proved in Lean.
 
-| Check | Status | Notes |
+| Check | What it tells the reader | Result |
 | --- | --- | --- |
-| Lean 4 | Passed | Lean 4.35.0 kernel check on all mapped declarations |
-| nanoda | Passed | Independent kernel check (`nanoda 0.4.32`) |
-| Comparator | Passed | The theorems that are proved are exactly the ones we state (`OrdinaryML.Honest.theorem_B_honest`) |
+| Lean 4 | Lean 4.35.0 checked the proofs and replayed the compiled modules. | Passed |
+| nanoda | The bundled checker and nanoda 0.4.32 accepted the exported solution. | Passed |
+| Comparator | The standard run matched the proofs to their Lean statements, including the hypotheses. | Passed |
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_mordell-lang-ordinary-semiabelian-varieties/
 <!-- LIVE-LINKS-END -->
@@ -15,42 +15,42 @@ Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_mordell-
 Theorem numbers as in version 3 of the paper.
 Lean 4 source: https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/main/lean
 
-# Lean 4 Formalization: Full Mordell–Lang for Ordinary Semiabelian Varieties in Positive Characteristic
+# Full Mordell–Lang for ordinary semiabelian varieties in positive characteristic
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties).
 
-## Exact Scope
+The global proofs assume background geometry of semiabelian groups, dimensions, fields of definition with affine covers, individual descent and spreading, smooth local coordinates, base change, reduction and formal group coordinates. The explicit inputs include results of Pink–Rössler, Chai–Oort, Ziegler, Ghioca–Moosa and the Stacks Project. The external inputs are not formalized in Lean. They include the positive-characteristic Manin–Mumford theorem, the dense invariant-set criterion, the uniform torsion covering and bounded-degree finiteness for torsion. The proof of the integral comparison uses Ziegler's single-slope result. The alternative Cartier-duality argument in §6 is outside this formalization. The [guide](WHAT_TO_READ.md) explains the two model compatibilities and the auxiliary assertions left out.
 
-1. **Theorem B (`OrdinaryML.Honest.theorem_B_honest`) — compared statement (unconditional from Lean's three standard axioms):**
-   - Stated and proved directly over Mathlib `SemiabelianVariety`, multidimensional commutative formal group laws `FormalGroupLaw k (Fin g)` over `k = 𝔽_q`, concrete direct-limit formal points `FormalPointsInf Φ = 𝒫(R_∞)`, a proved continuous `ℤ_p`-module action (`continuous_coord_smul_inf`), and linear-system descent (`formal_equations_of_closed`) on a `ConstantFormalChart` over `R = k[[t]]`.
-   - Compactness of `coord '' M` is derived automatically from `M.FG` and `continuous_coord_smul_inf`.
-   - Joint consistency is witnessed on non-trivial 1-dimensional multiplicative group `𝔾_m` examples (`OrdinaryML.Honest.Sanity.sanity_theorem_B_gm` and `sanity_theorem_B_gm_proper`, for `X = univ` and the proper closed singleton `X = {1 + t}`) over the non-zero infinite `ℤ_p`-module `gmModuleM p = ℤ_p · ⟨t⟩`.
-   - `comparator/Challenge.lean` and `comparator/comparator.json` compare `OrdinaryML.Honest.theorem_B_honest`, importing only the definition modules `OrdinaryML.Honest.{Schemes, FormalGroupLaw, PadicAction, LocalDefs}` (no proof modules).
+## What the statements say
 
-2. **Theorem A (`OrdinaryML.Honest.theorem_A_honest`) and Proposition 6.1 (`OrdinaryML.Honest.prop_6_1_honest`) — partial global reductions (outside the compared target):**
-   - Stated on Mathlib `SemiabelianVariety L`, presentation-independent `SemiabelianVariety.InClass p G`, and scheme-level `SemiabelianVariety.IsSpecial p X`, wired directly through `HonestCitedLocal` and `ConstantFormalChart.toLocalModel` so the local step executes `theorem_B_honest` and derives the Frobenius annihilating polynomial from `[GM, Fact 3.1]`.
-   - The following inputs are passed explicitly as typed hypotheses (`SemiabelianFoundations`, `SAWorld.Arith`, `SAWorld.GeomSec7`, `SAWorld.Cited`, `SAWorld.CitedSec7`, `HonestCitedLocal`) and are **not formalized in Lean** (never custom Lean axioms):
-     - **Standard algebraic-geometry foundations not formalized in Lean:** SGA 3 quotients, Poincaré complete reducibility, Barsotti–Chevalley quotient uniqueness, prime-to-`p` torsion density, fields of definition, Galois orbits, and Krull dimension.
-     - **Published literature results not formalized in Lean:** Pink–Rössler (`[PR, Thm. 3.6(b)]`), Ziegler (`[Z, Thm. 3.10, Lemma 3.4, Props. 4.10–4.11, Lemma 4.18, Prop. 4.19]`), and Ghioca–Moosa (`[GM, Lemma 2.3]` in its published indexed form with uniform bound `b`, `[GM, Claim 2.5]`, `[GM, Fact 3.1]`).
-     - **Remaining steps of this paper's own proof not formalized in Lean (for Theorem A / Proposition 6.1 only):** pointwise-bijective radicial Frobenius factorization to constant groups (`exists_frobenius_factor`, §5 Lemma 5.1); abelian-dimension/p-rank complement splitting, torus-abelian Frobenius endomorphism, and subgroup splitting (`exists_complement_ranks`, `exists_frobenius_torus_abelian`, `immersion_torus_abelian_split`, §7 Lemma 7.1); and the §6 spreading-out / `ConstantFormalChart` / integral-points reduction kernel / local base-change density witness (`HonestLocalWitness` in `HonestCitedLocal`, §6 Proposition 6.1).
+**Theorem B** (`theorem_B_honest`) takes a Zariski-closed X and a finitely generated p-adic submodule M of the integral formal points with F(M) contained in M. Here F raises the coordinates to the q-th power, where q is the size of the residue field. It proves the finite decomposition of the intersection of X with the union of all inverse Frobenius images of M. It works on a `SemiabelianVariety` over the algebraic closure of a Laurent series field, with a commutative formal group law over the finite residue field. The `ConstantFormalChart` supplied in this statement includes the homomorphism `emb`, its injectivity `emb_injective`, and the affine equations property `closed_cut_out`. Lean constructs the formal points, proves continuity in the scalar at each fixed integral point, obtains compactness of the coordinate image from this continuity and finite generation of the integral module, descends equations to one finite level and proves the decomposition. The multiplicative group examples in `SanityHonest.lean` use an infinite module for both the whole group and a proper closed singleton.
 
-3. **Supporting lemmas and preserved abstract-interface statements (proved in `OrdinaryML`, outside `comparator/Challenge.lean`):**
-   - `OrdinaryML.lemma_2_1`, `OrdinaryML.Honest.formal_equations_of_closed`, `OrdinaryML.Honest.continuous_coord_smul_inf`, the algebraic steps of §§1, 3.1, 4, 5, 7.1, and the abstract-interface statements in `OrdinaryML/Paper/Statements.lean` remain proved in `OrdinaryML` using only Lean's three standard axioms.
-   - See [CLAIM_MAP.tsv](CLAIM_MAP.tsv), [WHAT_TO_READ.md](WHAT_TO_READ.md), and [THIRD_PARTY.md](THIRD_PARTY.md) for the claim map, architecture notes, and third-party Apache-2.0 attributions.
+**Theorem A** (`theorem_A_honest`) takes a semiabelian variety over an algebraically closed field of positive characteristic, isogenous to an ordinary factor times a constant factor. Either factor may be trivial. A closed irreducible subvariety meeting a finite-rank subgroup densely is a translate of the full inverse image of a constant closed subvariety under a surjection from a semiabelian subvariety. **Proposition 6.1** (`prop_6_1_honest`) proves this conclusion for a finitely generated field containing the base of the chosen group model, with X defined over that field and the subgroup rational over its perfect closure on that model.
+
+The two global statements share the geometric, descent and local inputs below. They are theorem parameters. Only Theorem A takes the additional dimension estimates and the two torsion results in §7. The library contains no custom axiom declarations.
+
+* `SemiabelianFoundations` supplies group-scheme geometry. This includes quotients and images, identity components, the universal abelian quotient, character duality, polarizations, dimension formulas and first-level torsion counts, constant models, multiplication kernels and Weil's Frobenius polynomial. The guide lists the hypotheses used in descent.
+* `Descent` supplies group models over finitely generated fields with an identification of their geometric points and finite affine covers, descent of one closed set or morphism and flat base change of closed images. Lean constructs the arithmetic interface. `GeomSec7` gives the dimension bounds for Theorem A.
+* `HonestCitedLocal` assumes that each factor spreads separately with one morphism and the section germs of its specified values. The first open has good ordinary reduction. The second model is constant. Other inputs are étale coordinates on a smooth locus, local products and integral models, affine base change, the ordinary comparison of laws, the constant factor's chart, the block form of the product law, compatible affine evaluation, and an injective special-fibre chart intertwining Frobenius. Lean constructs the joint specialization, the injective map on points and its compatibility with sections. It proves the first kernel equality, the identification on formal points, the product equivalence and density transfer.
+* The formalization uses the Stacks Project background on finite presentation, smooth coordinates and flat base change as described in the guide. The scheme data include the usual stabilizer quotients, a common geometric model over an algebraic closure of the field of definition and its two base-change identifications.
+* `SAWorld.Cited` and `SAWorld.CitedSec7` include the results of Pink–Rössler (Theorem 3.6(b)), Ziegler (Theorem 3.10), and Ghioca–Moosa (Lemma 2.3 and Claim 2.5). The local inputs use Ziegler (Lemma 3.4, Propositions 4.10–11, Lemma 4.18), Ghioca–Moosa (Fact 3.1) and the first-level rank formulas of Chai–Oort. See the [source qualifications](AUDIT_NOTES.md).
+
+The [proof guide](WHAT_TO_READ.md) describes the deductions and the geometric inputs. [CLAIM_MAP.tsv](CLAIM_MAP.tsv) distinguishes the three scheme statements from the auxiliary abstract interfaces. [THIRD_PARTY.md](THIRD_PARTY.md) gives the attributions.
 
 ## How to verify
 
-1. Install Lean's toolchain manager `elan`: <https://lean-lang.org/install/>.
-2. In this folder, run
+Install Lean with [elan](https://github.com/leanprover/elan) and use the toolchain pinned in this directory. For the source scan, build and axiom audit, run the following from this directory.
 
-       bash scripts/check.sh
+    bash scripts/check.sh
 
-   It verifies the hashes of the frozen statement/interface files (`FROZEN_STATEMENTS_SHA256SUMS`), scans every Lean source for forbidden constructs, builds `OrdinaryML`, `Sanity`, and `OrdinaryML.Honest.SanityHonest`, and checks that Lean's axiom reports for all 31 mapped declarations match the published table. It ends with:
+The script checks the hashes in `FROZEN_STATEMENTS_SHA256SUMS`, builds the library and examples and compares the mapped axiom reports with [AUDIT.md](AUDIT.md).
 
-       Audited 31 distinct declarations across 35 mapped rows (2 unmapped).
-       PASS Published AUDIT.md matches the permitted axiom reports.
-       PASS Build, source scan and mapped declaration audit.
+The expected final lines are
 
-3. To run the standalone `lake comparator` and `nanoda 0.4.32` check on `OrdinaryML.Honest.theorem_B_honest`, see [../comparator/README.md](../comparator/README.md).
+    Audited 97 distinct declarations across 61 mapped rows (2 unmapped).
+    PASS Published AUDIT.md matches the permitted axiom reports.
+    PASS Build, source scan and mapped declaration audit.
 
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).
+See the [Comparator instructions](../comparator/README.md) for the three challenge statements, including the full list of hypotheses in each global statement.
+
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0. See [LICENSE](../LICENSE).

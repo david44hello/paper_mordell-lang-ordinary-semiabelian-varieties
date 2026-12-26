@@ -16,6 +16,6 @@ rev = "v4.35.0"
 [[lean_lib]]
 name = "OrdinaryML"
 
-# Trivial model of every interface structure: the hypothesis bundles are satisfiable.
+# One-point model for the abstract interfaces.
 [[lean_lib]]
 name = "Sanity"

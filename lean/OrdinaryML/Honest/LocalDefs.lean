@@ -39,8 +39,8 @@ We prove directly from those chart data (strictly Lean's 3 standard axioms):
    discharging EVERY field of `FormalData` and `LocalModel` (where `ClosedInf` and `LevelClosed`
    capture formal trace representability, bypassing scheme-level Galois descent of `X` itself).
 6. **`theorem_B_honest`**: Theorem B on real schemes, real multidimensional formal group laws,
-   and `ConstantFormalChart` (compactness of `coord '' M` is proved automatically from `M.FG`
-   and our proved `continuous_coord_smul_inf`, so it is not even needed as a hypothesis).
+   and `ConstantFormalChart` (compactness of `coord '' M` is proved for `M ⊆ 𝒫(R)` from `M.FG`
+   and `continuous_coord_smul_inf`, so it is not even needed as a hypothesis).
 -/
 
 @[expose] public section
@@ -254,7 +254,7 @@ lemma exists_clear_denom (a : ℕ) (f : LaurentSeries k) :
 
 end LocalField
 
-/-! ## Ring isomorphism `MvPowerSeries (Fin g) (PowerSeries k) →+* MvPowerSeries (Fin (g + 1)) k` -/
+/-! ## Ring homomorphism `MvPowerSeries (Fin g) (PowerSeries k) →+* MvPowerSeries (Fin (g + 1)) k` -/
 
 section PackSeries
 
@@ -381,7 +381,7 @@ lemma subst_packRingHom_C (s : PowerSeries k) {m : ℕ} (hm : m ≠ 0)
     have hne : m * i ≠ d := fun h => hdvd ⟨i, h.symm⟩
     simp [hne]
 
-/-- Over `k = 𝔽_q`, substituting `w ^ q` into `f ∈ k[[Z]]` equals `(subst w f) ^ q`. -/
+/-- For a finite tuple w of series with zero constant terms over `k = 𝔽_q`, substituting `w ^ q` into `f ∈ k[[Z]]` equals `(subst w f) ^ q`. -/
 lemma subst_pow_card {k' : Type} [Field k'] [Fintype k'] {σ : Type*} [Finite σ]
     (f : MvPowerSeries σ k') {w : σ → PowerSeries k'}
     (hw : ∀ s, PowerSeries.constantCoeff (w s) = 0) :
@@ -424,7 +424,7 @@ lemma subst_pow_card {k' : Type} [Field k'] [Fintype k'] {σ : Type*} [Finite σ
     exact finsum_eq_zero_of_forall_eq_zero fun e => by
       rw [PowerSeries.coeff_expand_of_not_dvd _ _ _ hdvd, mul_zero]
 
-/-- Re-indexing `t ↦ u^m` inside `k[[t, Z]]`. -/
+/-- Re-indexing `t ↦ u^m` for m positive inside `k[[t, Z]]`. -/
 noncomputable def expandT {m : ℕ} (hm : m ≠ 0) :
     MvPowerSeries (Fin (g + 1)) k →+* MvPowerSeries (Fin (g + 1)) k :=
   let a : Fin (g + 1) → MvPowerSeries (Fin (g + 1)) k :=
@@ -694,18 +694,18 @@ lemma evalFormalInf_tmul_val {A : Type} [CommRing A] [Algebra (PowerSeries k) A]
   rw [Algebra.TensorProduct.lift_tmul, AlgHom.id_apply]
   rfl
 
-/-- Honest constant formal coordinate chart on an affine open neighborhood `Spec A` of the
+/-- Data modeling a constant formal coordinate chart on an affine open neighborhood of the
 identity section of a semiabelian scheme `𝒢/R` with generic fiber `G_Kbar` over `K̄` and
 constant `g`-dimensional formal group law `Φ` over `k = 𝔽_q`. -/
 structure ConstantFormalChart (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [Fintype k] [CharP k p]
     [TopologicalSpace k] [DiscreteTopology k] {g : ℕ} (Φ : FormalGroupLaw k (Fin g))
     (G_Kbar : SemiabelianVariety (LocalKbar k)) : Type 1 where
-  /-- Coordinate ring `A` of an affine open neighborhood `𝒰 = Spec A` of the identity section over `R`. -/
+  /-- Finite-type algebra for the intended affine neighborhood. -/
   A : Type
   [instCommRingA : CommRing A]
   [instAlgebraA : Algebra (PowerSeries k) A]
   [instFiniteTypeA : Algebra.FiniteType (PowerSeries k) A]
-  /-- Formal completion ring homomorphism `θ : A →ₐ[R] R[[Z_1, ..., Z_g]]` along the identity section. -/
+  /-- Algebra map representing expansion in the chosen formal coordinates. -/
   θ : A →ₐ[PowerSeries k] MvPowerSeries (Fin g) (PowerSeries k)
   /-- Group embedding `𝒫(R_∞) ↪ G_Kbar(K̄)`. -/
   emb : FormalPointsInf Φ →+ SemiabelianVariety.RationalPoints G_Kbar
