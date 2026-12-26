@@ -1,33 +1,37 @@
 # Full Mordell–Lang Conjecture Proven in Positive Characteristic for Ordinary Semiabelian Varieties
 
-**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**MathPreprints:** [mathpreprints.org/RMQEK.BQDUU](https://mathpreprints.org/RMQEK.BQDUU)  
-**Version:** `v3` (First version: December 20, 2026, 12:00 UTC; This version: 2026-12-24, 17:06 UTC; mathematics unchanged since `v1`)  
-**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25607701](https://doi.org/10.5281/zenodo.25607701) · [Zenodo (`v2`): 10.5281/zenodo.25452183](https://doi.org/10.5281/zenodo.25452183) · [Zenodo (`v1`): 10.5281/zenodo.25449621](https://doi.org/10.5281/zenodo.25449621) · [Latest version (Zenodo): 10.5281/zenodo.25449620](https://doi.org/10.5281/zenodo.25449620) · [Hexagon: 2612.05467](https://hexagonmath.org/2612.05467)  
-**GitHub release tags:** [`v3`](https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/v3) · [`v2`](https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/v2) · [`v1`](https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/v1) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/main/timestamps)
-
-[Read the `v3` paper](paper/mordell_lang_ordinary_semiabelian_varieties_v3.pdf) · [`v3` LaTeX source](paper/mordell_lang_ordinary_semiabelian_varieties_v3.tex)
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v4` (2026-12-26)  
+**Permanent record:** https://mathpreprints.org/RMQEK.BQDUU  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25649589  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25449620  
+**Hexagon Math:** https://hexagonmath.org/2612.05467
 
 ## Abstract
 
 We prove the full Mordell–Lang conjecture in positive characteristic for ordinary semiabelian varieties, in every dimension and for arbitrary finite-rank subgroups. In particular, there is no restriction on the powers of the characteristic occurring in division points. The result also holds for any semiabelian variety isogenous to a product of an ordinary semiabelian variety and a semiabelian variety defined over a finite field. Let L be algebraically closed of characteristic p > 0, let G be such a semiabelian variety over L, and let Gamma be a subgroup of G(L) of finite rational rank. If Gamma meets an irreducible closed subvariety X densely, then a translate of X is the full inverse image of a subvariety defined over the algebraic closure of F_p under a surjective homomorphism from a semiabelian subvariety of G to a semiabelian variety defined over the algebraic closure of F_p. Our local result describes the intersection of an algebraic subvariety with a subgroup of the formal neighborhood of the identity at a place of good reduction. When the formal group has a model over the finite residue field, take a compact finitely generated Frobenius-stable Z_p-module and the union of all its inverse Frobenius images. The intersection with this union is a finite union of translates of sets invariant under Frobenius in both directions. Separating a leading term at unbounded Frobenius depth reduces the problem to proper closed subsets, avoiding any finite generation assumption on the group of perfect points.
 
-## Lean 4 formalization
+## Lean 4 Verification
 
-The [Lean companion](lean/README.md) proves Theorem B for the specified constant formal chart. The module starts at the integral level. Frobenius there raises each coordinate to the q-th power, where q is the residue-field size. It derives Proposition 6.1 and Theorem A from named geometric and arithmetic inputs and results of Pink–Rössler, Ziegler and Ghioca–Moosa. Some short steps of the paper’s own proof remain hypotheses, as listed in the [proof guide](lean/WHAT_TO_READ.md). The external inputs are not formalized in Lean. The [claim map](lean/CLAIM_MAP.tsv) and [verification instructions](comparator/README.md) give the precise scope and checks.
+Lean 4 source: https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/main/lean (checked with `lake comparator` using `nanoda` 0.4.32). Theorem B is proved for the specified constant formal chart and module, and Proposition 6.1 and Theorem A are derived from named geometric, descent, local, and cited external inputs (including Pink–Rössler, Chai–Oort, Ziegler, Ghioca–Moosa, and the Stacks Project) passed as explicit theorem parameters (these external inputs are not formalized in Lean, and not custom axioms). Some short steps of this paper's own proof remain explicit hypotheses (including `HonestCitedLocal.completion` and `HonestCitedLocal.geometry`), and the alternative §6 Cartier-duality argument is outside Lean; see [`lean/README.md`](lean/README.md) and [`comparator/README.md`](comparator/README.md).
+
+Theorem numbers as in version 4 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_mordell-lang-ordinary-semiabelian-varieties/
 
 ## Contents
 
-- `paper/mordell_lang_ordinary_semiabelian_varieties_v3.pdf` — Preprint PDF (`v3`, 11 pages; MD5 `27cdf6ac6923be78e3346ccc5fc56ad8`)
-- `paper/mordell_lang_ordinary_semiabelian_varieties_v3.tex` — Complete standalone LaTeX source (`v3`; MD5 `3ed0492587b8d00802aad8c34bd16223`)
-- `lean/` — Lean 4.35.0 formalization ([`lean/README.md`](lean/README.md))
-- `comparator/` — Statements of Theorems A and B and Proposition 6.1, the comparison configuration and instructions.
-- `SHA256SUMS` — SHA-256 checksums for the release files (excluding `timestamps/`)
+- `paper/mordell_lang_ordinary_semiabelian_varieties_v4.pdf`: the paper (v4, 11 pages).
+- `paper/mordell_lang_ordinary_semiabelian_varieties_v4.tex`: its LaTeX source.
+- `lean/` and `comparator/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
-- Manuscript (`paper/mordell_lang_ordinary_semiabelian_varieties_v3.pdf`, `paper/mordell_lang_ordinary_semiabelian_varieties_v3.tex`, and earlier tagged manuscript versions): Copyright (C) Dave Goel 2026–present. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–present. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), [`NOTICE`](NOTICE), and [`lean/THIRD_PARTY.md`](lean/THIRD_PARTY.md).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
