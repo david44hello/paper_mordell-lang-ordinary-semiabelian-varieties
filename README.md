@@ -1,28 +1,29 @@
-# Full Mordell–Lang Conjecture Proven in Positive Characteristic for Ordinary Semiabelian Varieties
+# The Full Mordell–Lang Conjecture Holds in Every Dimension for Ordinary Semiabelian Varieties in Positive Characteristic
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v4` (2026-12-26)  
+**Version:** `v5` (2026-12-27)  
 **Permanent record:** https://mathpreprints.org/RMQEK.BQDUU  
-**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25649589  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25680512  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25449620  
 **Hexagon Math:** https://hexagonmath.org/2612.05467
 
 ## Abstract
 
-We prove the full Mordell–Lang conjecture in positive characteristic for ordinary semiabelian varieties, in every dimension and for arbitrary finite-rank subgroups. In particular, there is no restriction on the powers of the characteristic occurring in division points. The result also holds for any semiabelian variety isogenous to a product of an ordinary semiabelian variety and a semiabelian variety defined over a finite field. Let L be algebraically closed of characteristic p > 0, let G be such a semiabelian variety over L, and let Gamma be a subgroup of G(L) of finite rational rank. If Gamma meets an irreducible closed subvariety X densely, then a translate of X is the full inverse image of a subvariety defined over the algebraic closure of F_p under a surjective homomorphism from a semiabelian subvariety of G to a semiabelian variety defined over the algebraic closure of F_p. Our local result describes the intersection of an algebraic subvariety with a subgroup of the formal neighborhood of the identity at a place of good reduction. When the formal group has a model over the finite residue field, take a compact finitely generated Frobenius-stable Z_p-module and the union of all its inverse Frobenius images. The intersection with this union is a finite union of translates of sets invariant under Frobenius in both directions. Separating a leading term at unbounded Frobenius depth reduces the problem to proper closed subsets, avoiding any finite generation assumption on the group of perfect points.
+We prove the full Mordell–Lang conjecture in positive characteristic for ordinary semiabelian varieties in every dimension and for arbitrary finite-rank subgroups, without assuming finite generation of perfect points. Let L be an algebraically closed field of characteristic p > 0, let G/L be isogenous to a product of an ordinary and a constant semiabelian variety over the algebraic closure of F_p, and let Γ ≤ G(L) have finite rank. If an irreducible closed subvariety X ⊆ G meets Γ densely, then a translate of X is the full reduced inverse image of a constant subvariety under a surjection from a semiabelian subvariety of G onto a constant semiabelian variety. The proof uses a local decomposition over the uncompleted perfection of F_q[[t]]: for a semiabelian scheme over F_q[[t]] with a constant formal group model, the intersection of any closed subvariety of its geometric generic fiber with the inverse q-Frobenius hull of a compact finitely generated q-Frobenius-stable Z_p-module of integral formal points reducing to the identity is a finite union of translates of bilaterally q-Frobenius-invariant sets.
 
 ## Lean 4 Verification
 
 Lean 4 source: https://github.com/david44hello/paper_mordell-lang-ordinary-semiabelian-varieties/tree/main/lean (checked with `lake comparator` using `nanoda` 0.4.32). Theorem B is proved for the specified constant formal chart and module, and Proposition 6.1 and Theorem A are derived from named geometric, descent, local, and cited external inputs (including Pink–Rössler, Chai–Oort, Ziegler, Ghioca–Moosa, and the Stacks Project) passed as explicit theorem parameters (these external inputs are not formalized in Lean, and not custom axioms). Some short steps of this paper's own proof remain explicit hypotheses (including `HonestCitedLocal.completion` and `HonestCitedLocal.geometry`), and the alternative §6 Cartier-duality argument is outside Lean; see [`lean/README.md`](lean/README.md) and [`comparator/README.md`](comparator/README.md).
 
-Theorem numbers as in version 4 of the paper.
+Theorem numbers as in version 5 of the paper.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_mordell-lang-ordinary-semiabelian-varieties/
 
 ## Contents
 
-- `paper/mordell_lang_ordinary_semiabelian_varieties_v4.pdf`: the paper (v4, 11 pages).
-- `paper/mordell_lang_ordinary_semiabelian_varieties_v4.tex`: its LaTeX source.
+- `paper/mordell_lang_ordinary_semiabelian_varieties_v5.pdf`: the paper (v5, 15 pages).
+- `paper/mordell_lang_ordinary_semiabelian_varieties_v5.tex`: its LaTeX source.
+- `paper/figures/`: vector figures included by the LaTeX source.
 - `lean/` and `comparator/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
