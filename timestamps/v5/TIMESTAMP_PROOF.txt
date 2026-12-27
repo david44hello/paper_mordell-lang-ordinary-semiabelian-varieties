@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-27 09:10:32 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 3f6c15f16e3a4fee9c59e7d06d4a0341e6335f47f9f825ba858f842224023b90
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-27 09:10:26 UTC (signed by DigiCert, serial 0xA6618A9B22970B2A67EA2AB21F32BFEE; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-27 09:10 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981820 at 2026-12-27 09:37:34 UTC (block hash 0000000000000000000233078e8a1cb942bbbf82ddc074619f30b7aef1004042; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 3f6c15f16e3a4fee9c59e7d06d4a0341e6335f47f9f825ba858f842224023b90) at 2026-12-27 09:10:26 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): mordell_lang_ordinary_semiabelian_varieties_v5.pdf.tsr certifies mordell_lang_ordinary_semiabelian_varieties_v5.pdf (SHA-256 162cbd9f4748764f9bb91b51765b16cb0f09bb2b8fda28ad9ad6cbb85d60d1eb) at 2026-12-27 09:10:26 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 3f6c15f16e3a4fee9c59e7d06d4a0341e6335f47f9f825ba858f842224023b90) — Pending Bitcoin confirmation — submitted 2026-12-27 09:10 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): mordell_lang_ordinary_semiabelian_varieties_v5.pdf.ots certifies mordell_lang_ordinary_semiabelian_varieties_v5.pdf (SHA-256 162cbd9f4748764f9bb91b51765b16cb0f09bb2b8fda28ad9ad6cbb85d60d1eb) — Pending Bitcoin confirmation — submitted 2026-12-27 09:10 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 3f6c15f16e3a4fee9c59e7d06d4a0341e6335f47f9f825ba858f842224023b90) — Confirmed in Bitcoin block #981820 at 2026-12-27 09:37:34 UTC (block 0000000000000000000233078e8a1cb942bbbf82ddc074619f30b7aef1004042).
+- OpenTimestamps (.ots): mordell_lang_ordinary_semiabelian_varieties_v5.pdf.ots certifies mordell_lang_ordinary_semiabelian_varieties_v5.pdf (SHA-256 162cbd9f4748764f9bb91b51765b16cb0f09bb2b8fda28ad9ad6cbb85d60d1eb) — Confirmed in Bitcoin block #981820 at 2026-12-27 09:37:34 UTC (block 0000000000000000000233078e8a1cb942bbbf82ddc074619f30b7aef1004042).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
